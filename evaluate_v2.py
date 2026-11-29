@@ -1,6 +1,8 @@
 import argparse
+import json
 import random
 import sys
+import urllib.request
 from collections import defaultdict
 
 import evaluate
@@ -15,12 +17,29 @@ Code:
 
 Edit only the affected lines and keep every other line exactly as it is. Return the complete file from the first line to the last line, never a snippet and never "...", no explanation."""
 
-evaluate.OPTIONS = {"temperature": 0.2, "num_ctx": 16384, "num_predict": 8192}
+evaluate.OPTIONS = {"temperature": 0.2, "num_ctx": 32768, "num_predict": 16384}
+TIMEOUT = 3600
 
 SEED = 42
 original_load_cases = evaluate.load_cases
 per_scanner = 0
 min_lines = 0
+
+
+def ask_model(model, prompt, seed):
+    body = json.dumps(
+        {
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            "options": dict(evaluate.OPTIONS, seed=seed),
+        }
+    ).encode()
+    req = urllib.request.Request(
+        evaluate.OLLAMA_URL, data=body, headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return json.loads(r.read())["response"]
 
 
 def build_prompt(case):
@@ -63,6 +82,7 @@ def main():
     per_scanner = known.per_scanner
     min_lines = known.min_lines
     sys.argv = [sys.argv[0]] + rest
+    evaluate.ask_model = ask_model
     evaluate.build_prompt = build_prompt
     evaluate.load_cases = load_sample
     evaluate.main()
