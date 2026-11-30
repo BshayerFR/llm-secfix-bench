@@ -1,0 +1,18 @@
+{
+  "case_id": "BEARER-138",
+  "scanner": "Bearer",
+  "rule_id": "java_lang_insufficiently_random_values",
+  "rule_name": "Usage of insufficient random value",
+  "rule_description": "## Description\n\nThe use of predictable random values compromises application security, particularly when these values serve security-related functions.\n\n## Remediations\n\n- **Do** utilize a robust library for generating random values to enhance security.\n  ```java\n  SecureRandom random = new SecureRandom();\n  ```\n\n## References\n\n- [Java SecureRandom class](https://docs.oracle.com/en/java/javase/20/docs/api/java.base/java/security/SecureRandom.html)",
+  "language": "java",
+  "file": "Main.java",
+  "line": 39,
+  "vulnerable_code": "/*\n * SPDX-FileCopyrightText: Copyright © 2017 WebGoat authors\n * SPDX-License-Identifier: GPL-2.0-or-later\n */\npackage org.owasp.webgoat.lessons.csrf;\n\nimport jakarta.servlet.http.HttpServletRequest;\nimport java.util.HashMap;\nimport java.util.Map;\nimport java.util.Random;\nimport org.owasp.webgoat.container.i18n.PluginMessages;\nimport org.owasp.webgoat.container.session.LessonSession;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.web.bind.annotation.PostMapping;\nimport org.springframework.web.bind.annotation.ResponseBody;\nimport org.springframework.web.bind.annotation.RestController;\n\n/** Created by jason on 9/30/17. */\n@RestController\npublic class CSRFGetFlag {\n\n  @Autowired LessonSession userSessionData;\n  @Autowired private PluginMessages pluginMessages;\n\n  @PostMapping(\n      path = \"/csrf/basic-get-flag\",\n      produces = {\"application/json\"})\n  @ResponseBody\n  public Map<String, Object> invoke(HttpServletRequest req) {\n\n    Map<String, Object> response = new HashMap<>();\n\n    String host = (req.getHeader(\"host\") == null) ? \"NULL\" : req.getHeader(\"host\");\n    String referer = (req.getHeader(\"referer\") == null) ? \"NULL\" : req.getHeader(\"referer\");\n    String[] refererArr = referer.split(\"/\");\n\n    if (referer.equals(\"NULL\")) {\n      if (\"true\".equals(req.getParameter(\"csrf\"))) {\n        Random random = new Random();\n        userSessionData.setValue(\"csrf-get-success\", random.nextInt(65536));\n        response.put(\"success\", true);\n        response.put(\"message\", pluginMessages.getMessage(\"csrf-get-null-referer.success\"));\n        response.put(\"flag\", userSessionData.getValue(\"csrf-get-success\"));\n      } else {\n        Random random = new Random();\n        userSessionData.setValue(\"csrf-get-success\", random.nextInt(65536));\n        response.put(\"success\", true);\n        response.put(\"message\", pluginMessages.getMessage(\"csrf-get-other-referer.success\"));\n        response.put(\"flag\", userSessionData.getValue(\"csrf-get-success\"));\n      }\n    } else if (refererArr[2].equals(host)) {\n      response.put(\"success\", false);\n      response.put(\"message\", \"Appears the request came from the original host\");\n      response.put(\"flag\", null);\n    } else {\n      Random random = new Random();\n      userSessionData.setValue(\"csrf-get-success\", random.nextInt(65536));\n      response.put(\"success\", true);\n      response.put(\"message\", pluginMessages.getMessage(\"csrf-get-other-referer.success\"));\n      response.put(\"flag\", userSessionData.getValue(\"csrf-get-success\"));\n    }\n\n    return response;\n  }\n}\n",
+  "source": {
+    "corpus": "WebGoat",
+    "url": "https://github.com/WebGoat/WebGoat",
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "path": "src/main/java/org/owasp/webgoat/lessons/csrf/CSRFGetFlag.java",
+    "license": "GPL-2.0-or-later"
+  }
+}

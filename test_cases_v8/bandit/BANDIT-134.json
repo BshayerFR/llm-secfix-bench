@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-134",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 43,
+  "vulnerable_code": "# Copyright 2019 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\"\"\"App Engine app to serve as an endpoint for App Engine queue samples.\"\"\"\n\n# [START cloud_tasks_appengine_quickstart]\nfrom flask import Flask, render_template, request\n\napp = Flask(__name__)\n\n\n@app.route(\"/example_task_handler\", methods=[\"POST\"])\ndef example_task_handler():\n    \"\"\"Log the request payload.\"\"\"\n    payload = request.get_data(as_text=True) or \"(empty payload)\"\n    print(f\"Received task with payload: {payload}\")\n    return render_template(\"index.html\", payload=payload)\n\n\n# [END cloud_tasks_appengine_quickstart]\n\n\n@app.route(\"/\")\ndef hello():\n    \"\"\"Basic index to verify app is serving.\"\"\"\n    return \"Hello World!\"\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/tasks/main.py",
+    "license": "Apache-2.0"
+  }
+}

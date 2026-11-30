@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-230",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 58,
+  "vulnerable_code": "# Copyright 2020 Google, LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#    http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport os\n\nfrom flask import Flask, render_template, request\n\nimport render\n\n\napp = Flask(__name__)\n\n\n@app.route(\"/\", methods=[\"GET\"])\ndef index():\n    \"\"\"Render the default template.\"\"\"\n    f = open(\"templates/markdown.md\")\n    return render_template(\"index.html\", default=f.read())\n\n\n# [START cloudrun_secure_request_do]\n@app.route(\"/render\", methods=[\"POST\"])\ndef render_handler():\n    \"\"\"Parse the markdown from JSON and send it to the Renderer service to be\n    transformed into HTML.\n    \"\"\"\n    body = request.get_json(silent=True)\n    if not body:\n        return \"Error rendering markdown: Invalid JSON\", 400\n\n    data = body[\"data\"]\n    try:\n        parsed_markdown = render.new_request(data)\n        return parsed_markdown, 200\n    except Exception as err:\n        return f\"Error rendering markdown: {err}\", 500\n\n\n# [END cloudrun_secure_request_do]\n\n\nif __name__ == \"__main__\":\n    PORT = int(os.getenv(\"PORT\")) if os.getenv(\"PORT\") else 8080\n\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Cloud Run. See entrypoint in Dockerfile.\n    app.run(host=\"127.0.0.1\", port=PORT, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "run/markdown-preview/editor/main.py",
+    "license": "Apache-2.0"
+  }
+}

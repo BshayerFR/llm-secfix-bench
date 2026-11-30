@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-270",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 51,
+  "vulnerable_code": "#!/usr/bin/env python\n\n# Copyright 2016 Google Inc.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\"\"\"Example of calling a Google Cloud Endpoint API with an ID token obtained\nusing the Google OAuth2 flow.\"\"\"\n\nimport argparse\n\nimport google_auth_oauthlib.flow\nimport requests\nfrom six.moves import urllib\n\n\ndef get_id_token(client_secrets_file, extra_args):\n    \"\"\"Obtains credentials from the user using OAuth 2.0 and then returns the\n    ID token from those credentials.\"\"\"\n\n    flow = google_auth_oauthlib.flow.InstalledAppFlow.from_client_secrets_file(\n        client_secrets_file, scopes=[\"openid\", \"email\", \"profile\"]\n    )\n\n    # Run the OAuth 2.0 flow to obtain credentials from the user.\n    flow.run_local_server()\n\n    # The credentials have both an access token and an ID token. Cloud\n    # Endpoints uses the ID Token.\n    id_token = flow.oauth2session.token[\"id_token\"]\n\n    return id_token\n\n\ndef make_request(host, api_key, id_token):\n    \"\"\"Makes a request to the auth info endpoint for Google ID tokens.\"\"\"\n    url = urllib.parse.urljoin(host, \"/auth/info/googleidtoken\")\n    params = {\"key\": api_key}\n    headers = {\"Authorization\": \"Bearer {}\".format(id_token)}\n\n    response = requests.get(url, params=params, headers=headers)\n\n    response.raise_for_status()\n    return response.text\n\n\ndef main(host, api_key, client_secrets_file, extra_args):\n    id_token = get_id_token(client_secrets_file, extra_args)\n    response = make_request(host, api_key, id_token)\n    print(response)\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(\n        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter\n    )\n    parser.add_argument(\n        \"host\", help=\"Your API host, e.g. https://your-project.appspot.com.\"\n    )\n    parser.add_argument(\"api_key\", help=\"Your API key.\")\n    parser.add_argument(\n        \"client_secrets_file\", help=\"The path to your OAuth2 client secrets file.\"\n    )\n\n    args = parser.parse_args()\n\n    main(args.host, args.api_key, args.client_secrets_file, args)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "endpoints/getting-started/clients/google-id-token-client.py",
+    "license": "Apache-2.0"
+  }
+}

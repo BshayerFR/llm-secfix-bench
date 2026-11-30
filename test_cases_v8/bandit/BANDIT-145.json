@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-145",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 49,
+  "vulnerable_code": "# Copyright 2019 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\"\"\"An example of using https://cloud.google.com/profiler on GAE standard.\"\"\"\n\nfrom flask import Flask\n\n# [START profiler_python_appengine_standard_python37]\nimport googlecloudprofiler\n\n# Profiler initialization. It starts a daemon thread which continuously\n# collects and uploads profiles. Best done as early as possible.\ntry:\n    # service and service_version can be automatically inferred when\n    # running on App Engine. project_id must be set if not running\n    # on GCP.\n    googlecloudprofiler.start(verbose=3)\nexcept (ValueError, NotImplementedError) as exc:\n    print(exc)  # Handle errors here\n\n# [END profiler_python_appengine_standard_python37]\n\n\n# If `entrypoint` is not defined in app.yaml, App Engine will look for an app\n# called `app` in `main.py`.\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef hello():\n    \"\"\"Return a friendly HTTP greeting.\"\"\"\n    return \"Hello World!\"\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally only. When deploying to Google App\n    # Engine, a webserver process such as Gunicorn will serve the app. This\n    # can be configured by adding an `entrypoint` to app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "profiler/appengine/standard_python37/main.py",
+    "license": "Apache-2.0"
+  }
+}

@@ -1,0 +1,1373 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "semgrep": {
+      "version": "1.187.0",
+      "files_staged": 1388,
+      "candidates": 223,
+      "selected": 163,
+      "distinct_rules": 64,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SEMGREP-001",
+      "rule_id": "python.flask.security.injection.subprocess-injection.subprocess-injection",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "354454b4be5fcde23b2e2e74725ca124aca968077e8bcd660421f0385169cc13"
+    },
+    {
+      "case_id": "SEMGREP-002",
+      "rule_id": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "corpus": "juice-shop",
+      "path": "lib/antiCheat.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3f85f7e27ec4da9003742d82fd910eadcdde15a4f124469a370295711ebba47d"
+    },
+    {
+      "case_id": "SEMGREP-003",
+      "rule_id": "python.lang.security.audit.eval-detected.eval-detected",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ac212d6f5286cd102804658c9d253f069de59c954c109a66b54b9a3a04a0c93d"
+    },
+    {
+      "case_id": "SEMGREP-004",
+      "rule_id": "java.servlets.security.cookie-issecure-false.cookie-issecure-false",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d2238198499a6009135a19bf69aac88def5283f74acbc1520e57e2569731197d"
+    },
+    {
+      "case_id": "SEMGREP-005",
+      "rule_id": "go.lang.security.audit.crypto.math_random.math-random-used",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/tracker.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ead1ab2ff41d7743a1cccb0d9f59aea98b26905c2f4022159dc0f12fe38b6ade"
+    },
+    {
+      "case_id": "SEMGREP-006",
+      "rule_id": "go.grpc.security.grpc-server-insecure-connection.grpc-server-insecure-connection",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/main.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7832755499c087dea6822c0c8be0e4dfbbc9ac587738de8158b8c3b6d969f8b6"
+    },
+    {
+      "case_id": "SEMGREP-007",
+      "rule_id": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge1/ImageServlet.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f3c9d7be6931f74761dd8ab9141d2761d3c2c06cb425c7a5c3cbdb998c4db7e3"
+    },
+    {
+      "case_id": "SEMGREP-008",
+      "rule_id": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1b260d49394fb8c1ec07cd90b54a8f53fc9123d76b0e3f6850230c3d688974c0"
+    },
+    {
+      "case_id": "SEMGREP-009",
+      "rule_id": "java.lang.security.audit.crypto.use-of-md5.use-of-md5",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "432fb19b9922caa5d34b0ceab1d54d0b06694a0ea00287c21b3fa6f67a72c26e"
+    },
+    {
+      "case_id": "SEMGREP-010",
+      "rule_id": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c5303ba9524041008366cdcf2a407010f83dd7bfd1182518711c7cf821995bee"
+    },
+    {
+      "case_id": "SEMGREP-011",
+      "rule_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "574fa41d8e1473da3064648f442a2bff54bde0e366ed10f71ab9ce6cfce6da55"
+    },
+    {
+      "case_id": "SEMGREP-012",
+      "rule_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "c50ca199025ab0c1404ae0bd08f178eb69894bf6871963668e0a2d70834e50c6"
+    },
+    {
+      "case_id": "SEMGREP-013",
+      "rule_id": "python.flask.security.insecure-deserialization.insecure-deserialization",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "13dc77c0e73048981503b97d80812ec79079422d2c31868a868efa2233b44a5b"
+    },
+    {
+      "case_id": "SEMGREP-014",
+      "rule_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "corpus": "juice-shop",
+      "path": "routes/fileServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "700d9266d9b5ba2b15c98138a62e651ca98d0fd676d6fc1c2387c9e3d3bd33e4"
+    },
+    {
+      "case_id": "SEMGREP-015",
+      "rule_id": "python.flask.security.injection.ssrf-requests.ssrf-requests",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "bc47ea3294527574c3e8daca02d0e6cf842833cabeca43f28786180b46d32e54"
+    },
+    {
+      "case_id": "SEMGREP-016",
+      "rule_id": "javascript.browser.security.eval-detected.eval-detected",
+      "corpus": "juice-shop",
+      "path": "routes/userProfile.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "dc0d3ac2a5652dfa54c7f0f41d06d9cc11490c1a247bab527cf6ea69e81171f8"
+    },
+    {
+      "case_id": "SEMGREP-017",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "08eb948678367121e2dbb4989819c305216545f92b0ee76e0cf6d315142932fb"
+    },
+    {
+      "case_id": "SEMGREP-018",
+      "rule_id": "java.spring.security.injection.tainted-url-host.tainted-url-host",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderJKUEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "95958d43a287b253cab7af360babaddd171bcc14e0a4b663743f8265d06a3668"
+    },
+    {
+      "case_id": "SEMGREP-019",
+      "rule_id": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/totpSetup.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b67a067cfce1ed6a3ff7c1836e0fa4e1f8aaf349f7988aa389bfcd4369aac7e5"
+    },
+    {
+      "case_id": "SEMGREP-020",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e0a37fd243700bfe839a529baf72524ecbd810ac66f8940d205c14bbe11c2015"
+    },
+    {
+      "case_id": "SEMGREP-021",
+      "rule_id": "python.lang.security.audit.md5-used-as-password.md5-used-as-password",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a4883e55403dffd15fa7ebc1da07a59d2069a04a95678e3a7034e09c2d3cea42"
+    },
+    {
+      "case_id": "SEMGREP-022",
+      "rule_id": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+      "corpus": "juice-shop",
+      "path": "routes/videoHandler.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "932cd0cfa7af02010f9668a142e2ade4a534a70bee6d98b47d66533eb4788f9e"
+    },
+    {
+      "case_id": "SEMGREP-023",
+      "rule_id": "generic.secrets.security.detected-stripe-api-key.detected-stripe-api-key",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "fe03252c02fa65c2a50e096a299be07340f0f17fcc8871b5c69ce756d445e15d"
+    },
+    {
+      "case_id": "SEMGREP-024",
+      "rule_id": "python.django.security.injection.tainted-sql-string.tainted-sql-string",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "9aa46553d4f3af55cf7d548f11dd730c64dbb2ef7db6c50f22a6b63233e5f723"
+    },
+    {
+      "case_id": "SEMGREP-025",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "336b81afbfb1711162929c531e86fedcf59fe21df244bc77bf14737ce1721a95"
+    },
+    {
+      "case_id": "SEMGREP-026",
+      "rule_id": "javascript.express.security.audit.remote-property-injection.remote-property-injection",
+      "corpus": "juice-shop",
+      "path": "routes/currentUser.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "bf1a380b4c1ae90d653735c75648479639a7f5bd62cc82bb513a274783616995"
+    },
+    {
+      "case_id": "SEMGREP-027",
+      "rule_id": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "corpus": "juice-shop",
+      "path": "lib/insecurity.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6e12672b1cf03bb98cbab3644c554b355fec9c537f663a597144573149bced0c"
+    },
+    {
+      "case_id": "SEMGREP-028",
+      "rule_id": "python.django.security.injection.code.user-eval.user-eval",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "0ea57e80e3162a7c016e91210026cf24c2bb21d88002b1aaaf1ff7b4ab784209"
+    },
+    {
+      "case_id": "SEMGREP-029",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f7585e89b7f29b6abc6934a5c49f7788fb076ed3864f4f5f90b3df7be56f1568"
+    },
+    {
+      "case_id": "SEMGREP-030",
+      "rule_id": "java.spring.security.injection.tainted-file-path.tainted-file-path",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "807163583c07d5ee6700d46df69284bc07bd15feec333d1e2fa5a4afeaada0d6"
+    },
+    {
+      "case_id": "SEMGREP-031",
+      "rule_id": "python.flask.security.injection.nan-injection.nan-injection",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "98435b477da09ec365ca0ef6450d93e41afd37c59f7caa3fc98fc3b7f38e6476"
+    },
+    {
+      "case_id": "SEMGREP-032",
+      "rule_id": "python.django.security.injection.ssrf.ssrf-injection-requests.ssrf-injection-requests",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "82ed7b225ab26e90cda86bcb0992b3cd19e36a31c8ddef5b0f7133709f45e8e0"
+    },
+    {
+      "case_id": "SEMGREP-033",
+      "rule_id": "java.spring.security.audit.spring-unvalidated-redirect.spring-unvalidated-redirect",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/openredirect/OpenRedirectRealRedirect.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "8c2a26575113ba81c7db621fb79f33deab41e65a73a0ae8a84c81e46a90941cf"
+    },
+    {
+      "case_id": "SEMGREP-034",
+      "rule_id": "java.jjwt.security.jwt-none-alg.jjwt-none-alg",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "202603895d177d97f601ab3a331194f4f69f3390b90b740369139dd32d3b77b9"
+    },
+    {
+      "case_id": "SEMGREP-035",
+      "rule_id": "java.lang.security.audit.cookie-missing-secure-flag.cookie-missing-secure-flag",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "41e173553bd91d0f738ee13d3ea388e53597875e0a43a1475dec85a48ce7944a"
+    },
+    {
+      "case_id": "SEMGREP-036",
+      "rule_id": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "605e36ed3528f539cdf7f29e72645fbee0cccdb57631a3d3bbd59fb2c49e1ed1"
+    },
+    {
+      "case_id": "SEMGREP-037",
+      "rule_id": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d474168c569d0f77f80c9160f442ece938ab28a114852469a0d88fc7085d0ab8"
+    },
+    {
+      "case_id": "SEMGREP-038",
+      "rule_id": "go.lang.security.audit.net.cookie-missing-httponly.cookie-missing-httponly",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/middleware.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ffdd834150219dc9de8e892edc40e349cc25c4f5061713032c0eefdf3511e623"
+    },
+    {
+      "case_id": "SEMGREP-039",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/dbSchemaChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4e306fc3b6b16acbbd58025508bfca6865cc85ec160b356f8bed2bf1e1ce24ba"
+    },
+    {
+      "case_id": "SEMGREP-040",
+      "rule_id": "java.lang.security.audit.cookie-missing-httponly.cookie-missing-httponly",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "ea24c915aac167b271ee12684f1911d13546f88d4b9a3f6a31d2b7e9829fcdad"
+    },
+    {
+      "case_id": "SEMGREP-041",
+      "rule_id": "javascript.grpc.security.grpc-nodejs-insecure-connection.grpc-nodejs-insecure-connection",
+      "corpus": "microservices-demo",
+      "path": "src/currencyservice/client.js",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b00667a8eb39eedf2eee9353a2109ddccca93325e54c4466008ab1da46464bce"
+    },
+    {
+      "case_id": "SEMGREP-042",
+      "rule_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "fbade9f41e6d58e215fd2a3e4e9bd365fd3075bc556c4672568c6b06d3064a03"
+    },
+    {
+      "case_id": "SEMGREP-043",
+      "rule_id": "python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2",
+      "corpus": "microservices-demo",
+      "path": "src/emailservice/email_server.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5bbf0bb82d06fccc9a2670ddcab8c838439bf685c60b05fd94f9763f8e9f1d55"
+    },
+    {
+      "case_id": "SEMGREP-044",
+      "rule_id": "javascript.express.security.audit.express-open-redirect.express-open-redirect",
+      "corpus": "juice-shop",
+      "path": "routes/redirect.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1ed6ee76c53fa68d9357dceba963b7781bf97b100183bbcb792ff6658ac266be"
+    },
+    {
+      "case_id": "SEMGREP-045",
+      "rule_id": "java.lang.security.audit.command-injection-process-builder.command-injection-process-builder",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/commandinjection/CommandExecutionService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d5aacec836f306c0f45a2ad62dc6db47f1fc2d7dfe59bbf4a0792d9f70e5a6f5"
+    },
+    {
+      "case_id": "SEMGREP-046",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "224d6e0ea3a4bf8adce6dc38938eba4f61fbeeebbae5ac0abba34f35dee3e2ec"
+    },
+    {
+      "case_id": "SEMGREP-047",
+      "rule_id": "java.lang.security.audit.tainted-session-from-http-request.tainted-session-from-http-request",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/EncodingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "9fcb967fed542a3eff5d58ad0ddb29332d691a6253faa5561df81b5ee61d9d7e"
+    },
+    {
+      "case_id": "SEMGREP-048",
+      "rule_id": "java.lang.security.httpservlet-path-traversal.httpservlet-path-traversal",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "1cebb41389f7c2f20f93fd09ae7cfbcebfc36c7ff169983b4590baf56276c143"
+    },
+    {
+      "case_id": "SEMGREP-049",
+      "rule_id": "python.django.security.audit.csrf-exempt.no-csrf-exempt",
+      "corpus": "pygoat",
+      "path": "introduction/views.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8792a80485a8ddb9dff2ba8b7d689ca9a0bf230af81d02c2a37341c60720087f"
+    },
+    {
+      "case_id": "SEMGREP-050",
+      "rule_id": "python.lang.security.deserialization.avoid-pyyaml-load.avoid-pyyaml-load",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "908d939310115fa51662dbeec8f7d86839ea2bd4de705dd61b78151aa93395a7"
+    },
+    {
+      "case_id": "SEMGREP-051",
+      "rule_id": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "eb77dd7b2f6c4d38e73ec30915888343a9fd4095f5df0c9811281241e69f5ef4"
+    },
+    {
+      "case_id": "SEMGREP-052",
+      "rule_id": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "corpus": "juice-shop",
+      "path": "routes/userProfile.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6ac83dcf21b8c127b426c69eacdbeab5f8a1d8025ba75a9f7bcc5c2f801d793b"
+    },
+    {
+      "case_id": "SEMGREP-053",
+      "rule_id": "python.flask.security.open-redirect.open-redirect",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f6b43274a3fd2a69c21cec7469c722dee16c57557ee5112b2ba6dead718c6992"
+    },
+    {
+      "case_id": "SEMGREP-054",
+      "rule_id": "go.lang.security.audit.net.cookie-missing-secure.cookie-missing-secure",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/middleware.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "538477503611ac28bfd247ba0e9a3924aab2d580f495a13897207bde925b24a5"
+    },
+    {
+      "case_id": "SEMGREP-055",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "28b154826df296a68a2d8b039540c52d120eef23f2b74a77eca23c804b31d3b4"
+    },
+    {
+      "case_id": "SEMGREP-056",
+      "rule_id": "generic.secrets.security.detected-aws-access-key-id-value.detected-aws-access-key-id-value",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "35fa4a4f4b45f243f4833184c3cd39e972812235cdab02d0a7dadda5cda4c892"
+    },
+    {
+      "case_id": "SEMGREP-057",
+      "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "corpus": "juice-shop",
+      "path": "lib/codingChallenges.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "526aba87b4f82763d1c54fa6620fb53281f379eae65615997b7bdc73a3538d26"
+    },
+    {
+      "case_id": "SEMGREP-058",
+      "rule_id": "java.lang.security.audit.object-deserialization.object-deserialization",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "6736e59f7efae2ccf4f920f65d30bdf750dc0c1a038f40c017fb52e92aef5476"
+    },
+    {
+      "case_id": "SEMGREP-059",
+      "rule_id": "javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret",
+      "corpus": "juice-shop",
+      "path": "lib/insecurity.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "cf0e5c3e782fcf2256a7073be00cdf03c364d9e2b5b90613fcc4cc351fa03414"
+    },
+    {
+      "case_id": "SEMGREP-060",
+      "rule_id": "python.jwt.security.jwt-hardcode.jwt-python-hardcoded-secret",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "08824328c8914e5c1952b8292375819edf017d4896490b82b437ff2cda662b9d"
+    },
+    {
+      "case_id": "SEMGREP-061",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_DEBUG",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1a870390424bf9ba9131bcb752917b999cd3e854c4d455791ac87460538b5af7"
+    },
+    {
+      "case_id": "SEMGREP-062",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "570eb85b5b152c46663383d9f39ff58a04a0d635ea8edbc3922c85396bf2a25e"
+    },
+    {
+      "case_id": "SEMGREP-063",
+      "rule_id": "go.lang.security.audit.net.use-tls.use-tls",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/main.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "501156abad72d462b61341e7281c2b969a1cc3e71a1bb8c5d70a73dc5709b172"
+    },
+    {
+      "case_id": "SEMGREP-064",
+      "rule_id": "java.lang.security.audit.xxe.documentbuilderfactory-external-general-entities-true.documentbuilderfactory-external-general-entities-true",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "562b06052b1c35523df13922c2160e6e753f977863b4bcb2f30fb408ded1cb8f"
+    },
+    {
+      "case_id": "SEMGREP-065",
+      "rule_id": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "corpus": "microservices-demo",
+      "path": "src/paymentservice/server.js",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f046141664aa914b4c3af1931553c7c829f2c5e6048f1b3078bdf5be09fc77aa"
+    },
+    {
+      "case_id": "SEMGREP-066",
+      "rule_id": "java.servlets.security.cookie-issecure-false.cookie-issecure-false",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "62f5d53d8014a7ab61bd58ef0259d862fd0fc8afe95952726f46b9b836f515ce"
+    },
+    {
+      "case_id": "SEMGREP-067",
+      "rule_id": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "94fb07ab7b13591d304186ce8e564eb5a990a6c7592bf68c87d5cae08bdc6509"
+    },
+    {
+      "case_id": "SEMGREP-068",
+      "rule_id": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "62a31c833643ddc3ba03f16df2f75fc8166da234274f859835206da9670a3585"
+    },
+    {
+      "case_id": "SEMGREP-069",
+      "rule_id": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ff5caff2ce87bb16131b56d0ed809ab4719ab4ee8c6d257a30bb42b402e79cdd"
+    },
+    {
+      "case_id": "SEMGREP-070",
+      "rule_id": "python.flask.security.insecure-deserialization.insecure-deserialization",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a15669115486150d43cc1a1be352f1acf51fe1630cd2a7b960741ed20e1d02b7"
+    },
+    {
+      "case_id": "SEMGREP-071",
+      "rule_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "corpus": "juice-shop",
+      "path": "routes/keyServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "def988a377a007698eac191eb284f52671782570378070d5e29cfcb31bf3a483"
+    },
+    {
+      "case_id": "SEMGREP-072",
+      "rule_id": "javascript.browser.security.eval-detected.eval-detected",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/libs/require.min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "6b60b6a956b7e20f57adff9139e4aca17b0278126a0c46326ccdcbe76f2d54ed"
+    },
+    {
+      "case_id": "SEMGREP-073",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "WebGoat",
+      "path": "src/it/java/org/owasp/webgoat/playwright/webwolf/JwtUITest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b8a07be352b662ec83436d6aba34e24faac059451cd3afb394ecd5c4f60e25c1"
+    },
+    {
+      "case_id": "SEMGREP-074",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "af13a1469e94dc2e34543003c1a8794ef99149adcd595488e42e0f91eff4e582"
+    },
+    {
+      "case_id": "SEMGREP-075",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson9.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "0ab8c954b0275ed5b64547a7c00072fc21999168d7fdef52ae0f4887d4f6f4bc"
+    },
+    {
+      "case_id": "SEMGREP-076",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "4a93c3311ba8b3bd921e2b2b9a1f2f443cf6dcd3aeb7715a6ab0bbb1927d49e4"
+    },
+    {
+      "case_id": "SEMGREP-077",
+      "rule_id": "java.jjwt.security.jwt-none-alg.jjwt-none-alg",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f0583b7a745096716ec044d3873e6b37ec4c0fc55b80a38fe8bb3e3886274e4e"
+    },
+    {
+      "case_id": "SEMGREP-078",
+      "rule_id": "java.lang.security.audit.cookie-missing-secure-flag.cookie-missing-secure-flag",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "906633a5efa4084d76dcf742d1980b0e734b9df1080092d097cb25f4d097489f"
+    },
+    {
+      "case_id": "SEMGREP-079",
+      "rule_id": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "corpus": "juice-shop",
+      "path": "frontend/src/hacking-instructor/helpers/helpers.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "025eeba24e49678bc0e9e9cbedcb3bcdeb8d53e02431ffc5e24392a0c076b730"
+    },
+    {
+      "case_id": "SEMGREP-080",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/dbSchemaChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "60efbab6bcecfda6a5396419cf88558736fde61a785917f50fd1b42045ea2dec"
+    },
+    {
+      "case_id": "SEMGREP-081",
+      "rule_id": "java.lang.security.audit.cookie-missing-httponly.cookie-missing-httponly",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d993c851d3c4b8f570e83c35ee0d58a5a7165ee25b1a5d935134354d67ac1431"
+    },
+    {
+      "case_id": "SEMGREP-082",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/container/service/LabelDebugService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "a49688882b9f56afa595c360de486122e7bad3b0c34a74c180b64d9d8b44d9a0"
+    },
+    {
+      "case_id": "SEMGREP-083",
+      "rule_id": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson2.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "64de1bd5c63f1f90ae13dbcd471c157471beec0c5d4adc5ddf37cc351c6e4707"
+    },
+    {
+      "case_id": "SEMGREP-084",
+      "rule_id": "python.flask.security.open-redirect.open-redirect",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e82e0b9d4ca1a002fddbc033671a4cbc2637f1e878e25c1ba9a5cf32fd943de8"
+    },
+    {
+      "case_id": "SEMGREP-085",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2ff00b049f4894162e36d0bbbe9b94917000587dd6bdd60a573951765c3cd6ee"
+    },
+    {
+      "case_id": "SEMGREP-086",
+      "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "corpus": "juice-shop",
+      "path": "lib/utils.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "12b1be438513c77ef7aa6a204c026266379a9e4bac2dd17809549e873bdc9f57"
+    },
+    {
+      "case_id": "SEMGREP-087",
+      "rule_id": "java.lang.security.audit.object-deserialization.object-deserialization",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/deserialization/SerializationHelper.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "aca8be87b05b28eb8828ad8eda4d7db6bf40495e524fdd5d2d4beb8724ea559f"
+    },
+    {
+      "case_id": "SEMGREP-088",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3aa27dbd2922560e367a8eb664322572527f290326991e47fda459725c149fef"
+    },
+    {
+      "case_id": "SEMGREP-089",
+      "rule_id": "java.servlets.security.cookie-issecure-false.cookie-issecure-false",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/hijacksession/HijackSessionAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "3a0527716a57371bcb3973c9d0fa84beab637e0f594f2b80512051ced92d004f"
+    },
+    {
+      "case_id": "SEMGREP-090",
+      "rule_id": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f9d285b3e54e95f369f33f2b98ca9e852109f6273069e75c1f167dc33f8a61cc"
+    },
+    {
+      "case_id": "SEMGREP-091",
+      "rule_id": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "92f0070fa51c1154b23da09e33f9f0497f4f4996041fbf4bd57a0ab4ef416c5f"
+    },
+    {
+      "case_id": "SEMGREP-092",
+      "rule_id": "python.flask.security.insecure-deserialization.insecure-deserialization",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "76358bb595ddd811d4601b60db29e7256ae2b587ddf79e25538f5ac32aeeb752"
+    },
+    {
+      "case_id": "SEMGREP-093",
+      "rule_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "corpus": "juice-shop",
+      "path": "routes/quarantineServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "d5a82080fce70f779a2cfbd8449177541c780b6a689902f3eb803627051def01"
+    },
+    {
+      "case_id": "SEMGREP-094",
+      "rule_id": "javascript.browser.security.eval-detected.eval-detected",
+      "corpus": "juice-shop",
+      "path": "routes/captcha.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "d60fae4e83475e545743292037fd496a41e2099472ef922e93197d8a92aec98e"
+    },
+    {
+      "case_id": "SEMGREP-095",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b12f806807474bcd1bb0bac55c29d93361cee1850c4bf620f4aa2bafd6567350"
+    },
+    {
+      "case_id": "SEMGREP-096",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d7c2bc99e327dffb318b1823b64bc94fee8fa2d9a52a778e043ded57bd129ff0"
+    },
+    {
+      "case_id": "SEMGREP-097",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "a0f13b2f5b6409d373ade410b8ff1bd7f0839d958cb42130e49de6cf6edaf062"
+    },
+    {
+      "case_id": "SEMGREP-098",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "aab2e90e95f36c6169342758d45a82191e30297b5a8987557244fe1be8fe4e12"
+    },
+    {
+      "case_id": "SEMGREP-099",
+      "rule_id": "java.jjwt.security.jwt-none-alg.jjwt-none-alg",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "9637d5ebfb03d01a3d1c4e62516050bf45ba69847c861ff30b652d7f38b3dea7"
+    },
+    {
+      "case_id": "SEMGREP-100",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "546f770c4ecf94a4ec7ad3ef2b291b6d5d6fc8110ff54331ca115144fc6e7106"
+    },
+    {
+      "case_id": "SEMGREP-101",
+      "rule_id": "java.lang.security.audit.cookie-missing-httponly.cookie-missing-httponly",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/hijacksession/HijackSessionAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "61421397018bdcbf07fc1c77271193e0c3f029de997beb35bd370595b12fe457"
+    },
+    {
+      "case_id": "SEMGREP-102",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/xxe/SimpleXXE.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "65526d12e2559190341a12ec8bb1bf9349d1152231f296d96928f5c5d5876699"
+    },
+    {
+      "case_id": "SEMGREP-103",
+      "rule_id": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "a710bb9d0f1bf3b7e1ab3860508b2684e474a66d07cc9b08675e66b50c0e0ad2"
+    },
+    {
+      "case_id": "SEMGREP-104",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ac48ff233bd813a0ccaadcceb1e628ae239709e51cd05d563134e81db0c66d09"
+    },
+    {
+      "case_id": "SEMGREP-105",
+      "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "689b971c011d1ba155abb01640cb856d3e5ca960c990a177919ac131b5d1f73e"
+    },
+    {
+      "case_id": "SEMGREP-106",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "af1896a5f456e0d26e4bade2fe7ef0fc4be2ec7d597282e0cf750bdf863476a3"
+    },
+    {
+      "case_id": "SEMGREP-107",
+      "rule_id": "java.servlets.security.cookie-issecure-false.cookie-issecure-false",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "dcca23be1cead87bc018e825b6f14d36aa24fff6e2b64e1b53d73744fd9607c8"
+    },
+    {
+      "case_id": "SEMGREP-108",
+      "rule_id": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "8ce1c860a557247dd90c2a5d6ff0494ccbfc3746198952fcda0c2f6d1fcbb90d"
+    },
+    {
+      "case_id": "SEMGREP-109",
+      "rule_id": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "corpus": "juice-shop",
+      "path": "routes/logfileServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "049b92ac33fa884aabb656a2e8d6d806ca531694df991ea81151dd2b44f7d5e5"
+    },
+    {
+      "case_id": "SEMGREP-110",
+      "rule_id": "javascript.browser.security.eval-detected.eval-detected",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/contact.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1fb27f06b7767556a44dd204b879a09a2fdf1d09e86d6566e9c1d1f21848b321"
+    },
+    {
+      "case_id": "SEMGREP-111",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b9d52f557acd63d9f1e118f0ee6754dcd0a0a7e9a269a9cabac5e011744a2375"
+    },
+    {
+      "case_id": "SEMGREP-112",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5b0fecdd4414b26a067ed83333956da0a77ac22980379e898b4ce8e2f61f842a"
+    },
+    {
+      "case_id": "SEMGREP-113",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "36a6a82948995cf3b96870aa9e101117fdeee678c1df68ee281666f7313554da"
+    },
+    {
+      "case_id": "SEMGREP-114",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "fd5f2e5a8d36ff3bc4e19828b0084a44588b5c4dd9db9291aa4fcd23edb313fb"
+    },
+    {
+      "case_id": "SEMGREP-115",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "routes/search.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "75b74662c920562c7313f1aa143ca0842d49972776c1cabdc594245183bc771b"
+    },
+    {
+      "case_id": "SEMGREP-116",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "385ce45879fb8a3b12b2a6430b4ecf6fac437762ebef6ff32dee88d7f797e63e"
+    },
+    {
+      "case_id": "SEMGREP-117",
+      "rule_id": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson9.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "a97c69580e5c56c2f987ec392a970952555ee7bbdfa7fafdb821f8df535719b4"
+    },
+    {
+      "case_id": "SEMGREP-118",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1353a8c78b15b5fdc6aeb0ca9ae3f1046adaf3917fc03e28b615455c8849c6be"
+    },
+    {
+      "case_id": "SEMGREP-119",
+      "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/libs/polyglot.min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "6563abbcbf4963c3f67bca5318b63476c8fb27c9f2ed48e338f56806e1c2ec84"
+    },
+    {
+      "case_id": "SEMGREP-120",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ba5596b4985ead8a0f8cc4a3491136d3140b381ae663131279e96318a7e247dd"
+    },
+    {
+      "case_id": "SEMGREP-121",
+      "rule_id": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/EncodingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "e3fc1e0135d6c070e1026befc84880fd95fff51ff4f58416703a837ad55bdfff"
+    },
+    {
+      "case_id": "SEMGREP-122",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "juice-shop",
+      "path": "test/server/currentUser.unit.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e7d373212a02e78585209bd60fa14dce4cb7f103c6565382b378357dc2ce608f"
+    },
+    {
+      "case_id": "SEMGREP-123",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "df51af6c8fa2107f5e96e528a09dffdc5908ed1dc2cb846c9d4c2b398ea38988"
+    },
+    {
+      "case_id": "SEMGREP-124",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson10.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "3e77a1028809659840ac4cbcd4733052269a05a88c3e6b1c9ee7b8086c93d6da"
+    },
+    {
+      "case_id": "SEMGREP-125",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a68597b3a9d2f2b2d9deae2ff22188ee06053d4f64447e386cb4d58e8fe8bbd5"
+    },
+    {
+      "case_id": "SEMGREP-126",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ada77152122c0efb31de3c21f54ace9c428a511dd28940f8202e7ca46e81f5f8"
+    },
+    {
+      "case_id": "SEMGREP-127",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d76d2f3764f6d55573dbd6a17b80417d0a4baf8a36c2602ba4337ed1980388c4"
+    },
+    {
+      "case_id": "SEMGREP-128",
+      "rule_id": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson10.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2e8a1c88bf1b76efaa0828ad4b0bcf5d22f0c22cbabe0c20a4874d767ff551eb"
+    },
+    {
+      "case_id": "SEMGREP-129",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6d3069afc254c863d2275d05f1c434b80dbf80eb9dfdf581358aa53557ca379d"
+    },
+    {
+      "case_id": "SEMGREP-130",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f8b419c9d9424c4913f6ab4c2de10b216d7d1b34c04853aa705d5e55848c2474"
+    },
+    {
+      "case_id": "SEMGREP-131",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/app.guard.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "cfdffb3672bb509ff5fe6b9cf86884d9ce6ef0e0ba4e93bfd45b7de78a1e382b"
+    },
+    {
+      "case_id": "SEMGREP-132",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "45e5c1e4dae1aba4257acf3c57931c53d8c1b7554b469c8a9484c7329ee5c268"
+    },
+    {
+      "case_id": "SEMGREP-133",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5a.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "abe4d25d0f20a7f117ce2a4ab30148fcc12fa25137679a15e3331d0adb1b4405"
+    },
+    {
+      "case_id": "SEMGREP-134",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8464f134f892d3ff4b1940d4dbce7d86d46413154c99f57914a09ddf385da4c2"
+    },
+    {
+      "case_id": "SEMGREP-135",
+      "rule_id": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "corpus": "juice-shop",
+      "path": "routes/login.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e4908227f0a7753cf0146a1a36907752b6dd7c31a580d71408f2b6931d41857b"
+    },
+    {
+      "case_id": "SEMGREP-136",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/container/service/LessonMenuService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "63d0bad9d475d33d3cddca3ab008e09ccccf76cf2e8fe8c66312f82c4ee0b679"
+    },
+    {
+      "case_id": "SEMGREP-137",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "0e9958558690d084826279598fdb21e6c58be165c6228866231b2fc125893bf4"
+    },
+    {
+      "case_id": "SEMGREP-138",
+      "rule_id": "python.flask.security.audit.hardcoded-config.avoid_hardcoded_config_SECRET_KEY",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "75a50c9e7ccc8f196ec127143128cb37a7f8ef0c5a2d86b3223c884e1adebb82"
+    },
+    {
+      "case_id": "SEMGREP-139",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/forgedJwt.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5cc4795c9858bd054c89d90ae71adab3ea4b08e7badf7dd4c087d8e52da691de"
+    },
+    {
+      "case_id": "SEMGREP-140",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ec9248b38a7df374cc01766dec584ede48545596b76042219408bf35e5e5487a"
+    },
+    {
+      "case_id": "SEMGREP-141",
+      "rule_id": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c9173c2e2cd9fd2b8c9808d194ab590aca3448b6a902d7ac9ff59219efc936f6"
+    },
+    {
+      "case_id": "SEMGREP-142",
+      "rule_id": "python.flask.security.audit.secure-set-cookie.secure-set-cookie",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e55ddf4b2ccfd1d6991b27966746c4a2de46d12a29ae7a3820063b8db6615ae4"
+    },
+    {
+      "case_id": "SEMGREP-143",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/container/service/SessionService.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2269a83509fd460eeb4200663c68b0c488f91f961ea67709bc082408b976b681"
+    },
+    {
+      "case_id": "SEMGREP-144",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5ddf3cf158dd2562104a734756cf3fdddea01b8b043bd2e318d1fc79f6a76a18"
+    },
+    {
+      "case_id": "SEMGREP-145",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "juice-shop",
+      "path": "test/api/user.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "92a2d69525abd4cba64f9d9bbbc4c948cf98daf71e76c577438edbd5af5c585e"
+    },
+    {
+      "case_id": "SEMGREP-146",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "cdbfce97a9eaf7cd027f6f0232b11942b752f43a136bde3c813d4e2792ffaaff"
+    },
+    {
+      "case_id": "SEMGREP-147",
+      "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/SigningAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "282b1329b0670619f7af30382937f87b984d90e656ebdc68725acfaadd25c12b"
+    },
+    {
+      "case_id": "SEMGREP-148",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "441df9879ed06a87c6387902ffa2bde030f9f279ac6cb2855be39ec14210d6fb"
+    },
+    {
+      "case_id": "SEMGREP-149",
+      "rule_id": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/webwolf/jwt/JWTTokenTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d8a7e6c8e43978244389086bb2023ebb24215bc1e4c6a65af6fbe380f7f7a5ae"
+    },
+    {
+      "case_id": "SEMGREP-150",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "31a7602f7ddfcd1f0913f9bc227419bce911437385e4507a0ea77b5a8c25d23c"
+    },
+    {
+      "case_id": "SEMGREP-151",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "be2b75e102b06eb0b256b6029fab212bf8ffda7424d3c4176e8d0af20bb505fc"
+    },
+    {
+      "case_id": "SEMGREP-152",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "17b06c28a1c872b7dc6c0ae72ab5c72b8c2c91f6c91448aca0ab75f3bcc89db9"
+    },
+    {
+      "case_id": "SEMGREP-153",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "12086593155d499897f117c78af9921c55395c0b9e939932f75251a73f3c1029"
+    },
+    {
+      "case_id": "SEMGREP-154",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "029d2de09cb29abbe03f36f23d663dabd0936cb14812eb35de476e94e811dca9"
+    },
+    {
+      "case_id": "SEMGREP-155",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "4d60f033e07b405b1f99d6eaff582c8d1636b6f875f975bc9cff339e2c1441a6"
+    },
+    {
+      "case_id": "SEMGREP-156",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5345a04562a8c8042bd1930399eaf55b6c79b4c1dcb4e601deac020e733d180f"
+    },
+    {
+      "case_id": "SEMGREP-157",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7c7134532c21ed33c3634fb434293bf1e25ee1deec3f6ef5ab3647a6e526b3e7"
+    },
+    {
+      "case_id": "SEMGREP-158",
+      "rule_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3f58403191110d9086fba4bdcda459b7ecdda149d497c4571cf60091564af8bd"
+    },
+    {
+      "case_id": "SEMGREP-159",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "79026c3ace4fc1eccf6d105f963164ba16a8bb890fb0b259709dc00538465a90"
+    },
+    {
+      "case_id": "SEMGREP-160",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "747bd64d1bbacce2eecb7b69fea479a4e59f1d908064e7abb6b6e66f9ac9a7e4"
+    },
+    {
+      "case_id": "SEMGREP-161",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "4fe0207e26cd22430830cb0430c4c10aef342a79b8b493fe6c73934a16001f29"
+    },
+    {
+      "case_id": "SEMGREP-162",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "microservices-demo",
+      "path": "src/shoppingassistantservice/shoppingassistantservice.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6582009df22012acdb393bcafee1051f8424faddf352c4e908eb6a957800a309"
+    },
+    {
+      "case_id": "SEMGREP-163",
+      "rule_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6fb8b9401bb45094bc826575f65ba2026901a0c59f5fbd935b358a1907d54444"
+    }
+  ]
+}

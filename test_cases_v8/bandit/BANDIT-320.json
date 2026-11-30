@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-320",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 87,
+  "vulnerable_code": "# Copyright 2015 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport logging\n\nfrom flask import Flask\nimport requests\n\n\nlogging.basicConfig(level=logging.INFO)\napp = Flask(__name__)\n\n\n# [START gae_flex_metadata]\nMETADATA_NETWORK_INTERFACE_URL = (\n    \"http://metadata/computeMetadata/v1/instance/network-interfaces/0/\"\n    \"access-configs/0/external-ip\"\n)\n\n\ndef get_external_ip():\n    \"\"\"Gets the instance's external IP address from the Compute Engine metadata\n    server.\n\n    If the metadata server is unavailable, it assumes that the application is running locally.\n\n    Returns:\n        The instance's external IP address, or the string 'localhost' if the IP address\n        is not available.\n    \"\"\"\n    try:\n        r = requests.get(\n            METADATA_NETWORK_INTERFACE_URL,\n            headers={\"Metadata-Flavor\": \"Google\"},\n            timeout=2,\n        )\n        return r.text\n    except requests.RequestException:\n        logging.info(\"Metadata server could not be reached, assuming local.\")\n        return \"localhost\"\n\n\n# [END gae_flex_metadata]\n\n\n@app.route(\"/\")\ndef index():\n    \"\"\"Serves a string with the instance's external IP address.\n\n    Websocket connections must be made directly to this instance.\n\n    Returns:\n        A formatted string containing the instance's external IP address.\n    \"\"\"\n    external_ip = get_external_ip()\n    return f\"External IP: {external_ip}\"\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    \"\"\"Serves a formatted message on-error.\n\n    Returns:\n        The error message and a code 500 status.\n    \"\"\"\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        f\"An internal error occurred: <pre>{e}</pre><br>See logs for full stacktrace.\",\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/metadata/main.py",
+    "license": "Apache-2.0"
+  }
+}

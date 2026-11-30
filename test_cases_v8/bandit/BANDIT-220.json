@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-220",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 41,
+  "vulnerable_code": "# Copyright 2023 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START composer_check_moved_tables]\n\"\"\"\nWhen upgrading Airflow to a newer version,\nit might happen that some data cannot be migrated,\noften because of constraint changes in the metadata base.\nThis file contains 2 DAGs:\n\n1. 'list_moved_tables_after_upgrade_dag'\n  Prints the rows which failed to be migrated.\n2. 'rename_moved_tables_after_upgrade_dag'\n  Renames the table which contains the failed migrations. This will remove the\n  warning message from airflow.\n\"\"\"\n\nimport datetime\nimport logging\n\nfrom airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom airflow.providers.postgres.hooks.postgres import PostgresHook\nfrom airflow.settings import AIRFLOW_MOVED_TABLE_PREFIX\n\n\ndef get_moved_tables():\n    hook = PostgresHook(postgres_conn_id=\"airflow_db\")\n    return hook.get_records(\n        \"SELECT schemaname, tablename FROM pg_catalog.pg_tables WHERE tablename\"\n        f\" LIKE '{AIRFLOW_MOVED_TABLE_PREFIX}_%'\"\n    )\n\n\ndef list_moved_records():\n    tables = get_moved_tables()\n    if not tables:\n        logging.info(\"No moved tables found\")\n        return\n\n    hook = PostgresHook(postgres_conn_id=\"airflow_db\")\n    for schema, table in tables:\n        df = hook.get_pandas_df(f\"SELECT * FROM {schema}.{table}\")\n        logging.info(df.to_markdown())\n\n\ndef rename_moved_tables():\n    tables = get_moved_tables()\n    if not tables:\n        return\n\n    hook = PostgresHook(postgres_conn_id=\"airflow_db\")\n    for schema, table in tables:\n        hook.run(f\"ALTER TABLE {schema}.{table} RENAME TO _abandoned_{table}\")\n\n\nwith DAG(\n    dag_id=\"list_moved_tables_after_upgrade_dag\",\n    start_date=datetime.datetime(2023, 1, 1),\n    schedule_interval=None,\n    catchup=False,\n):\n    t1 = PythonOperator(\n        task_id=\"list_moved_records\", python_callable=list_moved_records\n    )\n\nwith DAG(\n    dag_id=\"rename_moved_tables_after_upgrade_dag\",\n    start_date=datetime.datetime(2023, 1, 1),\n    schedule_interval=None,\n    catchup=False,\n) as dag:\n    t1 = PythonOperator(\n        task_id=\"rename_moved_tables\", python_callable=rename_moved_tables\n    )\n\n# [END composer_check_moved_tables]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "composer/workflows/airflow_moved_tables.py",
+    "license": "Apache-2.0"
+  }
+}

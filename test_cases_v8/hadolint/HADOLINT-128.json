@@ -1,0 +1,18 @@
+{
+  "case_id": "HADOLINT-128",
+  "scanner": "Hadolint",
+  "rule_id": "DL1000",
+  "rule_name": "DL1000",
+  "rule_description": "unexpected '#'\nexpecting a new line followed by the next instruction",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 48,
+  "vulnerable_code": "# syntax=docker/dockerfile:1.4\n\n# if you're doing anything beyond your local machine, please pin this to a specific version at https://hub.docker.com/_/node/\nFROM node:lts-slim AS development\n\n# set our node environment, either development or production\n# defaults to production, compose overrides this to development on build and run\nARG NODE_ENV=production\nENV NODE_ENV $NODE_ENV\n\nWORKDIR /code\n\n# default to port 80 for node, and 9229 and 9230 (tests) for debug\nARG PORT=80\nENV PORT $PORT\nEXPOSE $PORT 9229 9230\n\nCOPY package.json /code/package.json\nCOPY package-lock.json /code/package-lock.json\nCOPY .npmrc .\nCOPY .yarnrc.yml .\nRUN npm ci\n\n# check every 30s to ensure this service returns HTTP 200\nHEALTHCHECK --interval=30s \\\n  CMD node healthcheck.js\n\n# copy in our source code last, as it changes the most\nCOPY . /code\n\n# if you want to use npm start instead, then use `docker run --init in production`\n# so that signals are passed properly. Note the code in index.js is needed to catch Docker signals\n# using node here is still more graceful stopping then npm with --init afaik\n# I still can't come up with a good production way to run with npm and graceful shutdown\nCMD [ \"node\", \"src/index.js\" ]\n\nFROM development as dev-envs\nRUN <<EOF\napt-get update\napt-get install -y --no-install-recommends git\nEOF\n\nRUN <<EOF\nuseradd -s /bin/bash -m vscode\ngroupadd docker\nusermod -aG docker vscode\nEOF\n# install Docker tools (cli, buildx, compose)\nCOPY --from=gloursdocker/docker / /\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "react-express-mysql/backend/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

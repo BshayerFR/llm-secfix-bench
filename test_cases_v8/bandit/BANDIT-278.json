@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-278",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 53,
+  "vulnerable_code": "# Copyright 2026 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START bigquery_query_external_bigtable]\nfrom google.cloud import bigquery\n\n\ndef query_external_bigtable(\n    project_id: str,\n    bigtable_instance_id: str,\n    bigtable_table_id: str,\n) -> None:\n    \"\"\"Configures and queries a temporary BigQuery external table backed by Cloud Bigtable.\n\n    Args:\n        project_id: Google Cloud project ID (for example, 'example-project').\n        bigtable_instance_id: Cloud Bigtable instance ID hosting the source table\n            (for example, 'example-bt-instance').\n        bigtable_table_id: Cloud Bigtable table ID containing the column family\n            (for example, 'example_bt_table').\n    \"\"\"\n    client = bigquery.Client(project=project_id)\n    temp_table_name = \"example_bigtable_temp\"\n    source_uri = (\n        f\"https://googleapis.com/bigtable/projects/{project_id}\"\n        f\"/instances/{bigtable_instance_id}/tables/{bigtable_table_id}\"\n    )\n\n    # Map the Cloud Bigtable column family into a temporary table definition for a single query job.\n    external_config = bigquery.ExternalConfig(\"BIGTABLE\")\n    external_config.source_uris = [source_uri]\n    external_config.bigtable_options.read_rowkey_as_string = True\n    family = bigquery.BigtableColumnFamily()\n    family.family_id = \"stats_summary\"\n    family.type_ = \"STRING\"\n    family.encoding = \"TEXT\"\n    external_config.bigtable_options.column_families = [family]\n\n    job_config = bigquery.QueryJobConfig(\n        table_definitions={temp_table_name: external_config}\n    )\n    sql = f\"\"\"\n        SELECT\n          rowkey,\n          stats_summary\n        FROM `{temp_table_name}`\n        ORDER BY rowkey ASC\n        LIMIT 10;\n    \"\"\"\n\n    print(f\"Querying temporary Cloud Bigtable table mapped to {source_uri}\")\n    query_job = client.query(sql, job_config=job_config)\n    rows = list(query_job.result())\n\n    print(f\"Resource ID: {source_uri}\")\n    print(f\"Job ID: {query_job.job_id}\")\n    print(f\"Rows Returned: {len(rows)}\")\n    print(f\"Temporary Table: {temp_table_name}\")\n\n\n# [END bigquery_query_external_bigtable]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/biglake/bigquery_query_external_bigtable.py",
+    "license": "Apache-2.0"
+  }
+}

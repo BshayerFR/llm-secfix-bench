@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-108",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 61,
+  "vulnerable_code": "# Copyright 2015 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport io\nimport os\nimport uuid\n\nimport flask\nimport flask.testing\nfrom google.cloud import storage\nimport pytest\n\nimport requests\n\nimport main\n\n\n@pytest.fixture\ndef client() -> flask.testing.FlaskClient:\n    main.app.testing = True\n    return main.app.test_client()\n\n\ndef test_index(client: flask.testing.FlaskClient) -> None:\n    r = client.get(\"/\")\n    assert r.status_code == 200\n\n\n@pytest.fixture(scope=\"module\")\ndef blob_name() -> str:\n    name = f\"gae-flex-storage-{uuid.uuid4()}\"\n    yield name\n\n    bucket = storage.Client().bucket(os.environ[\"CLOUD_STORAGE_BUCKET\"])\n    blob = bucket.blob(name)\n    blob.delete()\n\n\ndef test_upload(client: flask.testing.FlaskClient, blob_name: str) -> None:\n    # Upload a simple file\n    file_content = b\"This is some test content.\"\n\n    r = client.post(\"/upload\", data={\"file\": (io.BytesIO(file_content), blob_name)})\n\n    assert r.status_code == 200\n\n    # The app should return the public cloud storage URL for the uploaded\n    # file. Download and verify it.\n    cloud_storage_url = r.data.decode(\"utf-8\")\n    r = requests.get(cloud_storage_url)\n    assert r.text.encode(\"utf-8\") == file_content\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/storage/main_test.py",
+    "license": "Apache-2.0"
+  }
+}

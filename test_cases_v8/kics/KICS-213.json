@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-213",
+  "scanner": "KICS",
+  "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+  "rule_name": "Apt Get Install Pin Version Not Defined",
+  "rule_description": "When installing a package, its pin version should be defined",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 4,
+  "vulnerable_code": "FROM node:18-slim\n\n# add curl for healthcheck\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends curl tini && \\\n    rm -rf /var/lib/apt/lists/*\n\nWORKDIR /usr/local/app\n\n# have nodemon available for local dev use (file watching)\nRUN npm install -g nodemon\n\nCOPY package*.json ./\n\nRUN npm ci && \\\n npm cache clean --force && \\\n mv /usr/local/app/node_modules /node_modules\n\nCOPY . .\n\nENV PORT=80\nEXPOSE 80\n\nENTRYPOINT [\"/usr/bin/tini\", \"--\"]\nCMD [\"node\", \"server.js\"]\n",
+  "source": {
+    "corpus": "example-voting-app",
+    "url": "https://github.com/dockersamples/example-voting-app",
+    "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+    "path": "result/Dockerfile",
+    "license": "Apache-2.0"
+  }
+}

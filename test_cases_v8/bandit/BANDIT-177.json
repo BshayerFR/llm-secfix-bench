@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-177",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 44,
+  "vulnerable_code": "#!/usr/bin/env python\n\n# Copyright 2016 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\"\"\"Example of authenticating using access tokens directly on Compute Engine.\n\nFor more information, see the README.md under /compute.\n\"\"\"\n\n# [START compute_auth_access_token]\n\nimport argparse\n\nimport requests\n\n\nMETADATA_URL = \"http://metadata.google.internal/computeMetadata/v1/\"\nMETADATA_HEADERS = {\"Metadata-Flavor\": \"Google\"}\nSERVICE_ACCOUNT = \"default\"\n\n\ndef get_access_token() -> str:\n    \"\"\"\n    Retrieves access token from the metadata server.\n\n    Returns:\n        The access token.\n    \"\"\"\n    url = f\"{METADATA_URL}instance/service-accounts/{SERVICE_ACCOUNT}/token\"\n\n    # Request an access token from the metadata server.\n    r = requests.get(url, headers=METADATA_HEADERS)\n    r.raise_for_status()\n\n    # Extract the access token from the response.\n    access_token = r.json()[\"access_token\"]\n\n    return access_token\n\n\ndef list_buckets(project_id: str, access_token: str) -> dict:\n    \"\"\"\n    Calls Storage API to retrieve a list of buckets.\n\n    Args:\n        project_id: name of the project to list buckets from.\n        access_token: access token to authenticate with.\n\n    Returns:\n        Response from the API.\n    \"\"\"\n    url = \"https://www.googleapis.com/storage/v1/b\"\n    params = {\"project\": project_id}\n    headers = {\"Authorization\": f\"Bearer {access_token}\"}\n\n    r = requests.get(url, params=params, headers=headers)\n    r.raise_for_status()\n\n    return r.json()\n\n\ndef main(project_id: str) -> None:\n    \"\"\"\n    Retrieves access token from metadata server and uses it to list\n    buckets in a project.\n\n    Args:\n        project_id: name of the project to list buckets from.\n    \"\"\"\n    access_token = get_access_token()\n    buckets = list_buckets(project_id, access_token)\n    print(buckets)\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser(\n        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter\n    )\n    parser.add_argument(\"project_id\", help=\"Your Google Cloud project ID.\")\n\n    args = parser.parse_args()\n\n    main(args.project_id)\n# [END compute_auth_access_token]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "compute/auth/access_token.py",
+    "license": "Apache-2.0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-184",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 41,
+  "vulnerable_code": "# Copyright 2026 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START bigquery_vector_search_brute_force]\nfrom google.cloud import bigquery\n\n\ndef vector_search_brute_force(\n    project_id: str,\n) -> None:\n    \"\"\"Runs an exact brute-force vector similarity search over BBC news embeddings.\n\n    Args:\n        project_id: Google Cloud project ID used to bill the query job\n            (for example, 'example-project').\n    \"\"\"\n    client = bigquery.Client(project=project_id)\n    # Query the public BBC News dataset in bigquery-public-data\n    # (https://cloud.google.com/bigquery/public-data).\n    table_ref = \"bigquery-public-data.bbc_news.fulltext\"\n    # Pass a 768-dimensional query vector and enable use_brute_force for exact distance calculation.\n    category_filter = \"tech\"\n    query_embedding = [0.01] * 768\n    job_config = bigquery.QueryJobConfig(\n        query_parameters=[\n            bigquery.ScalarQueryParameter(\"category_filter\", \"STRING\", category_filter),\n            bigquery.ArrayQueryParameter(\"query_embedding\", \"FLOAT64\", query_embedding),\n        ]\n    )\n    sql = f\"\"\"\n        SELECT\n          base.title AS matched_title,\n          base.category AS matched_category,\n          distance\n        FROM VECTOR_SEARCH(\n          (\n            SELECT\n              title,\n              category,\n              body_embedded\n            FROM `{table_ref}`\n            WHERE category = @category_filter\n              AND ARRAY_LENGTH(body_embedded) = 768\n          ),\n          'body_embedded',\n          (SELECT @query_embedding AS query_embedding),\n          query_column_to_search => 'query_embedding',\n          top_k => 5,\n          distance_type => 'COSINE',\n          options => '{{\"use_brute_force\": true}}'\n        )\n        ORDER BY distance ASC, matched_title ASC;\n    \"\"\"\n\n    print(\n        f\"Running brute-force vector search on {table_ref} (category={category_filter})\"\n    )\n    query_job = client.query(sql, job_config=job_config)\n    rows = list(query_job.result())\n\n    print(f\"Resource ID: {table_ref}\")\n    print(\"Distance Type: COSINE\")\n    print(f\"Embedding Dimensions: {len(query_embedding)}\")\n    print(f\"Job ID: {query_job.job_id}\")\n    print(f\"Neighbors Returned: {len(rows)}\")\n\n\n# [END bigquery_vector_search_brute_force]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/vector_search/bigquery_vector_search_brute_force.py",
+    "license": "Apache-2.0"
+  }
+}

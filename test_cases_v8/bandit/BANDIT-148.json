@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-148",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 48,
+  "vulnerable_code": "#!/usr/bin/env python\n\n# Copyright 2016 Google Inc.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#    http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\"\"\"Example of using the Compute Engine API to watch for maintenance notices.\n\nFor more information, see the README.md under /compute.\n\"\"\"\n\n# [START compute_metadata_watch_maintenance_notices]\nimport time\nfrom typing import Callable, NoReturn, Optional\n\nimport requests\n\n\nMETADATA_URL = \"http://metadata.google.internal/computeMetadata/v1/\"\nMETADATA_HEADERS = {\"Metadata-Flavor\": \"Google\"}\n\n\ndef wait_for_maintenance(callback: Callable[[Optional[str]], None]) -> NoReturn:\n    \"\"\"Start an infinite loop waiting for maintenance signal.\n\n    Args:\n        callback: Function to be called when a maintenance is scheduled.\n\n    Returns:\n        Never returns, unless there's an error.\n    \"\"\"\n    url = METADATA_URL + \"instance/maintenance-event\"\n    last_maintenance_event = None\n    # [START compute_metadata_hanging_get_etag]\n    last_etag = \"0\"\n\n    while True:\n        r = requests.get(\n            url,\n            params={\"last_etag\": last_etag, \"wait_for_change\": True},\n            headers=METADATA_HEADERS,\n        )\n\n        # During maintenance the service can return a 503, so these should\n        # be retried.\n        if r.status_code == 503:\n            time.sleep(1)\n            continue\n        r.raise_for_status()\n\n        last_etag = r.headers[\"etag\"]\n        # [END compute_metadata_hanging_get_etag]\n\n        if r.text == \"NONE\":\n            maintenance_event = None\n        else:\n            maintenance_event = r.text\n\n        if maintenance_event != last_maintenance_event:\n            last_maintenance_event = maintenance_event\n            callback(maintenance_event)\n\n\ndef maintenance_callback(event: Optional[str]) -> None:\n    \"\"\"Example callback function to handle the maintenance event.\n\n    Args:\n        event: details about scheduled maintenance.\n    \"\"\"\n    if event:\n        print(f\"Undergoing host maintenance: {event}\")\n    else:\n        print(\"Finished host maintenance\")\n\n\ndef main():\n    wait_for_maintenance(maintenance_callback)\n\n\nif __name__ == \"__main__\":\n    main()\n# [END compute_metadata_watch_maintenance_notices]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "compute/metadata/main.py",
+    "license": "Apache-2.0"
+  }
+}

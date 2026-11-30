@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-309",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 43,
+  "vulnerable_code": "# Copyright 2020 Google, LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#    http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport os\n\nimport bleach\nfrom flask import Flask, request\nimport markdown\n\n\napp = Flask(__name__)\n\n\n@app.route(\"/\", methods=[\"POST\"])\ndef index():\n    \"\"\"Parses the markdown and outputs the formatted HTML\"\"\"\n    data = request.get_data(as_text=True)\n    html = markdown.markdown(data)\n\n    # Keep the paragraph tags\n    allowed_tags = list(bleach.sanitizer.ALLOWED_TAGS) + [\"p\"]\n    # Sanitize and return\n    clean = bleach.clean(html, strip=True, tags=allowed_tags)\n    return clean\n\n\nif __name__ == \"__main__\":\n    PORT = int(os.getenv(\"PORT\")) if os.getenv(\"PORT\") else 8080\n\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Cloud Run. See entrypoint in Dockerfile.\n    app.run(host=\"127.0.0.1\", port=PORT, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "run/markdown-preview/renderer/main.py",
+    "license": "Apache-2.0"
+  }
+}

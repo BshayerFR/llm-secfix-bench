@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-298",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 96,
+  "vulnerable_code": "# Copyright 2015 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport logging\nimport os\n\nfrom flask import Flask, request\nfrom twilio import rest\nfrom twilio.twiml import messaging_response, voice_response\n\n\nTWILIO_ACCOUNT_SID = os.environ[\"TWILIO_ACCOUNT_SID\"]\nTWILIO_AUTH_TOKEN = os.environ[\"TWILIO_AUTH_TOKEN\"]\nTWILIO_NUMBER = os.environ[\"TWILIO_NUMBER\"]\n\n\napp = Flask(__name__)\n\n\n# [START gae_flex_twilio_receive_call]\n@app.route(\"/call/receive\", methods=[\"POST\"])\ndef receive_call():\n    \"\"\"Answers a call and replies with a simple greeting.\"\"\"\n    response = voice_response.VoiceResponse()\n    response.say(\"Hello from Twilio!\")\n    return str(response), 200, {\"Content-Type\": \"application/xml\"}\n\n\n# [END gae_flex_twilio_receive_call]\n\n\n# [START gae_flex_twilio_send_sms]\n@app.route(\"/sms/send\")\ndef send_sms():\n    \"\"\"Sends a simple SMS message.\"\"\"\n    to = request.args.get(\"to\")\n    if not to:\n        return (\n            'Please provide the number to message in the \"to\" query string'\n            \" parameter.\"\n        ), 400\n\n    client = rest.Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)\n    rv = client.messages.create(to=to, from_=TWILIO_NUMBER, body=\"Hello from Twilio!\")\n    return str(rv)\n\n\n# [END gae_flex_twilio_send_sms]\n\n\n# [START gae_flex_twilio_receive_sms]\n@app.route(\"/sms/receive\", methods=[\"POST\"])\ndef receive_sms():\n    \"\"\"Receives an SMS message and replies with a simple greeting.\"\"\"\n    sender = request.values.get(\"From\")\n    body = request.values.get(\"Body\")\n\n    message = f\"Hello, {sender}, you said: {body}\"\n\n    response = messaging_response.MessagingResponse()\n    response.message(message)\n    return str(response), 200, {\"Content-Type\": \"application/xml\"}\n\n\n# [END gae_flex_twilio_receive_sms]\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        \"\"\"\n    An internal error occurred: <pre>{}</pre>\n    See logs for full stacktrace.\n    \"\"\".format(\n            e\n        ),\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/twilio/main.py",
+    "license": "Apache-2.0"
+  }
+}

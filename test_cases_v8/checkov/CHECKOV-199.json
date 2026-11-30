@@ -1,0 +1,18 @@
+{
+  "case_id": "CHECKOV-199",
+  "scanner": "Checkov",
+  "rule_id": "CKV_K8S_21",
+  "rule_name": "The default namespace should not be used",
+  "rule_description": "The default namespace should not be used",
+  "language": "yaml",
+  "file": "manifest.yaml",
+  "line": 15,
+  "vulnerable_code": "# Copyright 2024 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\napiVersion: v1\nkind: Service\nmetadata:\n  name: frontend\n  annotations:\n    cloud.google.com/neg: '{\"ingress\": true}'\n    cloud.google.com/backend-config: '{\"default\": \"frontend-backend-config\"}'\nspec:\n  type: ClusterIP\n  selector:\n    app: frontend\n  ports:\n  - name: http\n    port: 80\n    targetPort: 8080\n",
+  "source": {
+    "corpus": "microservices-demo",
+    "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+    "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+    "path": ".github/release-cluster/frontend-service.yaml",
+    "license": "Apache-2.0"
+  }
+}

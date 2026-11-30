@@ -1,0 +1,18 @@
+{
+  "case_id": "HADOLINT-173",
+  "scanner": "Hadolint",
+  "rule_id": "DL3025",
+  "rule_name": "DL3025",
+  "rule_description": "Use arguments JSON notation for CMD and ENTRYPOINT arguments",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 39,
+  "vulnerable_code": "# We need JDK as some of the lessons needs to be able to compile Java code\nFROM docker.io/eclipse-temurin:25-jdk-noble\n\nLABEL name=\"WebGoat: A deliberately insecure Web Application\"\nLABEL maintainer=\"WebGoat team\"\n\nRUN \\\n  useradd -ms /bin/bash webgoat && \\\n  chgrp -R 0 /home/webgoat && \\\n  chmod -R g=u /home/webgoat\n\nUSER webgoat\n\nCOPY --chown=webgoat target/webgoat-*.jar /home/webgoat/webgoat.jar\n\nEXPOSE 8080\nEXPOSE 9090\n\nENV TZ=Europe/Amsterdam\n\nWORKDIR /home/webgoat\nENTRYPOINT [ \"java\", \\\n   \"-Duser.home=/home/webgoat\", \\\n   \"-Dfile.encoding=UTF-8\", \\\n   \"--add-opens\", \"java.base/java.lang=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.util=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.lang.reflect=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.text=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.desktop/java.beans=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.desktop/java.awt.font=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/sun.nio.ch=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.io=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.util=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/sun.nio.ch=ALL-UNNAMED\", \\\n   \"--add-opens\", \"java.base/java.io=ALL-UNNAMED\", \\\n   \"-Drunning.in.docker=true\", \\\n   \"-jar\", \"webgoat.jar\", \"--server.address=0.0.0.0\" ]\n\nHEALTHCHECK --interval=5s --timeout=3s \\\n  CMD curl --fail http://localhost:8080/WebGoat/actuator/health || exit 1\n",
+  "source": {
+    "corpus": "WebGoat",
+    "url": "https://github.com/WebGoat/WebGoat",
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "path": "Dockerfile",
+    "license": "GPL-2.0-or-later"
+  }
+}

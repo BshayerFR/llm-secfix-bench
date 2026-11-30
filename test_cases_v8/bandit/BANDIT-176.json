@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-176",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 36,
+  "vulnerable_code": "# Copyright 2026 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START bigquery_create_procedure]\nfrom google.cloud import bigquery\n\n\ndef create_procedure(\n    project_id: str,\n    dataset_id: str,\n) -> None:\n    \"\"\"Creates a GoogleSQL stored procedure in a BigQuery dataset.\n\n    Args:\n        project_id: Google Cloud project ID (for example, 'example-project').\n        dataset_id: BigQuery dataset ID where the procedure is created\n            (for example, 'example_dataset').\n    \"\"\"\n    client = bigquery.Client(project=project_id)\n    # Use a fixed procedure identifier inside the caller-supplied dataset.\n    # The procedure body queries the public Shakespeare dataset in bigquery-public-data\n    # (https://cloud.google.com/bigquery/public-data).\n    procedure_id = \"example_procedure\"\n    routine_ref = f\"{project_id}.{dataset_id}.{procedure_id}\"\n    sql = f\"\"\"\n        CREATE OR REPLACE PROCEDURE `{routine_ref}`(\n          target_corpus STRING,\n          OUT total_words INT64\n        )\n        BEGIN\n          SET total_words = (\n            SELECT COALESCE(SUM(word_count), 0)\n            FROM `bigquery-public-data.samples.shakespeare`\n            WHERE corpus = target_corpus\n          );\n        END;\n    \"\"\"\n\n    print(f\"Creating stored procedure: {routine_ref}\")\n    query_job = client.query(sql)\n    query_job.result()\n\n    print(f\"Resource ID: {routine_ref}\")\n    print(f\"Job ID: {query_job.job_id}\")\n    print(f\"Procedure ID: {procedure_id}\")\n    print(f\"Statement Type: {query_job.statement_type}\")\n\n\n# [END bigquery_create_procedure]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/stored_procedures/bigquery_create_procedure.py",
+    "license": "Apache-2.0"
+  }
+}

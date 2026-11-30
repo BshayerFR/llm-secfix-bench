@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-194",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 55,
+  "vulnerable_code": "# Copyright 2020 Google, LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#    http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport os\n\nfrom flask import Flask\nfrom flask import make_response\nfrom google.cloud import storage\n\napp = Flask(__name__)\n\n\n@app.route(\"/\", methods=[\"GET\"])\ndef get():\n    bucket_name = os.environ[\"CLOUD_STORAGE_BUCKET\"]\n    blob_name = os.environ[\"BLOB_NAME\"]\n\n    client = storage.Client()\n    bucket = client.bucket(bucket_name)\n    blob = bucket.blob(blob_name)\n\n    response_text = \"\"\n\n    text_to_store = b\"abcde\\n\" + b\"f\" * 1024 * 4 + b\"\\n\"\n    blob.upload_from_string(text_to_store)\n    response_text += \"Stored text in a blob.\\n\\n\"\n\n    stored_contents = blob.download_as_bytes()\n    if stored_contents == text_to_store:\n        response_text += \"Downloaded text matches uploaded text.\\n\\n\"\n    else:\n        response_text += \"Downloaded text DOES NOT MATCH uploaded text!\\n\\n\"\n\n    bucket.delete_blob(blob_name)\n    response_text += \"Blob \" + blob_name + \" deleted.\\n\"\n\n    response = make_response(response_text, 200)\n    response.mimetype = \"text/plain\"\n    return response\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/standard/migration/storage/main.py",
+    "license": "Apache-2.0"
+  }
+}

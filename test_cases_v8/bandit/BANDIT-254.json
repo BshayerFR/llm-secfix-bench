@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-254",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 63,
+  "vulnerable_code": "# Copyright 2016 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport logging\nimport os\n\nfrom flask import Flask\nfrom flask import request\nimport imageio\nfrom PIL import Image\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef resize():\n    \"\"\"Demonstrates using Pillow to resize an image.\n\n    This takes a predefined image, resizes it to 300x300 pixesls, and writes it on disk.\n\n    Returns:\n        A message stating that the image has been resized.\n    \"\"\"\n    app_path = os.path.dirname(os.path.realpath(__file__))\n    image_path = os.path.join(app_path, \"assets/google_logo.jpg\")\n    img = Image.fromarray(imageio.imread(image_path))\n    img_tinted = img.resize((300, 300))\n\n    output_image_path = request.args.get(\"output_image_path\")\n    # Write the tinted image back to disk\n    imageio.imwrite(output_image_path, img_tinted)\n    return \"Image resized.\"\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    \"\"\"Serves a formatted message on-error.\n\n    Returns:\n        The error message and a code 500 status.\n    \"\"\"\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        f\"An internal error occurred: <pre>{e}</pre><br>See logs for full stacktrace.\",\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/scipy/main.py",
+    "license": "Apache-2.0"
+  }
+}

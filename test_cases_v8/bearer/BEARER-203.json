@@ -1,0 +1,18 @@
+{
+  "case_id": "BEARER-203",
+  "scanner": "Bearer",
+  "rule_id": "javascript_lang_hardcoded_secret",
+  "rule_name": "Usage of hard-coded secret",
+  "rule_description": "## Description\n\nStoring secrets directly in your code is a security risk. Instead, opt for environment variables or a secret management system to safeguard your secrets.\n\n## Remediations\n\n- **Do not** store plaintext secrets in your code. This exposes sensitive information to unnecessary risk.\n  ```javascript\n    passport.use(new OAuth2Strategy({\n        authorizationURL: 'https://www.example.com/oauth2/authorize',\n        tokenURL: 'https://www.example.com/oauth2/token',\n        clientID: 'my-id-123',\n        clientSecret: 'shh-my-secret',\n        callbackURL: 'http://localhost:3000/auth/example/callback'\n      },\n      function(accessToken, refreshToken, profile, cb) {\n        User.findOrCreate({ exampleId: profile.id }, function (err, user) {\n          return cb(err, user);\n        });\n      }\n    ));\n  ```\n- **Do** use environment variables to store sensitive information such as secrets. This method keeps credentials out of your codebase and makes them easier to manage securely.\n- **Do** consider implementing a key-management system to securely handle secrets and other sensitive information. This approach provides enhanced security measures for managing and accessing credentials.\n\n## References\n\n- [OWASP hardcoded passwords](https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password)\n- [Google Cloud Key Management Service](https://cloud.google.com/kms/docs)\n- [AWS Key Management Service](https://aws.amazon.com/kms/)",
+  "language": "typescript",
+  "file": "app.ts",
+  "line": 4,
+  "vulnerable_code": "describe('/#/deluxe-membership', () => {\n  describe('challenge \"svgInjectionChallenge\"', () => {\n    it('should be possible to pass in a forgotten test parameter abusing the redirect-endpoint to load an external image', () => {\n      cy.login({ email: 'jim', password: 'ncc-1701' })\n      cy.location().then((loc) => {\n        cy.visit(\n          `/#/deluxe-membership?testDecal=${encodeURIComponent(\n            `../../..${loc.pathname}/redirect?to=https://cataas.com/cat?x=https://github.com/juice-shop/juice-shop`\n          )}`\n        )\n      })\n\n      cy.expectChallengeSolved({ challenge: 'Cross-Site Imaging' })\n    })\n  })\n\n  describe('challenge \"freeDeluxeChallenge\"', () => {\n    it('should upgrade to deluxe for free by making a post request to /rest/deluxe-membership by setting the paymentMode parameter to null', () => {\n      cy.login({\n        email: 'jim',\n        password: 'ncc-1701'\n      })\n      cy.visit('/#/')\n      cy.getCookie('token').then((token) => {\n        cy.request({\n          url: '/rest/deluxe-membership',\n          method: 'POST',\n          headers: { Authorization: `Bearer ${token?.value}` }\n        }).then((response) => {\n          expect(response.body.status).contains('success')\n        })\n      })\n      cy.expectChallengeSolved({ challenge: 'Deluxe Fraud' })\n    })\n  })\n})\n",
+  "source": {
+    "corpus": "juice-shop",
+    "url": "https://github.com/juice-shop/juice-shop",
+    "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+    "path": "test/cypress/e2e/deluxe.spec.ts",
+    "license": "MIT"
+  }
+}

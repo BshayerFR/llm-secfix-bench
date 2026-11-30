@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-291",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 91,
+  "vulnerable_code": "# Copyright 2015 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport datetime\nimport logging\nimport socket\n\nfrom flask import Flask, request\nfrom google.cloud import datastore\n\n\napp = Flask(__name__)\n\n\ndef is_ipv6(addr):\n    \"\"\"Checks if a given address is an IPv6 address.\"\"\"\n    try:\n        socket.inet_pton(socket.AF_INET6, addr)\n        return True\n    except OSError:\n        return False\n\n\n# [START gae_flex_datastore_app]\n@app.route(\"/\")\ndef index():\n    ds = datastore.Client()\n\n    user_ip = request.remote_addr\n\n    # Keep only the first two octets of the IP address.\n    if is_ipv6(user_ip):\n        user_ip = \":\".join(user_ip.split(\":\")[:2])\n    else:\n        user_ip = \".\".join(user_ip.split(\".\")[:2])\n\n    entity = datastore.Entity(key=ds.key(\"visit\"))\n    entity.update(\n        {\n            \"user_ip\": user_ip,\n            \"timestamp\": datetime.datetime.now(tz=datetime.timezone.utc),\n        }\n    )\n\n    ds.put(entity)\n    query = ds.query(kind=\"visit\", order=(\"-timestamp\",))\n\n    results = []\n    for x in query.fetch(limit=10):\n        try:\n            results.append(\"Time: {timestamp} Addr: {user_ip}\".format(**x))\n        except KeyError:\n            print(\"Error with result format, skipping entry.\")\n\n    output = \"Last 10 visits:\\n{}\".format(\"\\n\".join(results))\n\n    return output, 200, {\"Content-Type\": \"text/plain; charset=utf-8\"}\n\n\n# [END gae_flex_datastore_app]\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        \"\"\"\n    An internal error occurred: <pre>{}</pre>\n    See logs for full stacktrace.\n    \"\"\".format(\n            e\n        ),\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/datastore/main.py",
+    "license": "Apache-2.0"
+  }
+}

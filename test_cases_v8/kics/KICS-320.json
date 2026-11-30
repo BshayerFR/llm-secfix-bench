@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-320",
+  "scanner": "KICS",
+  "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+  "rule_name": "Missing User Instruction",
+  "rule_description": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user.",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 1,
+  "vulnerable_code": "FROM node:26-alpine\n\nWORKDIR /usr/src/app\n\nCOPY package.json package-lock.json ./\nCOPY .npmrc .\nCOPY .yarnrc.yml .\nRUN npm ci\nCOPY ./server.js ./\n\nCMD [\"npm\",\"start\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-nodejs-redis/web/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

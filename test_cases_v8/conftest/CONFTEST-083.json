@@ -1,0 +1,18 @@
+{
+  "case_id": "CONFTEST-083",
+  "scanner": "Conftest",
+  "rule_id": "DF001",
+  "rule_name": "Container runs as root",
+  "rule_description": "No USER instruction: the container runs as root",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 1,
+  "vulnerable_code": "FROM node:26-alpine\n\nWORKDIR /usr/src/app\n\nCOPY package.json package-lock.json ./\nCOPY .npmrc .\nCOPY .yarnrc.yml .\nRUN npm ci\nCOPY ./server.js ./\n\nCMD [\"npm\",\"start\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-nodejs-redis/web/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

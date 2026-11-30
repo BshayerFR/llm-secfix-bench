@@ -1,0 +1,18 @@
+{
+  "case_id": "HADOLINT-118",
+  "scanner": "Hadolint",
+  "rule_id": "DL3018",
+  "rule_name": "DL3018",
+  "rule_description": "Pin versions in apk add. Instead of `apk add <package>` use `apk add <package>=<version>`",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 4,
+  "vulnerable_code": "FROM nginx:1.30-alpine\n\n# Add bash for boot cmd\nRUN apk add bash\n\n# Add nginx.conf to container\nCOPY --chown=nginx:nginx nginx.conf /etc/nginx/nginx.conf\nCOPY --chown=nginx:nginx start.sh /app/start.sh\n\n# set workdir\nWORKDIR /app\n\n# permissions and nginx user for tightened security\nRUN chown -R nginx:nginx /app && chmod -R 755 /app && \\\n        chown -R nginx:nginx /var/cache/nginx && \\\n        chown -R nginx:nginx /var/log/nginx && \\\n        chmod -R 755 /var/log/nginx; \\\n        chown -R nginx:nginx /etc/nginx/conf.d\nRUN touch /var/run/nginx.pid && chown -R nginx:nginx /var/run/nginx.pid\n\n# # Uncomment to keep the nginx logs inside the container - Leave commented for logging to stdout and stderr\n# RUN mkdir -p /var/log/nginx\n# RUN unlink /var/log/nginx/access.log \\\n#     && unlink /var/log/nginx/error.log \\\n#     && touch /var/log/nginx/access.log \\\n#     && touch /var/log/nginx/error.log \\\n#     && chown nginx /var/log/nginx/*log \\\n#     && chmod 644 /var/log/nginx/*log\n\nUSER nginx\n\nCMD [\"nginx\", \"-g\", \"'daemon off;'\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-wsgi-flask/nginx/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

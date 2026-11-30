@@ -1,0 +1,18 @@
+{
+  "case_id": "BEARER-103",
+  "scanner": "Bearer",
+  "rule_id": "java_lang_observable_timing",
+  "rule_name": "Observable Timing Discrepancy",
+  "rule_description": "## Description\n\nObservable Timing Discrepancy occurs when the time it takes for certain operations to complete can be measured and observed by attackers. This vulnerability is particularly concerning when operations involve sensitive information, such as password checks or secret comparisons. If attackers can analyze how long these operations take, they might be able to deduce confidential details, putting your data at risk.\n\n## Remediations\n\n- **Do** implement algorithms that process sensitive information in constant time. This approach helps prevent attackers from guessing secrets based on the duration of operations.\n- **Do** use built-in security features and cryptographic libraries that offer functions safe from timing attacks for comparing secret values.\n- **Do not** use direct string comparisons for sensitive information, as this can lead to early termination of the function if a mismatch is found, revealing timing information.\n  ```java\n    boolean isAdmin = \"admin\".equals(username); // unsafe\n  ```\n- **Do not** design application logic that changes execution paths in a manner that could introduce timing discrepancies based on user input or secret values.\n\n## References\n\n- [OWASP Guide to Cryptography](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)",
+  "language": "java",
+  "file": "Main.java",
+  "line": 29,
+  "vulnerable_code": "/*\n * SPDX-FileCopyrightText: Copyright © 2026 WebGoat authors\n * SPDX-License-Identifier: GPL-2.0-or-later\n */\npackage org.owasp.webgoat.lessons.challenges.challenge2;\n\nimport java.util.Map;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestHeader;\nimport org.springframework.web.bind.annotation.RestController;\n\n@RestController\npublic class InternalDiagnostic {\n\n  static final String INTERNAL_HEADER = \"X-WebGoat-Lesson-Internal\";\n\n  private final Challenge2State state;\n\n  public InternalDiagnostic(Challenge2State state) {\n    this.state = state;\n  }\n\n  @GetMapping(\"/northstar/internal/diagnostics\")\n  public ResponseEntity<Map<String, String>> diagnostics(\n      @RequestHeader(value = INTERNAL_HEADER, required = false) String token) {\n    // This token models service identity without relying on network addresses or proxy headers.\n    if (!state.internalToken().equals(token)) {\n      return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();\n    }\n    return ResponseEntity.ok(Map.of(\"status\", \"UP\", \"flag\", state.flag()));\n  }\n}\n",
+  "source": {
+    "corpus": "WebGoat",
+    "url": "https://github.com/WebGoat/WebGoat",
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/InternalDiagnostic.java",
+    "license": "GPL-2.0-or-later"
+  }
+}

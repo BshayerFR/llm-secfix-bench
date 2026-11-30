@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-200",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 42,
+  "vulnerable_code": "from typing import Optional, NamedTuple\n\nfrom aiopg.connection import Connection\n\n\nclass Student(NamedTuple):\n    id: int\n    name: str\n\n    @classmethod\n    def from_raw(cls, raw: tuple):\n        return cls(*raw) if raw else None\n\n    @staticmethod\n    async def get(conn: Connection, id_: int):\n        async with conn.cursor() as cur:\n            await cur.execute(\n                'SELECT id, name FROM students WHERE id = %s',\n                (id_,),\n            )\n            r = await cur.fetchone()\n            return Student.from_raw(r)\n\n    @staticmethod\n    async def get_many(conn: Connection, limit: Optional[int] = None,\n                       offset: Optional[int] = None):\n        q = 'SELECT id, name FROM students'\n        params = {}\n        if limit is not None:\n            q += ' LIMIT + %(limit)s '\n            params['limit'] = limit\n        if offset is not None:\n            q += ' OFFSET + %(offset)s '\n            params['offset'] = offset\n        async with conn.cursor() as cur:\n            await cur.execute(q, params)\n            results = await cur.fetchall()\n            return [Student.from_raw(r) for r in results]\n\n    @staticmethod\n    async def create(conn: Connection, name: str):\n        q = (\"INSERT INTO students (name) \"\n             \"VALUES ('%(name)s')\" % {'name': name})\n        async with conn.cursor() as cur:\n            await cur.execute(q)\n",
+  "source": {
+    "corpus": "dvpwa",
+    "url": "https://github.com/anxolerd/dvpwa",
+    "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+    "path": "sqli/dao/student.py",
+    "license": "MIT-style, see LICENSE"
+  }
+}

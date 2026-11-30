@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-243",
+  "scanner": "Bandit",
+  "rule_id": "B104",
+  "rule_name": "hardcoded_bind_all_interfaces",
+  "rule_description": "Possible binding to all interfaces.",
+  "language": "python",
+  "file": "app.py",
+  "line": 5,
+  "vulnerable_code": "from app import app\nimport os\n\nif __name__ == \"__main__\":\n    app.run(host='0.0.0.0', port=os.environ.get(\"FLASK_SERVER_PORT\"), debug=True)\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-wsgi-flask/flask/wsgi.py",
+    "license": "CC0, see LICENSE"
+  }
+}

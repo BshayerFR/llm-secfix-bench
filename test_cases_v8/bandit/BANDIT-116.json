@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-116",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 21,
+  "vulnerable_code": "#!/usr/bin/env python\nimport os\n\nfrom flask import Flask\nfrom pymongo import MongoClient\n\napp = Flask(__name__)\n\nclient = MongoClient(\"mongo:27017\")\n\n@app.route('/')\ndef todo():\n    try:\n        client.admin.command('ismaster')\n    except:\n        return \"Server not available\"\n    return \"Hello from the MongoDB client!\\n\"\n\n\nif __name__ == \"__main__\":\n    app.run(host='0.0.0.0', port=os.environ.get(\"FLASK_SERVER_PORT\", 9090), debug=True)\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-flask-mongo/flask/server.py",
+    "license": "CC0, see LICENSE"
+  }
+}

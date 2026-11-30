@@ -1,0 +1,3107 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "kics": {
+      "version": "Error: unknown flag: --version",
+      "files_staged": 284,
+      "candidates": 708,
+      "selected": 379,
+      "distinct_rules": 101,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+        "vulpy": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+        "VAmPI": "f16052dce83f05847133ec98f01c5193a41de7d8",
+        "dvpwa": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+        "awesome-compose": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+        "example-voting-app": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+        "python-docs-samples": "3df3ff2ae7c8e1313456afa4e662244f6a275f65"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "KICS-001",
+      "rule_id": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "d07dce950b42f04aab3d3ecef9b7088a21f482116b2d62af80dbb9b573df5f91"
+    },
+    {
+      "case_id": "KICS-002",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "11beade94828a574d731b25ba131a3831a4b8c658a304a1bcbada518b9010b35"
+    },
+    {
+      "case_id": "KICS-003",
+      "rule_id": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d3150d647399e343d5af912eab282a73cddf66cfd20836cf7792a8d5855be6c8"
+    },
+    {
+      "case_id": "KICS-004",
+      "rule_id": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c16f639f38bcf0e1ea04139b506230b17bbd8d1fdf5510dced1e0cea31dea76c"
+    },
+    {
+      "case_id": "KICS-005",
+      "rule_id": "73e42469-3a86-4f39-ad78-098f325b4e9f",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e1a33e3f114605ce0f1b90a44d5e09b442503a58f5a03b98dbcaab8e926d35cf"
+    },
+    {
+      "case_id": "KICS-006",
+      "rule_id": "f118890b-2468-42b1-9ce9-af35146b425b",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "142ee970ff2f978c1afbd3d2fe563d89901880cc232e21729a81a91a24ab68d8"
+    },
+    {
+      "case_id": "KICS-007",
+      "rule_id": "c606ba1d-d736-43eb-ac24-e16108f3a9e0",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "87795772298a4c78018c46073e369d122754612d39791215e65cf71a23bfe8ab"
+    },
+    {
+      "case_id": "KICS-008",
+      "rule_id": "7750fcca-dd03-4d38-b663-4b70289bcfd4",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f470495bc2597ab02767c45413771443dcbbadf802af930b70340e692deab399"
+    },
+    {
+      "case_id": "KICS-009",
+      "rule_id": "63ebcb19-2739-4d3f-aa5c-e8bbb9b85281",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "498d1806d32fed29269a0fef79c361c924f4c6aa4f8a7d9aa08f5fd4f1e44276"
+    },
+    {
+      "case_id": "KICS-010",
+      "rule_id": "4c7ebcb2-eae2-461e-bc83-456ee2d4f694",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ee846412d47b5107feafb0c8468e1479e8a3bc791111b6c0c048a4c6021f218b"
+    },
+    {
+      "case_id": "KICS-011",
+      "rule_id": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9a93d469c6a74024b48db3415d4d723922cf8a231df172cb5ea8935b31db86d5"
+    },
+    {
+      "case_id": "KICS-012",
+      "rule_id": "bafe7989-3c4b-47f0-910b-e6e1cba7f146",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "904b10699d8d95547b51079f24ad04cfbe315f91a263ed9bf4d700fe45796215"
+    },
+    {
+      "case_id": "KICS-013",
+      "rule_id": "8ada6e80-0ade-439e-b176-0b28f6bce35a",
+      "corpus": "python-docs-samples",
+      "path": ".kokoro/docker/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d272d5d6c7e56a71e3a8f14f07fc3ff71d30285284a04d0437b3e5201ed25b56"
+    },
+    {
+      "case_id": "KICS-014",
+      "rule_id": "30e8dfd2-3591-4d19-8d11-79e93106c93d",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "0fc04578fbe8265fc52778a718d87d8cfe7e73455c1aeccfe5e1c01c396cdd9b"
+    },
+    {
+      "case_id": "KICS-015",
+      "rule_id": "e7e961ac-d17e-4413-84bc-8a1fbe242944",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "9f070210957faabe46f409e23eedef9e4ba25b0e975a4629fbeff2b0254743e8"
+    },
+    {
+      "case_id": "KICS-016",
+      "rule_id": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f785dc90746193c1b45a817305804044a37ee16ecf65f8fa338bafbd3dba8c24"
+    },
+    {
+      "case_id": "KICS-017",
+      "rule_id": "7ebc9038-0bde-479a-acc4-6ed7b6758899",
+      "corpus": "terragoat",
+      "path": "terraform/aws/kms.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "a5d818ab2431f15e48e35541539e2072a77b853dc1833907b3acd42f7be8764b"
+    },
+    {
+      "case_id": "KICS-018",
+      "rule_id": "819d50fd-1cdf-45c3-9936-be408aaad93e",
+      "corpus": "terragoat",
+      "path": "terraform/azure/security_center.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "1c12b7e460dd1e32018e20f263496c32913ca5fd47cef065345ec9b750f20f3d"
+    },
+    {
+      "case_id": "KICS-019",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "example-voting-app",
+      "path": "result/tests/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "d7325554f7fe9cda5945bd4998136711867c000dcb67766c3cfb3c7ac3fd1413"
+    },
+    {
+      "case_id": "KICS-020",
+      "rule_id": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e0c1abb178b208b72cfe007c503963ed61db7cd539e85aeb8fef45c74042ffc7"
+    },
+    {
+      "case_id": "KICS-021",
+      "rule_id": "7a1ee8a9-71be-4b11-bb70-efb62d16863b",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "0fe690b7176a32d0be2b8eacafb5f2d4d9b2a64718ee2f8aabbb80a39555aec6"
+    },
+    {
+      "case_id": "KICS-022",
+      "rule_id": "140869ea-25f2-40d4-a595-0c0da135114e",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "6c24ffa0faa309b631e0f2a30bf8f87641c4e6d914f2c2e204780487b51d46f0"
+    },
+    {
+      "case_id": "KICS-023",
+      "rule_id": "f45ea400-6bbe-4501-9fc7-1c3d75c32067",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/miniconda/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7332b378b4b35523fd4941aeff25a2e6ed44cfcd236162cbecded9a2986c8e84"
+    },
+    {
+      "case_id": "KICS-024",
+      "rule_id": "a99130ab-4c0e-43aa-97f8-78d4fcb30024",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b3073bf6d15e7f5861e6d472b2d270891ff910b1a4798ca58d02fb255b242248"
+    },
+    {
+      "case_id": "KICS-025",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d45182a4103f5c81e60cea545542337261e5157b001ac2b1692faa7eb0c90d68"
+    },
+    {
+      "case_id": "KICS-026",
+      "rule_id": "c065b98e-1515-4991-9dca-b602bd6a2fbb",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "c4eef820a80960e01edd43d29d8e8bf86967be662f94195d8fe7cdfc7ba59265"
+    },
+    {
+      "case_id": "KICS-027",
+      "rule_id": "f20e97f9-4919-43f1-9be9-f203cd339cdd",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "a8743d8608f00180c65ecbd57626f98fab34dd3de719ddd70dc2b102a70b571f"
+    },
+    {
+      "case_id": "KICS-028",
+      "rule_id": "11e9a948-c6c3-4a0f-8dcf-b5cf1763cdbe",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "db9d57416d9a9b856f72c2b76cf74c7aec3f34934e6de919ba02b09d92618794"
+    },
+    {
+      "case_id": "KICS-029",
+      "rule_id": "c4dcdcdf-10dd-4bf4-b4a0-8f6239e6aaa0",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b5b49444cae5865f1b03be9bd874903570eaa652d72b20633be4274a999527ef"
+    },
+    {
+      "case_id": "KICS-030",
+      "rule_id": "afecd1f1-6378-4f7e-bb3b-60c35801fdd4",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1bc62786afddbb3b0083e07dca5c682f9d620f8eb018c3cfb866c2d790b1cb4b"
+    },
+    {
+      "case_id": "KICS-031",
+      "rule_id": "b1d51728-7270-4991-ac2f-fc26e2695b38",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "91136388a19458aed0fb2c1da2e9b7ab3e03e979123b4214e86b99eae10d3641"
+    },
+    {
+      "case_id": "KICS-032",
+      "rule_id": "11e7550e-c4b6-472e-adff-c698f157cdd7",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "66fcd43b407ce897a460a6ac1a50cae1034df9ee82ebd514b4689696a1031e62"
+    },
+    {
+      "case_id": "KICS-033",
+      "rule_id": "a81573f9-3691-4d83-88a0-7d4af63e17a3",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "fe6e92a1a4190a714e9b42c889d6f0d14c90b932309bef797c3687ce88311d38"
+    },
+    {
+      "case_id": "KICS-034",
+      "rule_id": "ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "1aecf8d64052dfba1f746c26f62253e9203362985d0888527d625633e5afd40a"
+    },
+    {
+      "case_id": "KICS-035",
+      "rule_id": "575a2155-6af1-4026-b1af-d5bc8fe2a904",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "58dcbcbf3a19dc6310109c5527fcc394912f76f30c0c0fde6255ba9982ae0093"
+    },
+    {
+      "case_id": "KICS-036",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e0e5f0877c7c903d55766122e521607802feb80660d44bc127ae72d01a0db4ee"
+    },
+    {
+      "case_id": "KICS-037",
+      "rule_id": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f2e5d7393f049464a984223e4e22787660a9cedc08f6dc71e743e23bac4a3fda"
+    },
+    {
+      "case_id": "KICS-038",
+      "rule_id": "5400f379-a347-4bdd-a032-446465fdcc6f",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7e12da90e77924dcadea7aed98f0c72b4a3a95f7f1ae48ea549d4198d5a080f7"
+    },
+    {
+      "case_id": "KICS-039",
+      "rule_id": "bb0db090-5509-4853-a827-75ced0b3caa0",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "4e2b6fa425b7151bc8e31420b2877e6b6f513156d351edaee4303d1d2e3fedde"
+    },
+    {
+      "case_id": "KICS-040",
+      "rule_id": "23b70e32-032e-4fa6-ba5c-82f56b9980e6",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "5e0e45d1772537da040a60bd6a92884d919cc1459cf8778d02425afe8469ec85"
+    },
+    {
+      "case_id": "KICS-041",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/image-processing/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7a1a7e32d8af3eff43bb870b56d9e6e9f5b4015aad780686559eabe2892eb2aa"
+    },
+    {
+      "case_id": "KICS-042",
+      "rule_id": "678fd659-96f2-454a-a2a0-c2571f83a4a3",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "a658ecf6738c69765ef4c608e2ef8272b3d00a2b19a1cd4526d7947d273ae46b"
+    },
+    {
+      "case_id": "KICS-043",
+      "rule_id": "967eb3e6-26fc-497d-8895-6428beb6e8e2",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "63a750e462e841323227529e26430ce516aac6f92cadfe7282f336f507a7249d"
+    },
+    {
+      "case_id": "KICS-044",
+      "rule_id": "e576ce44-dd03-4022-a8c0-3906acca2ab4",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "14d19e92ac76c01afc1b4d489aa8a6ad0cccc4f4f780e648a2f7736cf0c0c2bb"
+    },
+    {
+      "case_id": "KICS-045",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7b74d6386ff356ba19613d7a62309d0147f1e24123422930548d1054339c27ad"
+    },
+    {
+      "case_id": "KICS-046",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "VAmPI",
+      "path": "Dockerfile",
+      "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "sha256": "ae200cfd2fec4811ed59fae5db4e1867f84b30f2e4202e3d608a516e5868014c"
+    },
+    {
+      "case_id": "KICS-047",
+      "rule_id": "d0b4d550-c001-46c3-bbdb-d5d75d33f05f",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "486e0418ff945bbfc1ed47e5aac8c5178b58f07b7cc4f3aafaa07ef387d61d78"
+    },
+    {
+      "case_id": "KICS-048",
+      "rule_id": "97fa667a-d05b-4f16-9071-58b939f34751",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "747b5db9f6de408a7937afe27fbee2702bd8a9ee75e499859f92315636eaafd8"
+    },
+    {
+      "case_id": "KICS-049",
+      "rule_id": "38c71c00-c177-4cd7-8d36-cd1007cdb190",
+      "corpus": "terragoat",
+      "path": "terraform/azure/key_vault.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "38f28ce9a0ea30202f16890e5160138b921330c155c4fc65f4c5dc07d43a3ef7"
+    },
+    {
+      "case_id": "KICS-050",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/snippets/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "cd60ad019081a6903c8dd8cf16d561cacf3e76946dc7724c90df96c31b97dfd4"
+    },
+    {
+      "case_id": "KICS-051",
+      "rule_id": "1a690d1d-0ae7-49fa-b2db-b75ae0dd1d3e",
+      "corpus": "terragoat",
+      "path": "terraform/aws/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "c63edfc93bdee7e28d6490e4561ddbafab9b0c642144acc3dfc98b3011c91f8d"
+    },
+    {
+      "case_id": "KICS-052",
+      "rule_id": "c7fc1481-2899-4490-bbd8-544a3a61a2f3",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e4f4c904616dc280edc964931c8f8ee1408798270fd0b677d2245015fae4351a"
+    },
+    {
+      "case_id": "KICS-053",
+      "rule_id": "a5613650-32ec-4975-a305-31af783153ea",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "4fa70d4e71419a00493632f1029a0afc03d0ef285205ce185f0856f41f86a157"
+    },
+    {
+      "case_id": "KICS-054",
+      "rule_id": "cf3c7631-cd1e-42f3-8801-a561214a6e79",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "1f51245d47fc414a3789bd6f9d6c84f584cf8fe4b5220b12a166f0d4c5e59cc3"
+    },
+    {
+      "case_id": "KICS-055",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/pytorch-minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a9e33cff90947839af442859aa5fb63a38dd724a6ac9e0988a74354f1ab5c7ce"
+    },
+    {
+      "case_id": "KICS-056",
+      "rule_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+      "corpus": "terragoat",
+      "path": "terraform/aws/iam.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "8361da515ff5e820c256daf4dc9765f5ce433bb5991c8fef58e947ea9d9c7a75"
+    },
+    {
+      "case_id": "KICS-057",
+      "rule_id": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+      "corpus": "terragoat",
+      "path": "terraform/aws/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "c276ab48c310bddf424b3b979bcbf8ffc9a5d97865ee76d011434af3d6f0b932"
+    },
+    {
+      "case_id": "KICS-058",
+      "rule_id": "599318f2-6653-4569-9e21-041d06c63a89",
+      "corpus": "terragoat",
+      "path": "terraform/azure/aks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ee6c89de43b974fcdbc51beb4724823d1518bd15f0d2e447aeef916ecb076e8f"
+    },
+    {
+      "case_id": "KICS-059",
+      "rule_id": "62232513-b16f-4010-83d7-51d0e1d45426",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "81801497d9ae3e4b4d79d9722cfd16a1da71a22f3442b616ec9f268020f56039"
+    },
+    {
+      "case_id": "KICS-060",
+      "rule_id": "40430747-442d-450a-a34f-dc57149f4609",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "aa30152906d0c8a3a89d0eadb805b7cb5f4820b5a147d670087ef4bb563eab04"
+    },
+    {
+      "case_id": "KICS-061",
+      "rule_id": "acb6b4e2-a086-4f35-aefd-4db6ea51ada2",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f5477278550c0c08af701f059b50cd702cde5e65d1b5ce6e4688eec0cfd39600"
+    },
+    {
+      "case_id": "KICS-062",
+      "rule_id": "b90842e5-6779-44d4-9760-972f4c03ba1c",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "874cf81585994c2a903b9513d2fc3aad5fbcf79fb9c2537c6676265e42f36313"
+    },
+    {
+      "case_id": "KICS-063",
+      "rule_id": "a6cd52a1-3056-4910-96a5-894de9f3f3b3",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f50a02d25b6f4edb399b605d776f37c9f48fa0618642376e6e5a28b884024a42"
+    },
+    {
+      "case_id": "KICS-064",
+      "rule_id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3260176f9858752c355352282b412392cf3ef4ef5726879eda9ce0c3395a604a"
+    },
+    {
+      "case_id": "KICS-065",
+      "rule_id": "2e48d91c-50e4-45c8-9312-27b625868a72",
+      "corpus": "terragoat",
+      "path": "terraform/azure/application_gateway.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "58a34c05c1c8ffd1d8795ef90f727ee25fa81bf1d8e7419a90c43d367a30ca6c"
+    },
+    {
+      "case_id": "KICS-066",
+      "rule_id": "d6cabc3a-d57e-48c2-b341-bf3dd4f4a120",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3f320ffccf316001ce77131cb996ca29d5b021bb2b05d2246be1bf8929626a94"
+    },
+    {
+      "case_id": "KICS-067",
+      "rule_id": "d53f4123-f8d8-4224-8cb3-f920b151cc98",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "596512c46d8a6ab76ab45b8b16cccc431f0e9072b090cad6987d6da06cb82e8d"
+    },
+    {
+      "case_id": "KICS-068",
+      "rule_id": "de7f5e83-da88-4046-871f-ea18504b1d43",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "9e375410349ab2383641b8cc6a3d0f72cd6875ad38c01165fbe39c3ccfe5b19f"
+    },
+    {
+      "case_id": "KICS-069",
+      "rule_id": "3e34db4f-0ad9-4290-bfd0-4a9ee884acaf",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a6699919a35aa0aa8de61907275f6f68e128a57d6788cf6a182bfee1c2bd0cc7"
+    },
+    {
+      "case_id": "KICS-070",
+      "rule_id": "37304d3f-f852-40b8-ae3f-725e87a7cedf",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "eb2c3e79cbe713f854b3e9f7cadefce5f5ae6dd45bb135b6d52161bb5a787daf"
+    },
+    {
+      "case_id": "KICS-071",
+      "rule_id": "b187edca-b81e-4fdc-aff4-aab57db45edb",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cf552118300e57f3600aa19a30e65566faff66697845da1c1fa9fba909cb0bbe"
+    },
+    {
+      "case_id": "KICS-072",
+      "rule_id": "efbf6449-5ec5-4cfe-8f15-acc51e0d787c",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cbf1bee1957e67dbf45555278cc6711c53a8ebebaededdd0ae24f933d9610ebc"
+    },
+    {
+      "case_id": "KICS-073",
+      "rule_id": "f83121ea-03da-434f-9277-9cd247ab3047",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e1f3a80375b92c855afe871abbf8eae0bb9c1c6bc798faac4114ce73697bbb44"
+    },
+    {
+      "case_id": "KICS-074",
+      "rule_id": "6e3fd2ed-5c83-4c68-9679-7700d224d379",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1c91666db9042a1bf15c39619145acdcf68fef7d5534f7b6bb40acf2ad81ee43"
+    },
+    {
+      "case_id": "KICS-075",
+      "rule_id": "d1846b12-20c5-4d45-8798-fc35b79268eb",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ecr.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "9b867fc7d3d9e745c79429699cf87177210fd27d3ddb25f0bc98f6b115aa67c3"
+    },
+    {
+      "case_id": "KICS-076",
+      "rule_id": "5fb49a69-8d46-4495-a2f8-9c8c622b2b6e",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "88f15322637d82a7015bcf38b62a3529cb8597163497e36ef5cfa3b248d2922e"
+    },
+    {
+      "case_id": "KICS-077",
+      "rule_id": "05db341e-de7d-4972-a106-3e2bd5ee53e1",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "dde21e4330be27fce79f81ade6616866cd02b8be6f4d5c7395ce524113f3f548"
+    },
+    {
+      "case_id": "KICS-078",
+      "rule_id": "98d59056-f745-4ef5-8613-32bca8d40b7e",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b3433f0c5b5c519aee5f069f4e59caff5706b889211e2d3b522252fdd32c004e"
+    },
+    {
+      "case_id": "KICS-079",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "2b3437264d5fa5e5ab6b750a6898848cfbc4fd9c6cf6d2d072cbce7febbd6427"
+    },
+    {
+      "case_id": "KICS-080",
+      "rule_id": "12944ec4-1fa0-47be-8b17-42a034f937c2",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "5dd967e43b4f6c7880b137c9b21208076b18b2a20516ee43a74244ff23587d3e"
+    },
+    {
+      "case_id": "KICS-081",
+      "rule_id": "20018359-6fd7-4d05-ab26-d4dffccbdf79",
+      "corpus": "terragoat",
+      "path": "terraform/aws/elb.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3171f56b880fad78ee8a1a50a0453a30c7b11fae8deccad8e6f92adde928e57a"
+    },
+    {
+      "case_id": "KICS-082",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0a6f6f415c6bee70a03625489fc39b57b4ddbdbb74c227caab69e71000ff3bbd"
+    },
+    {
+      "case_id": "KICS-083",
+      "rule_id": "f8e08a38-fc6e-4915-abbe-a7aadf1d59ef",
+      "corpus": "terragoat",
+      "path": "terraform/azure/key_vault.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "88688883065d2be8a9d139ed3905cf0116d5ce4581b08e266a6871b4fcc7634f"
+    },
+    {
+      "case_id": "KICS-084",
+      "rule_id": "ba2ed23b-52d3-45ca-be25-f6c358d45abd",
+      "corpus": "terragoat",
+      "path": "terraform/aws/iam.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b4677de345a7caf1d5a1c236d3b02614e657d720bee2c36a93c1dce8458556f9"
+    },
+    {
+      "case_id": "KICS-085",
+      "rule_id": "9db38e87-f6aa-4b5e-a1ec-7266df259409",
+      "corpus": "terragoat",
+      "path": "terraform/azure/security_center.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e1b0d6a6e5d8b53ca6a8324a3c341436eef0d09a3f1cc91652107ac5d2fdd002"
+    },
+    {
+      "case_id": "KICS-086",
+      "rule_id": "70919c0b-2548-4e6b-8d7a-3d84ab6dabba",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "64383b93b48e4a23298889e907ba9e6e896b650a7d8bc92b70e95a8d39ae0367"
+    },
+    {
+      "case_id": "KICS-087",
+      "rule_id": "26763a1c-5dda-4772-b507-5fca7fb5f165",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "31a074d9bc30fc59adc1621f6a0881deb95d1c0c6cb822a6e063838521c53cb7"
+    },
+    {
+      "case_id": "KICS-088",
+      "rule_id": "3fa5900f-9aac-4982-96b2-a6143d9c99fb",
+      "corpus": "terragoat",
+      "path": "terraform/azure/roles.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ad691eb7bba9050c7230744947962fb96c2f5d93519312b5a7bb55dc8125c212"
+    },
+    {
+      "case_id": "KICS-089",
+      "rule_id": "f861041c-8c9f-4156-acfc-5e6e524f5884",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f870e0360e3f83068f3dbfe4b8344580ac7ca037341e16862337d531811daf1c"
+    },
+    {
+      "case_id": "KICS-090",
+      "rule_id": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "bf58132ea562868135ad23251a12167d34d3d553ff438ec91733033f7de5937f"
+    },
+    {
+      "case_id": "KICS-091",
+      "rule_id": "568a4d22-3517-44a6-a7ad-6a7eed88722c",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7f5db472f992820a201cefca7bd34ab533d2b0b096c14c577c9078002bf92b53"
+    },
+    {
+      "case_id": "KICS-092",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "1b829ca12d63a7e890e2fcdfc93eb1f74a7de04cb50b63ca345a2dbc32f7a5e3"
+    },
+    {
+      "case_id": "KICS-093",
+      "rule_id": "0afa6ab8-a047-48cf-be07-93a2f8c34cf7",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3a150c76648191e5e50d84487d6b3e59216326d8022d5f539bcf1c44408a6f25"
+    },
+    {
+      "case_id": "KICS-094",
+      "rule_id": "45cff7b6-3b80-40c1-ba7b-2cf480678bb8",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "a4890aec8e338cb9950022c2333f82c471088b0f1211b81dc4fcc45d8ca169fc"
+    },
+    {
+      "case_id": "KICS-095",
+      "rule_id": "dafe30ec-325d-4516-85d1-e8e6776f012c",
+      "corpus": "terragoat",
+      "path": "terraform/azure/instance.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "07aa8018292e912c918df75f1853d69da07f1d833c8c3420b5a37ace27140ddf"
+    },
+    {
+      "case_id": "KICS-096",
+      "rule_id": "6ccb85d7-0420-4907-9380-50313f80946b",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d4949969c15e38870161faf3c5fc102b8f60e3ef743f5b02b7ada3e10b2d413a"
+    },
+    {
+      "case_id": "KICS-097",
+      "rule_id": "0afbcfe9-d341-4b92-a64c-7e6de0543879",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b36581e0efcc18491924e7397886eab252271b8bbc856b0ca709cfeabc91909f"
+    },
+    {
+      "case_id": "KICS-098",
+      "rule_id": "e36d8880-3f78-4546-b9a1-12f0745ca0d5",
+      "corpus": "example-voting-app",
+      "path": "result/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "14f1c9e42d43a9f8bc0f5cc02023c16ee8858cf735059584726de6d74fdb31b6"
+    },
+    {
+      "case_id": "KICS-099",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "13f39aedadd5f5352edbbd40d5a7e5be9c58a52827aa4e57c99f8800931e3a7e"
+    },
+    {
+      "case_id": "KICS-100",
+      "rule_id": "86f92117-eed8-4614-9c6c-b26da20ff37f",
+      "corpus": "terragoat",
+      "path": "terraform/azure/aks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "829ee14adc05a3d05a741558b426364cd97fd43b5622184da4634594995abf64"
+    },
+    {
+      "case_id": "KICS-101",
+      "rule_id": "9192e0f9-eca5-4056-9282-ae2a736a4088",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3f9f3e6cf4868b9a5e02a0edb68a2e63bfb4b465035fc796c257f73b54d5cf27"
+    },
+    {
+      "case_id": "KICS-102",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "061dac2982dd1bc15fa391ade5d4b790ec75c71c86a36e96f243439a479366eb"
+    },
+    {
+      "case_id": "KICS-103",
+      "rule_id": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e6c910133db562705bb13f5835b5ee5b534e5fb71677bf85f086028a4e513287"
+    },
+    {
+      "case_id": "KICS-104",
+      "rule_id": "52f04a44-6bfa-4c41-b1d3-4ae99a2de05c",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b6dd3e1f8e6009d93b972dbab1711f7298d150d60045eb47a9777b0cdef526ef"
+    },
+    {
+      "case_id": "KICS-105",
+      "rule_id": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "25d40da06ca538062de815170d636a8187ac534e7447cd07dad13b41da1113bd"
+    },
+    {
+      "case_id": "KICS-106",
+      "rule_id": "bafe7989-3c4b-47f0-910b-e6e1cba7f146",
+      "corpus": "juice-shop",
+      "path": "terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "cf2d80e0af025b299d8d6eaf4a443594f544d8ad453f0c6e815c5be6ace535df"
+    },
+    {
+      "case_id": "KICS-107",
+      "rule_id": "381c3f2a-ef6f-4eff-99f7-b169cda3422c",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "0a508c974949fa5d9a00a9269304fe3789eae0ecca8f2dad0c5f64825aca71de"
+    },
+    {
+      "case_id": "KICS-108",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc-transcoding/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1269c81ec99037b3aff0cd607c21cf5f7e1b351101773268137b755acfd4bbde"
+    },
+    {
+      "case_id": "KICS-109",
+      "rule_id": "4728cd65-a20c-49da-8b31-9c08b423e4db",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1ea9aa8851f895796828cd8250404b648376a3a115662fe151c6904c605e3594"
+    },
+    {
+      "case_id": "KICS-110",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ce49900b497ef7b12f437e039163ebb5f737e2b04b6655861090d184c1f61d8b"
+    },
+    {
+      "case_id": "KICS-111",
+      "rule_id": "f20e97f9-4919-43f1-9be9-f203cd339cdd",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "6d343a18e17fb563358a0a551bfbe98f03d0bc4673957ac88fa065e626f84d1c"
+    },
+    {
+      "case_id": "KICS-112",
+      "rule_id": "afecd1f1-6378-4f7e-bb3b-60c35801fdd4",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b9a488da4a6d8805ba5695f7a263000ebda1ca949f8f27274c7bc82bc69a3dc3"
+    },
+    {
+      "case_id": "KICS-113",
+      "rule_id": "11e7550e-c4b6-472e-adff-c698f157cdd7",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6a16c7ef010e506657ad7165dacb6e426a9f4f5323beabf9244f1c680d280e57"
+    },
+    {
+      "case_id": "KICS-114",
+      "rule_id": "ffac8a12-322e-42c1-b9b9-81ff85c39ef7",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "feda690d92a54149165d97136f03c37d8b278b98b17cea627e610244145c5c53"
+    },
+    {
+      "case_id": "KICS-115",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "example-voting-app",
+      "path": "result/tests/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "af591d16fd660fa8e49fdcd235a2993619f895966ba29ec37fcff216ea77c9c6"
+    },
+    {
+      "case_id": "KICS-116",
+      "rule_id": "fd632aaf-b8a1-424d-a4d1-0de22fd3247a",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "362ca6b25a03230ba20d9320cbf339793f4024d6ec9cf86195774e8376e65fae"
+    },
+    {
+      "case_id": "KICS-117",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/generic/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d589fb8dc802731bb76ae7619f418a872ff3207cc5f33b6149bac518971fd949"
+    },
+    {
+      "case_id": "KICS-118",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "WebGoat",
+      "path": "Dockerfile_desktop",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "3cb36c7dddbdb27645b9d6806036badd77f185d4a3576b00b902eaa7a4f20c4f"
+    },
+    {
+      "case_id": "KICS-119",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "WebGoat",
+      "path": "Dockerfile_desktop",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "39a947c46a0789872df3ac647d649c7db011ae6171f842dfea7e6d395bd37732"
+    },
+    {
+      "case_id": "KICS-120",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/tasks/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ecb4ed9624ecdbe36f58546135a86dc6439e103a54bf28ea1c9db23a784702ea"
+    },
+    {
+      "case_id": "KICS-121",
+      "rule_id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f5102855ab387ca23139d2b629a27c063d15f7701b3c2793c6f9468e1caedb3b"
+    },
+    {
+      "case_id": "KICS-122",
+      "rule_id": "de7f5e83-da88-4046-871f-ea18504b1d43",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ef58556c14ce78fd8b7eb584f378caccead0d41f3a70db4101fc23e45a6b9ac9"
+    },
+    {
+      "case_id": "KICS-123",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "microservices-demo",
+      "path": "src/checkoutservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6ad74af5b6ed2cbf6fe5fcadc7eb881c483b129d83418af81884b82171155855"
+    },
+    {
+      "case_id": "KICS-124",
+      "rule_id": "26763a1c-5dda-4772-b507-5fca7fb5f165",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "45a5a588b34f4d6f28eb165b324b00223d524a76c422ed1365a3cb79c5e34355"
+    },
+    {
+      "case_id": "KICS-125",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d7d2eb8206ca012ebc39f68f08811bd9d492813c5d496a941f31cd580d33b188"
+    },
+    {
+      "case_id": "KICS-126",
+      "rule_id": "0afbcfe9-d341-4b92-a64c-7e6de0543879",
+      "corpus": "juice-shop",
+      "path": "terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4323e64569aba8415e1119c4bdc9b406f659db9076c950cab85386ab3ce35c3a"
+    },
+    {
+      "case_id": "KICS-127",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "63334255fbeee117084695d8904731e15a7b3fffd5e1fbdc9b768894e6d9d607"
+    },
+    {
+      "case_id": "KICS-128",
+      "rule_id": "9192e0f9-eca5-4056-9282-ae2a736a4088",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e176ae7eb8b24198bb8a60b6d3fcc6581ceb485a623ccd0b910517f418ce9d44"
+    },
+    {
+      "case_id": "KICS-129",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5d6f0eaa2e6737bd25b7f135edd81ca987777f79189cff6daae78856f7cbf649"
+    },
+    {
+      "case_id": "KICS-130",
+      "rule_id": "b14d1bc4-a208-45db-92f0-e21f8e2588e9",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ddc238db007c0da10b6f93b9174bf7cbd99bae2e48da97b612155c6148559831"
+    },
+    {
+      "case_id": "KICS-131",
+      "rule_id": "229588ef-8fde-40c8-8756-f4f2b5825ded",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "123fd625de03d3b7e6f7ccecd532c7a26e3fb06f9f31462d6c84657227e8aaca"
+    },
+    {
+      "case_id": "KICS-132",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/gke_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "507be088b2a8f2b4c10177a46483655e786609247ae7f84d1d6242d0f9eae2c7"
+    },
+    {
+      "case_id": "KICS-133",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a0f82554d1e16f897e1e53635a9ea6be7a0c690518a42b3976e0d6286cd6f172"
+    },
+    {
+      "case_id": "KICS-134",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/editor/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d7a6e6fbc8c8a8235820374399e74ca93498518a6e74051382c17e7f33a1cb94"
+    },
+    {
+      "case_id": "KICS-135",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/renderer/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "042c7e4d5e4b9098f23c4e77b177e17f7513bc28a358ba468d95dc9d81c02684"
+    },
+    {
+      "case_id": "KICS-136",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7bf6c6270e3ee30b3069915a58d3db96ac93515e526c35c8837fe91ad4f3c4c4"
+    },
+    {
+      "case_id": "KICS-137",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "example-voting-app",
+      "path": "seed-data/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "b8649d5e1b4f481f0a43789c264a8262e9f2ebecc95a9c5f573b5898c02a7ca5"
+    },
+    {
+      "case_id": "KICS-138",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "46c920235c70a6ea674f5d44383a48f8dae1a895a1f3301aed9e5d412094da00"
+    },
+    {
+      "case_id": "KICS-139",
+      "rule_id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5eee2d850cb5624b8f239b36cc64678c9c1515e164cbebe956fcc588efe24cba"
+    },
+    {
+      "case_id": "KICS-140",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "microservices-demo",
+      "path": "src/productcatalogservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2fd1e38504ccd00ea04c0ee2eb3cd9beccea8d02788f80b5bd06faf6217970de"
+    },
+    {
+      "case_id": "KICS-141",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6c35c3aa189a8e42cb6851530880abc1ea67fed7acc742d7b8c3e23d88af1913"
+    },
+    {
+      "case_id": "KICS-142",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ad658eb0a9d2b5d8bd7a91182a3f15680e85357d8d8a5759f2a0102f62c88d3b"
+    },
+    {
+      "case_id": "KICS-143",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7702bf241a55d384e878c0cebb62f4c11555e2aa3426bd6595a7f59efd5fcb19"
+    },
+    {
+      "case_id": "KICS-144",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "dvpwa",
+      "path": "Dockerfile.app",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "11529e3e4578b517c8e7e95f114df6b23b9cd5a9fe33fb03cfce598a2abb469e"
+    },
+    {
+      "case_id": "KICS-145",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b553fb369e407b3610552bdbfa73a9b2543c95279e6bb7d474ca44d3b8f09e6e"
+    },
+    {
+      "case_id": "KICS-146",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-aspnet-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "9bb62d0fd0781c5f88d5f0112cedc6d1dbf7a0547761979c9dd8bfd01bba2c60"
+    },
+    {
+      "case_id": "KICS-147",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/editor/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "016288c50f96fa033485ed7f5523c98e9adec7045bb8b96d01affc7464ffa5b2"
+    },
+    {
+      "case_id": "KICS-148",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "awesome-compose",
+      "path": "nginx-wsgi-flask/nginx/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "77dc515f558bf28c957f1ac94d86f39965d8efa31e09cc3716d3d1d99ec1844a"
+    },
+    {
+      "case_id": "KICS-149",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/ubuntu/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b4946ca7590a578e6c54b95018f8acea96153f802b9a12a4cd0a068328b144a9"
+    },
+    {
+      "case_id": "KICS-150",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "awesome-compose",
+      "path": "nginx-wsgi-flask/flask/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "e528ad2a27a915e5f48f44c54110270b7329bf8907a01d28c5fa47ee037d6c51"
+    },
+    {
+      "case_id": "KICS-151",
+      "rule_id": "a659f3b5-9bf0-438a-bd9a-7d3a6427f1e3",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f4f8c7404bde35368d54982d394820747e523efbb87c68dd85e7ea708b513114"
+    },
+    {
+      "case_id": "KICS-152",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ae8dc759bb4498f3b303f60be7a20445300d9d526bb1468652a2ff0d54564d33"
+    },
+    {
+      "case_id": "KICS-153",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4692bb6cea45f8cb547b2b2f83dc19451318d44b651dd677933f5bf5125c6b02"
+    },
+    {
+      "case_id": "KICS-154",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9f9411b4eaa9909e0abe99954fb9e89b6909f93bd7ec1258dd28accb94fe9831"
+    },
+    {
+      "case_id": "KICS-155",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "89443a385e396ae092351753e74b8f79e1e978c6368eefcd87aa152dbeb9761b"
+    },
+    {
+      "case_id": "KICS-156",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "python-docs-samples",
+      "path": "kubernetes_engine/django_tutorial/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a4fbebc46cfbb5b6ff68d65228e2434fedd425842094d7f5f219ada833f064d4"
+    },
+    {
+      "case_id": "KICS-157",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "04c2bd614ff59095ff1c8cb4784887763078701b764020b79cc4a0705ab80c9f"
+    },
+    {
+      "case_id": "KICS-158",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "061bda1da41d887fde308235699f6925834a69103249ba8963ea15cf30c9c9c9"
+    },
+    {
+      "case_id": "KICS-159",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "kubernetes_engine/django_tutorial/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "41c567bc59616ddd76b8215bbd93de52d4bc75ab0a4881d9cdfe660a3f46f07a"
+    },
+    {
+      "case_id": "KICS-160",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "microservices-demo",
+      "path": "src/recommendationservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "cf2dd0bf6aeb2cab17f05344da8ad6650732a99393130134c00d1afe7f1337e2"
+    },
+    {
+      "case_id": "KICS-161",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": ".kokoro/docker/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "95578260c8e7de219d54ee440282f72cf46f3cc007100ffd409f611a904cfd66"
+    },
+    {
+      "case_id": "KICS-162",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "fb6aaf4bbe263d8901e424a3d93b6102769650aee9dced0e308c9dba44c1724c"
+    },
+    {
+      "case_id": "KICS-163",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f1ad51b10da8795e81db6d7a1ed5e2cbf42f5df5d8da71ee6492084cc6d8c011"
+    },
+    {
+      "case_id": "KICS-164",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6cc531bc67aa281de00772344ae0692891a174911d5592d77be17a2fda04a7c2"
+    },
+    {
+      "case_id": "KICS-165",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e60c062724a1be0f70afa0a4f899d498486178f75005f0d9c20782551a78f75c"
+    },
+    {
+      "case_id": "KICS-166",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a7efd15bba4f8802cb8cb43ffe78991960cd8ca5aeca0685bcee8af4f519a997"
+    },
+    {
+      "case_id": "KICS-167",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/Dockerfile.custom",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "58cc9d8c63706ba45d4d5906029487a305a6c554295b06f5560592ae86007cb7"
+    },
+    {
+      "case_id": "KICS-168",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3703510586d002a6e3f761f31edfe8e7a2450da41b5d76f710212a5613fba421"
+    },
+    {
+      "case_id": "KICS-169",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "22a628f814c8e3bd18ef3117f96bd2c8c8dd7a4d5f4e672946c4033c63940c85"
+    },
+    {
+      "case_id": "KICS-170",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/logging-manual/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f4a3644a7ad315dd6320986bc1620e5ef695ece080aa39d625811be0ecb188c3"
+    },
+    {
+      "case_id": "KICS-171",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "microservices-demo",
+      "path": "src/paymentservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f804dc50de7a56c89813fed496d173fe91d97d325ecad1d9e73df2215b5350a2"
+    },
+    {
+      "case_id": "KICS-172",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "run/image-processing/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "2e81d43bbac667cbd95bd175acdf41d13304b8fa2c7a9d2082023c83f8fb395f"
+    },
+    {
+      "case_id": "KICS-173",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/streaming_beam/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "695d9a3db198d7fe9959bf2af4eed5529f3b809fc83a0157a361bf9d9e927d84"
+    },
+    {
+      "case_id": "KICS-174",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/streaming_beam/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c26b14be780ea9c85e3ff5e4c19cb6c4f8d1f7037780a89d098423c4c318431c"
+    },
+    {
+      "case_id": "KICS-175",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4464e8c340deedffcf3174d6a5981f5c5211360f89b2a3f5ee3ac528662a2887"
+    },
+    {
+      "case_id": "KICS-176",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e7c81e8a3c584f4d16e2a86fa125faa1ce7e08e2365863ee33292aa622643176"
+    },
+    {
+      "case_id": "KICS-177",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6a991998cf9192b03d6515e00403824ba46743324b69fc7e5e326c9d4e529919"
+    },
+    {
+      "case_id": "KICS-178",
+      "rule_id": "9513a694-aa0d-41d8-be61-3271e056f36b",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b1027fc54c7208a256de011a314a251d697637d398f7db23aeb29f2b1bcacad1"
+    },
+    {
+      "case_id": "KICS-179",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d906cfa2882d8ea2f45f011af88f63a33a7e02e82acabc3aa517b650fe6a2feb"
+    },
+    {
+      "case_id": "KICS-180",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/logging-manual/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b775ede4f58ec8726eef6f5d403a28bce2e6b8e47e6623527017fad3853eb8b8"
+    },
+    {
+      "case_id": "KICS-181",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "96a8f52922347c5a2b2122d8e47345debdf6fffb9b31522bf126edcb8f37ed43"
+    },
+    {
+      "case_id": "KICS-182",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "awesome-compose",
+      "path": "nginx-wsgi-flask/flask/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "e033320f008b4010e10a4460f95258690dd92083e67e65722a2214dcd49f3051"
+    },
+    {
+      "case_id": "KICS-183",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "run/system-package/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9cdf39c9434afe138f8b23b2eeec704345306aba13f9b1105c999a51e83a414f"
+    },
+    {
+      "case_id": "KICS-184",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "968e2900a70978e26f8c8bed0ed3ffd1f2c4b7cce66e4ba8bc0cee41c1fa1a03"
+    },
+    {
+      "case_id": "KICS-185",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c47fe08f997af55097b9e6634fc05879e4f4b13c7a5b9a58742c0f8aab81cc41"
+    },
+    {
+      "case_id": "KICS-186",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "95e4e9060c149441642738f584c3c9a76ee0d6fdc8220248496e89228cfda946"
+    },
+    {
+      "case_id": "KICS-187",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "56b402f6d67f46d744c8813f8abd9712347dd707f0f78738089eac1bc8bf525e"
+    },
+    {
+      "case_id": "KICS-188",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c708b1311644fe2122f4e7bb8cd397352405ef7519c3bdc1ab00fb384c92f052"
+    },
+    {
+      "case_id": "KICS-189",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "009b31c05d85fc196e6fb48356d079735d6d1b085dc6edf55650d033a90f6f7b"
+    },
+    {
+      "case_id": "KICS-190",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/image-processing/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e78e87cb11bf079204b66d364dd65e0a9009510da01a383b8b6f233b6b463d56"
+    },
+    {
+      "case_id": "KICS-191",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "microservices-demo",
+      "path": "src/loadgenerator/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2e285620284fbfdb13b817d12dd73fd7d00e15fa6d65f1bd3f0acd985cb262f7"
+    },
+    {
+      "case_id": "KICS-192",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "microservices-demo",
+      "path": "src/currencyservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "da5df58b4a00a4abb6583704c20a0876115465256ce71651dc11c288a4b87af7"
+    },
+    {
+      "case_id": "KICS-193",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "fb85f177d739b28442fc77620bffe26d2824e5e269b28bac38c95c6e0e7fe60c"
+    },
+    {
+      "case_id": "KICS-194",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/Dockerfile.backup",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "20bbc290a28f6d63a67d186727ee0b79abb396b8ccf9b0716281a8ae1686a514"
+    },
+    {
+      "case_id": "KICS-195",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "kubernetes_engine/django_tutorial/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3241fc6130a419168d500362410ae5076885b4fb24e6018aaee5ca7cad0097a9"
+    },
+    {
+      "case_id": "KICS-196",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "0e7424bbb331238848d75596caad51a2034fdabf52b675caa2825860ba8dfa2e"
+    },
+    {
+      "case_id": "KICS-197",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c703aa1e67c5402edfaa15ddb02825a8040cdb8517df065bd36f58795dd2ea3d"
+    },
+    {
+      "case_id": "KICS-198",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a369e0367cfcdb35d7cb90723303631e4efc38e9b785d7eaf44a21bbbad5a40f"
+    },
+    {
+      "case_id": "KICS-199",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "598f375b60f6a9369cf5084d8ceb2dc86625e6793b5cb4891d8feb209c293350"
+    },
+    {
+      "case_id": "KICS-200",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "beb069808c6186737f2150cc8d8b4d1d9b445b7049a7278abf4455557e148637"
+    },
+    {
+      "case_id": "KICS-201",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "awesome-compose",
+      "path": "sparkjava/sparkjava/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "53b463e138107bf0b80632156cdcaf8800457f97731e2cebee4d7ffff84476c8"
+    },
+    {
+      "case_id": "KICS-202",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "microservices-demo",
+      "path": "src/emailservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a39ff9296dbaf6fed1f2bbe1c52aeea8dacc4ea7992e535a867dd7f3505ef317"
+    },
+    {
+      "case_id": "KICS-203",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1b8e380fe1a35ffeec8697a1d0cdccabbd87edd0a3153f304e70d6a4c40d5c95"
+    },
+    {
+      "case_id": "KICS-204",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "example-voting-app",
+      "path": "vote/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "c49da0bbf44094f630b8d52455814c8c37260fdcb45778d80fa408f26fbc3411"
+    },
+    {
+      "case_id": "KICS-205",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2756519086b2bac18c760cfcc07830ddead9206f0cef0bd5de65de4076aa1bab"
+    },
+    {
+      "case_id": "KICS-206",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "df1087abc62e05b70b786170b0006aee6829c249d5f1c3cae61a8d87ffdfb398"
+    },
+    {
+      "case_id": "KICS-207",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c4eba393d1013d9b57ba69c3191b5d0ba499af9f667486e016e3ac5dbb747c8a"
+    },
+    {
+      "case_id": "KICS-208",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7e4889463e40fb6ddb6900bfad1401e014dc12af5afede3867ed50ac0cbe3d94"
+    },
+    {
+      "case_id": "KICS-209",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "35da2153938019cdeb8746035af0c5a6d172238c4f357237d83c4b757ea158e8"
+    },
+    {
+      "case_id": "KICS-210",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "044f55ebc9a3cf51eacb90620df546fda316bf32996f11d6e10181b90d9c41e6"
+    },
+    {
+      "case_id": "KICS-211",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "782fc6229d245270da2cd4158262f2b2ef5e9b026d9ea386804a79d58e3402af"
+    },
+    {
+      "case_id": "KICS-212",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "microservices-demo",
+      "path": "src/loadgenerator/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a1f636cf6d72938beaf3ddbc5d3c1a85906f275de5facf4dcaf58c1085453526"
+    },
+    {
+      "case_id": "KICS-213",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "example-voting-app",
+      "path": "result/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "ca0ec0d2d2bc1c2ab1f787f12fb5f0403374d8b0d1d23a1279e1b3f13cae2401"
+    },
+    {
+      "case_id": "KICS-214",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "664bfeb27a2bff8859443c86ad5e9de9fffff27a7e80da63424ff6d04a97b998"
+    },
+    {
+      "case_id": "KICS-215",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "juice-shop",
+      "path": "test/smoke/Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "42f19d5987560e53a2b904a5962aaae1005272d8d83fbca8e41e9bf67b1d3e1f"
+    },
+    {
+      "case_id": "KICS-216",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d18eafb356f0ec047b3d9ce964dc8966078c56d1954852e386b623ab76406c80"
+    },
+    {
+      "case_id": "KICS-217",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5b0f3ce86177ecb21753f3de2c3c5088ca36f616f6d09b35aa684a2cce0af231"
+    },
+    {
+      "case_id": "KICS-218",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "199ddb0599aba32dc9fdff9ec09b58edffa198e79db3332acd103d1f9828350a"
+    },
+    {
+      "case_id": "KICS-219",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "468e133ff506a2be16ccac7c9572c765fde3f03fb364522f38ffebd403c20376"
+    },
+    {
+      "case_id": "KICS-220",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "fastapi/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "d63f64cc1192b1b28a974d7acf20ebcbf29134af46b39a8aec1f379eae931242"
+    },
+    {
+      "case_id": "KICS-221",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1ea08242b506787caf5adda0e313a5a1fcb73e6acfd9014eb17f9ed5ca082cc8"
+    },
+    {
+      "case_id": "KICS-222",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "juice-shop",
+      "path": "test/smoke/Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "936a7435a6123275287079f60567c63a7c60810f546be01ede29a5682e728bdf"
+    },
+    {
+      "case_id": "KICS-223",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "df5544a9498becd19d794447b0f1c421af0cd73827933967edf52a8ddd43b2cd"
+    },
+    {
+      "case_id": "KICS-224",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "logging/redaction/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9dec73178c88fb50b2cc61bb409acdd8f3d32794b539e1f80422d4969c510dc3"
+    },
+    {
+      "case_id": "KICS-225",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/gke_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "405e9c8088270a356390afba9226e547d63f46f6a9b197daab15e294f0bad8f5"
+    },
+    {
+      "case_id": "KICS-226",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "34cb3e43cd34d580f49507c54c729eac58ee301c6e7cf7542a8359e2624951ab"
+    },
+    {
+      "case_id": "KICS-227",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b666a8a0fcaeeb1d0b98816f94c135c132ca82f14ec11981f7a3196af0c5cb1d"
+    },
+    {
+      "case_id": "KICS-228",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5398af5addab01efc6c47d3f9a27762cee07228e3479300d3d1c59730e70e843"
+    },
+    {
+      "case_id": "KICS-229",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": ".github/release-cluster/frontend-ingress.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d619b248380fd95a50cd880bbfc8baed5cbf671253c3ce9d11f3c56501eff7ef"
+    },
+    {
+      "case_id": "KICS-230",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/pipeline_with_dependencies/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ed3f941ea31425ffb2221301f17120d4ba5040659f4a3b6b8429490943085402"
+    },
+    {
+      "case_id": "KICS-231",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/cloud_run_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d13aed673e576faf07fb3553c5852b0aa6cd8805e35ec8371b4ce99371d23f47"
+    },
+    {
+      "case_id": "KICS-232",
+      "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+      "corpus": "dvpwa",
+      "path": "Dockerfile.app",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "37427ec9727a574fac75bb542dc828d5778b642e3ddd86cd03ba6deaf6b4f1fd"
+    },
+    {
+      "case_id": "KICS-233",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "pygoat",
+      "path": "Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5b96a37725e666544aafbd1887096bad9291a3b0a3eb7bdaf183a544cb53db59"
+    },
+    {
+      "case_id": "KICS-234",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": ".kokoro/docker/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f23d6b2b7f1e69d1dc2af9609ef28944d83de663b9fe10f787affc719b32ad03"
+    },
+    {
+      "case_id": "KICS-235",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/Dockerfile.custom",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9dde01566a0527e22174754fd59b92e5350597f70b422fa295a73660eb37ae06"
+    },
+    {
+      "case_id": "KICS-236",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "db0b3a47c3a01c03ae63a496592e2790df5c1733041f7544fe3b9b31b54a1210"
+    },
+    {
+      "case_id": "KICS-237",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7f981655e5b49574a0e476b6b753f940d8af9cfa07c24fe4802e4b47919fbbb9"
+    },
+    {
+      "case_id": "KICS-238",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "76fa02a306d6aac5e5fc13b865a6a294681da8d77f8b4e8670e238802a3464dd"
+    },
+    {
+      "case_id": "KICS-239",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "0f618aea832521e8a52c56ad486ffc35e51c13d86eb0053847558ea350032a76"
+    },
+    {
+      "case_id": "KICS-240",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "61074913fc4e7f1e8b4f326b5b2538065710bde6604b661d543dad18957d5edf"
+    },
+    {
+      "case_id": "KICS-241",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/tasks/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "57409b74fc5ad5484c6444bf80a07781cc71829c84857ab1c6691d5c4579a015"
+    },
+    {
+      "case_id": "KICS-242",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/Dockerfile.custom",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a67cafe37d28b5102dd0e9fa03266e02cbcad2cfe9cc5f170b36d8935615d235"
+    },
+    {
+      "case_id": "KICS-243",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6d428834eff731244aadb1fe45099b26f97306dbc006faa77304381ff73fecdb"
+    },
+    {
+      "case_id": "KICS-244",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc-transcoding/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8aff24df933ff3747dc49dbd29dc1443d67fe357ad7d3920ceaddc14e2107a4f"
+    },
+    {
+      "case_id": "KICS-245",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4a5afc5ba6d6f3d41b9cfc2ce568425ca2b5ecefdbe518a59aef1aa50af8f87b"
+    },
+    {
+      "case_id": "KICS-246",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e1742c698e26efa4f2b8135f02c61f7abb589af167dbfbe86b3ff26926229b52"
+    },
+    {
+      "case_id": "KICS-247",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3f8095fe5d5cf7d5e894103d2c1871c817b9e370394e5cddc501340e20829134"
+    },
+    {
+      "case_id": "KICS-248",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": ".github/release-cluster/frontend-service.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7d4f2eecbda020908c3efa35eea3e3dfc830c3919896e09019b4189c7ef52f0a"
+    },
+    {
+      "case_id": "KICS-249",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "WebGoat",
+      "path": "Dockerfile_desktop",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d7869c81556ba899e19c25a1c212f942bd9d49aebe7353031e64eeb7ddc3899a"
+    },
+    {
+      "case_id": "KICS-250",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "135b3cc08220c26b209206145770c5f7066c1c833c5d4b779dc2588831b5fd04"
+    },
+    {
+      "case_id": "KICS-251",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "microservices-demo",
+      "path": "src/shoppingassistantservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9c12a31c80bbf96e8cdd4b998c0ee9952cfdca89ccc92d526f5699ccdedc0443"
+    },
+    {
+      "case_id": "KICS-252",
+      "rule_id": "02d9c71f-3ee8-4986-9c27-1a20d0d19bfc",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma-flex-template/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "16d874e10f9f07777ce96ca969760ff1beec5db6eba8a02ff37447f4866b469d"
+    },
+    {
+      "case_id": "KICS-253",
+      "rule_id": "9efb0b2d-89c9-41a3-91ca-dcc0aec911fd",
+      "corpus": "juice-shop",
+      "path": "Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "446e80050bd77b868c875de0261a1998f22ee01e25a6a013ad71887ed1401f57"
+    },
+    {
+      "case_id": "KICS-254",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7133eb09f98a2a23480fa96f1fe81957a0cada0b580a0b26e1ad2bd73c093440"
+    },
+    {
+      "case_id": "KICS-255",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e5983dc703bb59b2f1fca4de09144be775bd6c1bc6faa57dde5b56d46771f47d"
+    },
+    {
+      "case_id": "KICS-256",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "cd61069182a48b09f9584bf25dc85c7865c060d2e961406904bc5d071ef391b8"
+    },
+    {
+      "case_id": "KICS-257",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "fd313a94af54ebc2b9787f972347ef00b179bbef0547b5bfa96c14c9addcc6b1"
+    },
+    {
+      "case_id": "KICS-258",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mongo/flask/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "1f543a7fa2681683e0d8978f9c7cf3ffc5d651a2de5e780e2ba9fc71ac8c473d"
+    },
+    {
+      "case_id": "KICS-259",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/Dockerfile.backup",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aa98ddf6bba831ae6d565c2d88839da311efcecec4b144260dc47d5cf814bff5"
+    },
+    {
+      "case_id": "KICS-260",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "example-voting-app",
+      "path": "vote/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "6fb40d2bbb8fe40c9087d816f78e0261e63b1e6bec1a56b674783e4128913460"
+    },
+    {
+      "case_id": "KICS-261",
+      "rule_id": "02323c00-cdc3-4fdc-a310-4f2b3e7a1660",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "640918ce0490c5e9318299c749599b2808b265875cb9cc4f2ac50d267a6b8c3b"
+    },
+    {
+      "case_id": "KICS-262",
+      "rule_id": "f377b83e-bd07-4f48-a591-60c82b14a78b",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ab70f41cdda4b5b8f6c9b912d0205a0a6e6b028af4980efae6a5769f373e31a9"
+    },
+    {
+      "case_id": "KICS-263",
+      "rule_id": "48471392-d4d0-47c0-b135-cdec95eb3eef",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4e880bcc90232e0e5aee81c43ba848aa6c63ff6277a11530275c31097d9bc92c"
+    },
+    {
+      "case_id": "KICS-264",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "acef0a495e8b8765d30ad5d8041491046d4e66671ec1f38fc146df5c94e3e992"
+    },
+    {
+      "case_id": "KICS-265",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit-storage/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3fab425e23506edb3551f951772dfac6fbc3038ddf0e748499171e243d29bfa6"
+    },
+    {
+      "case_id": "KICS-266",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/hello-broken/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0364aeae7deae722800a9c0017794a329e3eab9c522b5427489dcb77ce87dc94"
+    },
+    {
+      "case_id": "KICS-267",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "57ec0b6fcb0ee33d495289e3cb81f59f976cc7cf3a2b7b2036cfda7e664767d1"
+    },
+    {
+      "case_id": "KICS-268",
+      "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/without-loadgenerator/delete-loadgenerator.patch.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "1835a9bfc8b1911be9ee568b6d38122ec7e565b6c8ee4c76eaea493a7e708efe"
+    },
+    {
+      "case_id": "KICS-269",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "example-voting-app",
+      "path": "result/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "8fcfd5eaef21b22ce9fcec1166eaaa63da5edf49613ebd039702ba89afb63c85"
+    },
+    {
+      "case_id": "KICS-270",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0c8343311778252cc10ba1ddd65048d4c6967c339d5b98ef65b62d4faac1563d"
+    },
+    {
+      "case_id": "KICS-271",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "microservices-demo",
+      "path": "src/cartservice/src/Dockerfile.debug",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "23732b7012896a42cfc7aef07417053d449fa66dc2e6100d6ada2651e6c76388"
+    },
+    {
+      "case_id": "KICS-272",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-java-mysql/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "9880aa8a09bd67340dec3e8a0915bc9075fc17417d5b67118ca420880dce1b11"
+    },
+    {
+      "case_id": "KICS-273",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/idp-sql/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "508d433f341deadcd1aa198766d3aa8c8cb9df6274fb90177a3c3ed10e42ea11"
+    },
+    {
+      "case_id": "KICS-274",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "example-voting-app",
+      "path": "result/tests/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "a4aab83308e13131b67f1940c60d9a780f5752470e5a1c87a5b4432d0264fbe4"
+    },
+    {
+      "case_id": "KICS-275",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "0378d7b8359058e7dbf875958b6f1c6ac890fb80f03754b337a71991354eafda"
+    },
+    {
+      "case_id": "KICS-276",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/system-package/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6aa7c64d1fbc07e3fbbdc4ca7d20e45951ecc1baaaa8a4df860e3343a1f200ee"
+    },
+    {
+      "case_id": "KICS-277",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/streaming_beam/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "87da4b4498888ccaa09a683fa36838d4079f0d6ba965871f8c71667cbd84393b"
+    },
+    {
+      "case_id": "KICS-278",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6a38022b0e7b7e7301efdfc8d3e7ee7b1ef2284748a1e888b9edf260854cd259"
+    },
+    {
+      "case_id": "KICS-279",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b8c013e31e72f8942a51abb8756d58ea1e006dcb3bbd38a0839ff384a7177dd1"
+    },
+    {
+      "case_id": "KICS-280",
+      "rule_id": "965a08d7-ef86-4f14-8792-4a3b2098937e",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma-flex-template/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f6849daf7b141f9fb04cd14ff8f6387296b78a111f90f0e60fa551efdd41ec9b"
+    },
+    {
+      "case_id": "KICS-281",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6d8f5a0f9bdf3a6fb7a8fc8b9682b546c8cde7d4dcd4d37848df8c84cced15a1"
+    },
+    {
+      "case_id": "KICS-282",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit-storage/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f09d7a8b48b3415103ed0ed09352d80e60ff512accff1710fa1276b80ba87aa0"
+    },
+    {
+      "case_id": "KICS-283",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "spring-postgres/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "a8c44cb67c7516647d417ab327352cf8c7b147db7c41f0d306f7c2684dec1223"
+    },
+    {
+      "case_id": "KICS-284",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "fbbe580a627a817b6089d1f250a47285c5f33a3c5f1c38012b336a09aafcc14a"
+    },
+    {
+      "case_id": "KICS-285",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6adf0e9adeaf8422afb12ffb91579d7c66db85730d20848676e1d2793d488a63"
+    },
+    {
+      "case_id": "KICS-286",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "python-docs-samples",
+      "path": "run/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "dc729fac2912e99e66a8d8cdc7289f93aac4ed46721bb4f4c2a85a0b640dbff6"
+    },
+    {
+      "case_id": "KICS-287",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "flask-redis/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "bf76853556a96d6067ec5f2cbbfae7d5a6c814d70c6f01f863ce128dfa564752"
+    },
+    {
+      "case_id": "KICS-288",
+      "rule_id": "34945ae8-730d-424c-8279-b064d9f108de",
+      "corpus": "awesome-compose",
+      "path": "sparkjava-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "d35a0a1d62f5568edc542c012c70dce2dfcaa805f52ec94f29f92f7c336f790a"
+    },
+    {
+      "case_id": "KICS-289",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/cloud_run_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e5b5b8dbbb238883c3ef6285d5ec96a593dc864acee60d0234fc99d13ad2e975"
+    },
+    {
+      "case_id": "KICS-290",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d91a2b4018385c2b46a06ce4f232b85beecffb3222012ae9c8bb0fc197367a6f"
+    },
+    {
+      "case_id": "KICS-291",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "VAmPI",
+      "path": "Dockerfile",
+      "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "sha256": "7feae1bb7166feca045cd5a70fb03e8e36a4c7886a8b54683b79bbf0628e7a40"
+    },
+    {
+      "case_id": "KICS-292",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "b2c7522e0b8fcc2f632fe0f584ef14ed6426e82f61ff0c48e48dd52d74f23448"
+    },
+    {
+      "case_id": "KICS-293",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "example-voting-app",
+      "path": "vote/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "2a78524d19e1a92d444f6e96b5a62fb67c71f9215b9ebc881a3cfc31fc843d8c"
+    },
+    {
+      "case_id": "KICS-294",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "29e03a2f39a4f186701b0974ea97fac368affde32f71142948e8503d877f5cd3"
+    },
+    {
+      "case_id": "KICS-295",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/adservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a0b563cd54b18fea7271738d814edf0a578645745c1f95f0aba8652e14a9dda5"
+    },
+    {
+      "case_id": "KICS-296",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "09d8df2e7eb429b92dc223da0d71e3e9fc8967ee8175c11e4c4aae95fa095acd"
+    },
+    {
+      "case_id": "KICS-297",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8de23676dee3a14f104ffbef979aea43a6fd9135b3144688f6d3ec8f6e56d373"
+    },
+    {
+      "case_id": "KICS-298",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-express-mysql/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "36eb6aacbe7fbb7f896cb7bc72ec6f859e24c75c2ceafe6460cfa6ab05b4eb86"
+    },
+    {
+      "case_id": "KICS-299",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-rust-postgres/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "b946ec3e3311d1a14cb371dd2c0d2d4a41e9f04577b89517bdb2326bd83f07f6"
+    },
+    {
+      "case_id": "KICS-300",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/cartservice/src/Dockerfile.debug",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "475ed78d947013bde35068da98b4be6a30804d605ba8e82edc72d9c17910f068"
+    },
+    {
+      "case_id": "KICS-301",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/generic/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d75c55da21d911b4a283ec29b8507a5ca200acb1f2fc4195a131c7063a51d4c3"
+    },
+    {
+      "case_id": "KICS-302",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "99f8f4771461ad66a9e3e91e8301109b2e0586ed53154feac86ae254bbe20842"
+    },
+    {
+      "case_id": "KICS-303",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/hello-broken/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ca629f5d8e028c7e9022e275544ea036c342678b69154c3ac0c948369f64c66c"
+    },
+    {
+      "case_id": "KICS-304",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "composer/blog/gcp-tech-blog/unit-test-dags-cloud-build/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "82083c43cab7ab4b3ab61efa20b980a884c222a7576bbbaf07e1dd6af4d3cf4b"
+    },
+    {
+      "case_id": "KICS-305",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/emailservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4d1447f83024ccef5e0786bfafc67c5747e3825120ac032a79b9c3c255ee6a0f"
+    },
+    {
+      "case_id": "KICS-306",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "fcffd225268ed804c3400d7ab8876b34ab360c20fe451307b5ec6b15c6a19d99"
+    },
+    {
+      "case_id": "KICS-307",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/idp-sql/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1c9be765d9da07b0ac608c79d4dbf2736c6fc74bc1573e532bdbddbbb125b048"
+    },
+    {
+      "case_id": "KICS-308",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7a9c49ac19f324d2bba8a2119b1bd09d6223a1288da06f10f9cd2130cb098be9"
+    },
+    {
+      "case_id": "KICS-309",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d670893553bd8aab4d71f0ed91125ccba7b81445a88b1cd6ad99caa3c5f7b102"
+    },
+    {
+      "case_id": "KICS-310",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5d61092feab4a418a7ede60a32e595a8e5fd177db9cfd6cee1983bf4a8014c3a"
+    },
+    {
+      "case_id": "KICS-311",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-java-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "904a6f91fe57d7e37c16b5823f626dfdf1472de38bebe8d08e0f41f5bc1801e2"
+    },
+    {
+      "case_id": "KICS-312",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9a42f6504a66fbd23e57b926feb5f60fe7d194264e59558fddef58a519295c62"
+    },
+    {
+      "case_id": "KICS-313",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "df3954abfb7d08df11f67e6710ccb9b3af324d282213602513b3567ed90bf5ce"
+    },
+    {
+      "case_id": "KICS-314",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-aspnet-mysql/proxy/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "8a4bece015310a673e198ee3dc26f10f7bb5287c30add450fa63d5877892eb1c"
+    },
+    {
+      "case_id": "KICS-315",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-rust-postgres/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "e75c59440dd95e7e251e1a07169b3c10b54daaab0c28325f1acf3cc738027830"
+    },
+    {
+      "case_id": "KICS-316",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "flask/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "8373d27b5678d11f5864959f35f1b35fc505c5751f46741dc6cbe4683a895d83"
+    },
+    {
+      "case_id": "KICS-317",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5a9fa7cdaf9003a5eb1a7b99fee05ca9c2ccf70cbac7cae2f09e4f0ce5a64087"
+    },
+    {
+      "case_id": "KICS-318",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/paymentservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "935ecc9e88e5f94cfcdb31ed0ad3213580122e549a4907cb538866ed7e6c1769"
+    },
+    {
+      "case_id": "KICS-319",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "9556e542e844545fe4866a8b4f68f83b21e171013e8357c06eb6d952a1bb845a"
+    },
+    {
+      "case_id": "KICS-320",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-nodejs-redis/web/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "81109bc041349d7028b99d9fad63e31a33c4150459d351806e9232479f465121"
+    },
+    {
+      "case_id": "KICS-321",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "sparkjava-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "b913de60b2e4b90de6f172b6235967c51cd31cdafaa2683bf5324993c26556e0"
+    },
+    {
+      "case_id": "KICS-322",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2f8daecad323688148e9e90ffc5d8bfa2f4bf22032862c314d9b1e9cc3d886ea"
+    },
+    {
+      "case_id": "KICS-323",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "28253556b02faee021888ff8548c48173438eeb68da0dd12ca82413d2a5af1e3"
+    },
+    {
+      "case_id": "KICS-324",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-landsat-prime/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4170b91580f8ef2e3421ea4172fbb6f91b5b882dd4cbb8984f86bc9e2e922a5c"
+    },
+    {
+      "case_id": "KICS-325",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a6b9d49674c1bc59824b3c1424f960a67b3c2b0594b37ae55a3d907690c18719"
+    },
+    {
+      "case_id": "KICS-326",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ad450fc487e57fa3809fe0ae7bf1aeb30a65b87f661ca9aa9762b0af6f022be7"
+    },
+    {
+      "case_id": "KICS-327",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/checkoutservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d50b54cc609f43b514bffd5aa2c213149e77847b2518b4daed642b6eaed4a2e8"
+    },
+    {
+      "case_id": "KICS-328",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "angular/angular/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "28b79f0fa41f9fdf7accc21cf58b30e9e68927d8c4dfd8ccdd1249a62071bd26"
+    },
+    {
+      "case_id": "KICS-329",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/currencyservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "4991a61cc5885fcbbc205f2a4d689cd48dad3388171354dc40bea82d3a6d89fa"
+    },
+    {
+      "case_id": "KICS-330",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "django/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "176a1ace496db3ed6f2f4ce233727dbf70b35c2b7a443d8f3cb13f6843088f9f"
+    },
+    {
+      "case_id": "KICS-331",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "sparkjava/sparkjava/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "75f8213982f444cf4f2c433774f2998b45d26f7681d0255a3dd53ea7554bfe8d"
+    },
+    {
+      "case_id": "KICS-332",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/loadgenerator/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ab5196b1becb8fc2b3afd2135f1164259321a465a345ebc4cdb2acfd41caf603"
+    },
+    {
+      "case_id": "KICS-333",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/pytorch-minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "951ef16102386c50b166e5c3a360664532ca642021b0e19b091ba0489c95ba5f"
+    },
+    {
+      "case_id": "KICS-334",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "36ddcc03e07aa80cc99af5df40c2fd0456ee48af0e918942d3255a6c38ca5a06"
+    },
+    {
+      "case_id": "KICS-335",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3bf110d5b0a2a662333f7ab4af622f7e4bfc006ca467ec4e48e2426ee2e2ddb2"
+    },
+    {
+      "case_id": "KICS-336",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4757e2dac0803d173dc9d827b64eafcf3587bb10c44e895a39dc7fd83f37de41"
+    },
+    {
+      "case_id": "KICS-337",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-express-mongodb/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "ca78a2ead8534cc717565b8272bcb0fe53f4756feb91b57d431e63ab1c496825"
+    },
+    {
+      "case_id": "KICS-338",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mysql/proxy/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "2896480171cfa1cbb91366c04936ca0fb7b46c3fdb922a00914dcbc8756f593a"
+    },
+    {
+      "case_id": "KICS-339",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/productcatalogservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a043dfe892cd3b191e7846f6bdef57b0f42d62e839d2804da1cf40eee89249c2"
+    },
+    {
+      "case_id": "KICS-340",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "11d56f0da8385ebc2dedb5f042fa282dc4796035f1427e952e2c793fe703d632"
+    },
+    {
+      "case_id": "KICS-341",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma-flex-template/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8b583b1a283f02a78035f8cb91254dccb0e3cbc73c2b011092f0595258897451"
+    },
+    {
+      "case_id": "KICS-342",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "terragoat",
+      "path": "terraform/aws/resources/Dockerfile",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "93456cb9ffd9a7e17503b911f2967bb506fc12637131ac59b0f898e5cb4d38d1"
+    },
+    {
+      "case_id": "KICS-343",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "9cb10069510f68e5a25230d65f6d98e40a601c2dab3aefc077c5ac29eec524ab"
+    },
+    {
+      "case_id": "KICS-344",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "115d30ef6e0b33330568c7a2217b30473ec9b348dcc1fe256924dd4f61984d6c"
+    },
+    {
+      "case_id": "KICS-345",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "dvpwa",
+      "path": "Dockerfile.app",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "298d4eeebcaf7a5fdd4dd52a7023dc7880e42a37f29f9e5e69f8f090ac1be4fc"
+    },
+    {
+      "case_id": "KICS-346",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "772fb50b5bad0afc9036642ad96a1898af3a7859d656f035a307ba193b72c9b5"
+    },
+    {
+      "case_id": "KICS-347",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "aspnet-mssql/app/aspnetapp/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "8e049b8bc67651e0d226d3b44e2a54cd0a7e40bab0caf4fcb44f317b9f2e4612"
+    },
+    {
+      "case_id": "KICS-348",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc-transcoding/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ba4e8f5b97c0d27d886436e5a4892bf305d7e135b17f4ed2b218671925d293a3"
+    },
+    {
+      "case_id": "KICS-349",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "juice-shop",
+      "path": "test/smoke/Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "30d24e169b421fd3848f6fea25efe17f6ef3a83a3602c62656e401ec171e805f"
+    },
+    {
+      "case_id": "KICS-350",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "8aeaed4e6e6a3606f722adf8980e30fdd9bda6a6dfd96a09fc497d52e77992bd"
+    },
+    {
+      "case_id": "KICS-351",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-express-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "0d15f60898f0307fb2fdbc3f0339affa9bb37b58f81567b2e289af15db663a0a"
+    },
+    {
+      "case_id": "KICS-352",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "apache-php/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "8cec58c6a68ba514a843b0d078cf07461f17e1617ebb01fd5d77d5447933bd6f"
+    },
+    {
+      "case_id": "KICS-353",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "logging/redaction/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "15e6a398e38b901d800f23c7cbea1957fecd5d3f2ea518609dcf7d68a90a3e19"
+    },
+    {
+      "case_id": "KICS-354",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-express-mongodb/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "0d258c11a9db84577825279a75cc6dc2d83b049d1bb4e4f4dba03add9c69cdad"
+    },
+    {
+      "case_id": "KICS-355",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/mcp-server/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5bc19a4b78e5336e870f5c604f36e00846595369fa7ea7fe80bc27904c09fc94"
+    },
+    {
+      "case_id": "KICS-356",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/shoppingassistantservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c37dda43f1dbcef9a1333509392ddb4c51785c0eac4435d42d2dbb836bcfebcc"
+    },
+    {
+      "case_id": "KICS-357",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "microservices-demo",
+      "path": "src/recommendationservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2e1352d6313f57fa6c41baf4c660b1c4b729f0c59105bf2fb12501efc8874f09"
+    },
+    {
+      "case_id": "KICS-358",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/Dockerfile.backup",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6365eef47f328f65a3fcb312c17f8ec68ac4f60ce46332002c6e5ecfbe21eec9"
+    },
+    {
+      "case_id": "KICS-359",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/miniconda/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5083997ed73f61f87f47891ed75d14fcd339687b70006ac9a4b08e8060946fe1"
+    },
+    {
+      "case_id": "KICS-360",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-landsat/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0f7ef7688b536ce08b10b83f5ba80fafde11ad8c9fc56e5c21c926a6c11f9d86"
+    },
+    {
+      "case_id": "KICS-361",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "725105b9bcad2572c19c1f211837c8fdee06264fa8603da3adb2b2b8ef159a8c"
+    },
+    {
+      "case_id": "KICS-362",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/system-package/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0154ed1a8d76c9a0b0ae831a42ec56189d6aa1d28b09eade4625cf608928cce2"
+    },
+    {
+      "case_id": "KICS-363",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8c0d35ffac8ec516b30121002ae87dc6b39d1ccac51c65020701f7a5a8dc8223"
+    },
+    {
+      "case_id": "KICS-364",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "nginx-nodejs-redis/nginx/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "201223c2256baf15581064d343ad0b6d755c7f7db7268da4d5aaf34d188d36c8"
+    },
+    {
+      "case_id": "KICS-365",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "de2a6d7209b01de0844f28596c611548896612a5d4eb73346a4465dc1b0f0b56"
+    },
+    {
+      "case_id": "KICS-366",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/renderer/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f5e0d6827ae4bdf4e3c4f5b118ed16ba7a00c2dd227ab9a917b2617e43a3eebd"
+    },
+    {
+      "case_id": "KICS-367",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a392135135afe8e510c8530e8d4b338fb2ad15f51cbad6f2da7c600238c37953"
+    },
+    {
+      "case_id": "KICS-368",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "react-nginx/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "0265ae1e700ccd0c643e1b0f167d6f42201e339d34c6e72177efc3f87451d923"
+    },
+    {
+      "case_id": "KICS-369",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/snippets/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1c7d92ce0045a9877cd4fb15499d45b1cbdab0298f82aa41210af72796605652"
+    },
+    {
+      "case_id": "KICS-370",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/tasks/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "dbe6508e1465b16effa77cdec810d7a0d7ad6b1194bc6b7406397db6698410a2"
+    },
+    {
+      "case_id": "KICS-371",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "example-voting-app",
+      "path": "seed-data/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "b904ac1a750824113f3599c9cd8691a499d560dd684af7f09df6b7f8aed35cc7"
+    },
+    {
+      "case_id": "KICS-372",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "acf8774351271944664148f788951b7a9db814c7d2b92ac98487dd0f343fa8b1"
+    },
+    {
+      "case_id": "KICS-373",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/ubuntu/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ddf6732cc60056107446479f933943b0d9599e3f3f9af56556004eeba9152fb7"
+    },
+    {
+      "case_id": "KICS-374",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sensitive_data_exposure/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7a0a938735b58fd6233c1a2121f0ee7c087f35748c033da7ba4a82a62df2e0ef"
+    },
+    {
+      "case_id": "KICS-375",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "recaptcha_enterprise/demosite/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e2211f27acb78aca9b052d977b0a96a470fc2c111953f4f876a634e4ae7392df"
+    },
+    {
+      "case_id": "KICS-376",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "example-voting-app",
+      "path": "worker/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "cfb624dd4c64a41c250426290f24fbdfb2ff947e5f43643e3183610fc95da16f"
+    },
+    {
+      "case_id": "KICS-377",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8aa905221576aa7966cf01123c4a680df9df1f5e7b6834e659a21ea6e0858f4d"
+    },
+    {
+      "case_id": "KICS-378",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "awesome-compose",
+      "path": "vuejs/vuejs/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "35f9706121284cf01add896d5c1e47250640531f224d8f42454ef2838540b9b6"
+    },
+    {
+      "case_id": "KICS-379",
+      "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/gke_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a9467af3a55337298024fe9fc2f8641ddb2a310a1d456957bcecb2bb75843e0a"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "CONFTEST-045",
+  "scanner": "Conftest",
+  "rule_id": "DF001",
+  "rule_name": "Container runs as root",
+  "rule_description": "No USER instruction: the container runs as root",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 1,
+  "vulnerable_code": "# syntax=docker/dockerfile:1.4\n\n# 1. For build React app\nFROM node:lts-slim AS development\n\n# Set working directory\nWORKDIR /app\n\n# \nCOPY package.json /app/package.json\nCOPY package-lock.json /app/package-lock.json\n\n# Same as npm install\nCOPY .npmrc .\nCOPY .yarnrc.yml .\nRUN npm ci\n\nCOPY . /app\n\nENV CI=true\nENV PORT=3000\n\nCMD [ \"npm\", \"start\" ]\n\nFROM development AS build\n\nRUN npm run build\n\n\nFROM development as dev-envs\nRUN <<EOF\napt-get update\napt-get install -y --no-install-recommends git\nEOF\n\nRUN <<EOF\nuseradd -s /bin/bash -m vscode\ngroupadd docker\nusermod -aG docker vscode\nEOF\n# install Docker tools (cli, buildx, compose)\nCOPY --from=gloursdocker/docker / /\nCMD [ \"npm\", \"start\" ]\n\n# 2. For Nginx setup\nFROM nginx:alpine\n\n# Copy config nginx\nCOPY --from=build /app/.nginx/nginx.conf /etc/nginx/conf.d/default.conf\n\nWORKDIR /usr/share/nginx/html\n\n# Remove default nginx static assets\nRUN rm -rf ./*\n\n# Copy static assets from builder stage\nCOPY --from=build /app/build .\n\n# Containers run nginx with global directives and daemon off\nENTRYPOINT [\"nginx\", \"-g\", \"daemon off;\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "react-nginx/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

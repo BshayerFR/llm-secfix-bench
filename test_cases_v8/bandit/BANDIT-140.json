@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-140",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 78,
+  "vulnerable_code": "# Copyright 2018 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START gae_python38_bigquery]\n# [START gae_python3_bigquery]\nimport concurrent.futures\n\nimport flask\nfrom google.cloud import bigquery\n\n\napp = flask.Flask(__name__)\nbigquery_client = bigquery.Client()\n\n\n@app.route(\"/\")\ndef main():\n    query_job = bigquery_client.query(\n        \"\"\"\n        SELECT\n        CONCAT(\n            'https://stackoverflow.com/questions/',\n            CAST(id as STRING)) as url,\n        view_count\n        FROM `bigquery-public-data.stackoverflow.posts_questions`\n        WHERE tags like '%google-bigquery%'\n        ORDER BY view_count DESC\n        LIMIT 10\n    \"\"\"\n    )\n\n    return flask.redirect(\n        flask.url_for(\n            \"results\",\n            project_id=query_job.project,\n            job_id=query_job.job_id,\n            location=query_job.location,\n        )\n    )\n\n\n@app.route(\"/results\")\ndef results():\n    project_id = flask.request.args.get(\"project_id\")\n    job_id = flask.request.args.get(\"job_id\")\n    location = flask.request.args.get(\"location\")\n\n    query_job = bigquery_client.get_job(\n        job_id,\n        project=project_id,\n        location=location,\n    )\n\n    try:\n        # Set a timeout because queries could take longer than one minute.\n        results = query_job.result(timeout=30)\n    except concurrent.futures.TimeoutError:\n        return flask.render_template(\"timeout.html\", job_id=query_job.job_id)\n\n    return flask.render_template(\"query_result.html\", results=results)\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally only. When deploying to Google App\n    # Engine, a webserver process such as Gunicorn will serve the app. This\n    # can be configured by adding an `entrypoint` to app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n# [END gae_python3_bigquery]\n# [END gae_python38_bigquery]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/standard_python3/bigquery/main.py",
+    "license": "Apache-2.0"
+  }
+}

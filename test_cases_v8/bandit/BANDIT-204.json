@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-204",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 75,
+  "vulnerable_code": "# Copyright 2021 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport os\nimport uuid\n\nimport pytest\nimport sqlalchemy\nimport tink\n\nfrom snippets.cloud_kms_env_aead import init_tink_env_aead\nfrom snippets.cloud_sql_connection_pool import init_db\nfrom snippets.encrypt_and_insert_data import encrypt_and_insert_data\n\ntable_name = f\"votes_{uuid.uuid4().hex}\"\n\n\n@pytest.fixture(name=\"pool\")\ndef setup_pool() -> sqlalchemy.engine.Engine:\n    try:\n        db_user = os.environ[\"MYSQL_USER\"]\n        db_pass = os.environ[\"MYSQL_PASSWORD\"]\n        db_name = os.environ[\"MYSQL_DATABASE\"]\n        db_host = os.environ[\"MYSQL_HOST\"]\n    except KeyError:\n        raise Exception(\n            \"The following env variables must be set to run these tests:\"\n            \"MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE, MYSQL_HOST\"\n        )\n    else:\n        pool = init_db(\n            db_user=db_user,\n            db_pass=db_pass,\n            db_name=db_name,\n            table_name=table_name,\n            db_host=db_host,\n        )\n\n        yield pool\n\n        with pool.connect() as conn:\n            conn.execute(f\"DROP TABLE IF EXISTS `{table_name}`\")\n\n\n@pytest.fixture(name=\"env_aead\")\ndef setup_key() -> tink.aead.KmsEnvelopeAead:\n    credentials = os.environ.get(\"GOOGLE_APPLICATION_CREDENTIALS\", \"\")\n    key_uri = \"gcp-kms://\" + os.environ[\"CLOUD_KMS_KEY\"]\n\n    env_aead = init_tink_env_aead(key_uri, credentials)\n\n    yield env_aead\n\n\ndef test_encrypt_and_insert_data(\n    pool: sqlalchemy.engine.Engine,\n    env_aead: tink.aead.KmsEnvelopeAead,\n) -> None:\n    encrypt_and_insert_data(pool, env_aead, table_name, \"SPACES\", \"hello@example.com\")\n\n    decrypted_emails = []\n    with pool.connect() as conn:\n        results = conn.execute(\n            f\"SELECT team, time_cast, voter_email FROM {table_name}\"\n            \" ORDER BY time_cast DESC LIMIT 5\"\n        ).fetchall()\n\n        for row in results:\n            team = row[0]\n            email = env_aead.decrypt(row[2], team.encode()).decode()\n            decrypted_emails.append(email)\n\n    assert \"hello@example.com\" in decrypted_emails\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "cloud-sql/mysql/client-side-encryption/snippets/encrypt_and_insert_data_test.py",
+    "license": "Apache-2.0"
+  }
+}

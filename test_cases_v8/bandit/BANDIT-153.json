@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-153",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 40,
+  "vulnerable_code": "# Copyright 2023 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\n# [START cloud_tasks_send_task_to_http_queue]\nfrom google.cloud import tasks_v2beta3 as tasks\n\nimport requests\n\n\ndef send_task_to_http_queue(\n    queue: tasks.Queue, body: str = \"\", token: str = \"\", headers: dict = {}\n) -> int:\n    \"\"\"Send a task to an HTTP queue.\n    Args:\n        queue: The queue to send task to.\n        body: The body of the task.\n        auth_token: An authorization token for the queue.\n        headers: Headers to set on the task.\n    Returns:\n        The matching queue, or None if it doesn't exist.\n    \"\"\"\n\n    # Use application default credentials if not supplied in a header\n    if token:\n        headers[\"Authorization\"] = f\"Bearer {token}\"\n\n    endpoint = f\"https://cloudtasks.googleapis.com/v2beta3/{queue.name}/tasks:buffer\"\n    response = requests.post(endpoint, body, headers=headers)\n\n    return response.status_code\n\n\n# [END cloud_tasks_send_task_to_http_queue]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "cloud_tasks/http_queues/send_task_to_http_queue.py",
+    "license": "Apache-2.0"
+  }
+}

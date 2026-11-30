@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-109",
+  "scanner": "Bandit",
+  "rule_id": "B108",
+  "rule_name": "hardcoded_tmp_directory",
+  "rule_description": "Probable insecure usage of temp file/directory.",
+  "language": "python",
+  "file": "app.py",
+  "line": 26,
+  "vulnerable_code": "#!/usr/bin/env python3\n\nfrom cryptography.hazmat.backends import default_backend\nfrom cryptography.hazmat.primitives.asymmetric import rsa\nfrom cryptography.hazmat.primitives import serialization\n\nprivate_key = rsa.generate_private_key(\n    public_exponent=65537,\n    key_size=2048,\n    backend=default_backend()\n)\n\npublic_key = private_key.public_key()\n\npem_private = private_key.private_bytes(\n    encoding=serialization.Encoding.PEM,\n    format=serialization.PrivateFormat.TraditionalOpenSSL,\n    encryption_algorithm=serialization.NoEncryption()\n)\n\npem_public = public_key.public_bytes(\n    encoding=serialization.Encoding.PEM,\n    format=serialization.PublicFormat.SubjectPublicKeyInfo\n)\n\nwith open('/tmp/acme.key', 'wb') as out:\n    out.write(pem_private)\n\nwith open('/tmp/acme.pub', 'wb') as out:\n    out.write(pem_public)\n\nprint('Created files in /tmp/acme.key and /tmp/acme.pub')\n",
+  "source": {
+    "corpus": "vulpy",
+    "url": "https://github.com/fportantier/vulpy",
+    "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+    "path": "utils/rsa-keygen.py",
+    "license": "MIT"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "CONFTEST-036",
+  "scanner": "Conftest",
+  "rule_id": "DF001",
+  "rule_name": "Container runs as root",
+  "rule_description": "No USER instruction: the container runs as root",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 1,
+  "vulnerable_code": "\nFROM mcr.microsoft.com/dotnet/aspnet:10.0 as base\nWORKDIR /app\n\nFROM mcr.microsoft.com/dotnet/sdk:10.0 AS build\nCOPY . /src\nWORKDIR /src\nRUN ls\nRUN dotnet build \"aspnetapp.csproj\" -c Release -o /app/build\n\nFROM build AS publish\nRUN dotnet publish \"aspnetapp.csproj\" -c Release -o /app/publish\n\nFROM base AS final\nWORKDIR /app\nCOPY --from=publish /app/publish .\nENTRYPOINT [\"dotnet\", \"aspnetapp.dll\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "aspnet-mssql/app/aspnetapp/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

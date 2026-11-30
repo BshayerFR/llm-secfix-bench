@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-182",
+  "scanner": "KICS",
+  "rule_id": "d3499f6d-1651-41bb-a9a7-de925fea487b",
+  "rule_name": "Unpinned Package Version in Apk Add",
+  "rule_description": "Package version pinning reduces the range of versions that can be installed, reducing the chances of failure due to unanticipated changes",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 7,
+  "vulnerable_code": "FROM python:3.14-alpine\n\n# upgrade pip\nRUN pip install --upgrade pip\n\n# get curl for healthchecks\nRUN apk add curl\n\n# permissions and nonroot user for tightened security\nRUN adduser -D nonroot\nRUN mkdir /home/app/ && chown -R nonroot:nonroot /home/app\nRUN mkdir -p /var/log/flask-app && touch /var/log/flask-app/flask-app.err.log && touch /var/log/flask-app/flask-app.out.log\nRUN chown -R nonroot:nonroot /var/log/flask-app\nWORKDIR /home/app\nUSER nonroot\n\n# copy all the files to the container\nCOPY --chown=nonroot:nonroot . .\n\n# venv\nENV VIRTUAL_ENV=/home/app/venv\n\n# python setup\nRUN python -m venv $VIRTUAL_ENV\nENV PATH=\"$VIRTUAL_ENV/bin:$PATH\"\nRUN export FLASK_APP=app.py\nRUN pip install -r requirements.txt\n\n# define the port number the container should expose\nEXPOSE 5000\n\nCMD [\"python\", \"app.py\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "nginx-wsgi-flask/flask/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

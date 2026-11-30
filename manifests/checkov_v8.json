@@ -1,0 +1,1661 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "checkov": {
+      "version": "3.4.12",
+      "files_staged": 152,
+      "candidates": 830,
+      "selected": 199,
+      "distinct_rules": 136,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CHECKOV-001",
+      "rule_id": "CKV_AZURE_217",
+      "corpus": "terragoat",
+      "path": "terraform/azure/application_gateway.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "8c6a4cbc961314dbd19f63ebbeb5453023bfe3c7140de7f0d1c2be323a3ecfc4"
+    },
+    {
+      "case_id": "CHECKOV-002",
+      "rule_id": "CKV2_AWS_12",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "25959dd63ec65350ce64aee63b72c46a7bc4196c9d843f652030db6e10b94c69"
+    },
+    {
+      "case_id": "CHECKOV-003",
+      "rule_id": "CKV_AWS_347",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7d8d39dab299c5ccb091166be9846a883d04b85ebb243775bf9abcdbf2bfa0b6"
+    },
+    {
+      "case_id": "CHECKOV-004",
+      "rule_id": "CKV_AZURE_110",
+      "corpus": "terragoat",
+      "path": "terraform/azure/key_vault.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "39b44a14d28e91cb2b27c00306b745f727192740faec298b1f4af98606161f5d"
+    },
+    {
+      "case_id": "CHECKOV-005",
+      "rule_id": "CKV_ALI_6",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3ed9c6e0ff07847edeff1d78f1099ba9b818cd22d32c3676ea6383375057c94e"
+    },
+    {
+      "case_id": "CHECKOV-006",
+      "rule_id": "CKV_AWS_91",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ac64382e08c6eb1ba369c7c74e41618b283e03caae7b6057a942d59ec60ff82f"
+    },
+    {
+      "case_id": "CHECKOV-007",
+      "rule_id": "CKV_AZURE_88",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "47d0dfc595204d74d361ebc0360d0afd9851c95e3c2f179d251d95b54898afb8"
+    },
+    {
+      "case_id": "CHECKOV-008",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "11941e16bc9bbb82f45a810f6220c60b1ca6e3c3f4de29ab30157329cdc8ceac"
+    },
+    {
+      "case_id": "CHECKOV-009",
+      "rule_id": "CKV_AZURE_37",
+      "corpus": "terragoat",
+      "path": "terraform/azure/logging.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ef2c48172ab85cbd0c2dc6ebc89731925e072e7545f5cc0344ee734edcd97d15"
+    },
+    {
+      "case_id": "CHECKOV-010",
+      "rule_id": "CKV_AWS_338",
+      "corpus": "juice-shop",
+      "path": "terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "bf5db0bc6a0bdaabdd015cdc0766e829870ac85ad374c2d319c4061dd9b386e8"
+    },
+    {
+      "case_id": "CHECKOV-011",
+      "rule_id": "CKV_AZURE_226",
+      "corpus": "terragoat",
+      "path": "terraform/azure/aks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cd259018f60dd862a31295bf42b16be3a33fd15e7c9e4de194fc0d8b38287efe"
+    },
+    {
+      "case_id": "CHECKOV-012",
+      "rule_id": "CKV_GCP_88",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "0d5f1ce7358933ad4a81c65cd3459a2d3ebb8a21fa533c64d2491a918c826489"
+    },
+    {
+      "case_id": "CHECKOV-013",
+      "rule_id": "CKV_AZURE_149",
+      "corpus": "terragoat",
+      "path": "terraform/azure/instance.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "59c0298be1045e33d3f7aad12ef4202501c5526905e0c15c1399a8f8b7571288"
+    },
+    {
+      "case_id": "CHECKOV-014",
+      "rule_id": "CKV_AZURE_54",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "9a0f27a89de0cd40db64dc3e95008a6a8c4f3a0fa880e774d8e396b7adb5b1c6"
+    },
+    {
+      "case_id": "CHECKOV-015",
+      "rule_id": "CKV_K8S_13",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f457bb415607d5ff6c60e4cab60f947a5a9e8150a5cf20620f9b5b26a14c3e94"
+    },
+    {
+      "case_id": "CHECKOV-016",
+      "rule_id": "CKV_GCP_64",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "fa36e936af12ea0296da03cac9901ede397db2f80650360f809dd850ba57a41c"
+    },
+    {
+      "case_id": "CHECKOV-017",
+      "rule_id": "CKV_OCI_10",
+      "corpus": "terragoat",
+      "path": "terraform/oracle/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "d80f539fbbd29abf28e6d84d84f94dcf1ed4b2ec726b41f0297d7311c9b3dd2f"
+    },
+    {
+      "case_id": "CHECKOV-018",
+      "rule_id": "CKV_GCP_10",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "6c9b72eb600caef100d995a823ead4090bc75e2bea3af4d6e90f3e94f607287f"
+    },
+    {
+      "case_id": "CHECKOV-019",
+      "rule_id": "CKV_GCP_132",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cc48f6b193dc6f6d42514686edbb2961baf7e8d8871b902a00caa23606f2239c"
+    },
+    {
+      "case_id": "CHECKOV-020",
+      "rule_id": "CKV_GCP_26",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/networks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "90426bf8ff3a461c34de4e79b38883cb883fc682bcffd643f9e4114b22afd5a0"
+    },
+    {
+      "case_id": "CHECKOV-021",
+      "rule_id": "CKV_AWS_92",
+      "corpus": "terragoat",
+      "path": "terraform/aws/elb.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "8bf97a16420782dd1b6664ee9697bf3f610355a438e45fa62e57ca04a6ffba7f"
+    },
+    {
+      "case_id": "CHECKOV-022",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "51aca4e27c836090be9426bb37b493db0370635abafd45685c2961bd50b1ccbf"
+    },
+    {
+      "case_id": "CHECKOV-023",
+      "rule_id": "CKV_AZURE_53",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "687f5f4a2f65d3c6091103b1d4d5ea1e72212533afb70cc959d90ddf3e1bc88b"
+    },
+    {
+      "case_id": "CHECKOV-024",
+      "rule_id": "CKV_AWS_23",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7e24a70027a234650bbf67a36536a3bedd9d9b74d214f6284764a632bd881eb3"
+    },
+    {
+      "case_id": "CHECKOV-025",
+      "rule_id": "CKV_AZURE_78",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "acb086fe9e4f705a373ea43c3ce63e221dab4d6913309e304ae56d28fee27677"
+    },
+    {
+      "case_id": "CHECKOV-026",
+      "rule_id": "CKV_AZURE_33",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b8a8c33546d5ffffceab3e5f35fc947a20b25fcb6ff63f5251dbc05fc94c7617"
+    },
+    {
+      "case_id": "CHECKOV-027",
+      "rule_id": "CKV_AWS_24",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "070c207d2b601018249dd1646197207bb6d28518147966e2e7aadbd721b41215"
+    },
+    {
+      "case_id": "CHECKOV-028",
+      "rule_id": "CKV_AWS_279",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "9e77e65353da000f4bcf77ab14c8d48631e72a718bde96a5a764d049a0822d29"
+    },
+    {
+      "case_id": "CHECKOV-029",
+      "rule_id": "CKV_AWS_109",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "802143b7385bff95a24c69ed75328df313dc7b0ceb6c046bb32f239500ab9ef7"
+    },
+    {
+      "case_id": "CHECKOV-030",
+      "rule_id": "CKV_GCP_15",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "9e1164b30d0f3bb9feb2b515e2d7676d3375a9509ad02f43f00d8f5f8740d58b"
+    },
+    {
+      "case_id": "CHECKOV-031",
+      "rule_id": "CKV_AWS_362",
+      "corpus": "terragoat",
+      "path": "terraform/aws/neptune.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "5164fc7095cd99a81e4a5188245c49a518afb74cea91e4c547582fc509b77b44"
+    },
+    {
+      "case_id": "CHECKOV-032",
+      "rule_id": "CKV_AZURE_14",
+      "corpus": "terragoat",
+      "path": "terraform/azure/app_service.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cf9dc9088c00c2498c2d9e8d7be0d0f32d292860bef0a69f0f5e72ac59953572"
+    },
+    {
+      "case_id": "CHECKOV-033",
+      "rule_id": "CKV_AWS_103",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "30b61f853b26301955931bc940a9ae2813efd56f826b1e76b20a349203c7a0e6"
+    },
+    {
+      "case_id": "CHECKOV-034",
+      "rule_id": "CKV_GCP_68",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gke.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "8b289a11b446d45853b23e7dd37cb14ccd02f10c89b97f593ed37571ae121e6b"
+    },
+    {
+      "case_id": "CHECKOV-035",
+      "rule_id": "CKV_AWS_21",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "90625dab0b207522d65e293b2a088baae3333018a0405795d7f34f4a42a7bfef"
+    },
+    {
+      "case_id": "CHECKOV-036",
+      "rule_id": "CKV_AZURE_115",
+      "corpus": "terragoat",
+      "path": "terraform/azure/aks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "1184a10d3717698fa7d0735940db5b1301b38228a3d3dacdf2510c1e28d4da01"
+    },
+    {
+      "case_id": "CHECKOV-037",
+      "rule_id": "CKV_GCP_110",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e1ec4b031287019776f64fe8b2c249476b94bfac25e5cd0d0c08638a7411ace5"
+    },
+    {
+      "case_id": "CHECKOV-038",
+      "rule_id": "CKV_GCP_54",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/big_data.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "65f29af75729b0794f1750f5b19cbfc1eabb3d0dd7fda9e19dfa0916542ab5c6"
+    },
+    {
+      "case_id": "CHECKOV-039",
+      "rule_id": "CKV2_AWS_8",
+      "corpus": "terragoat",
+      "path": "terraform/aws/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "314b6a92a05c00ac388ec7beec25a77203360f60433b4f50e6f3538d18f40942"
+    },
+    {
+      "case_id": "CHECKOV-040",
+      "rule_id": "CKV_AZURE_21",
+      "corpus": "terragoat",
+      "path": "terraform/azure/security_center.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "59e1576be985659f6ebc1b6af86b2612454ef1b72e68ad5fb3c10d1bee4530eb"
+    },
+    {
+      "case_id": "CHECKOV-041",
+      "rule_id": "CKV_AZURE_178",
+      "corpus": "terragoat",
+      "path": "terraform/azure/instance.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "dfe13f7ec3eabacc7f56879e7662cac1565f48c65a6b109609878c0bfd2aea32"
+    },
+    {
+      "case_id": "CHECKOV-042",
+      "rule_id": "CKV_AZURE_42",
+      "corpus": "terragoat",
+      "path": "terraform/azure/key_vault.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "de5d733eddc554bb9fb3f699d07bce592fc8d0b488cc83fc46a0ff04c886ab02"
+    },
+    {
+      "case_id": "CHECKOV-043",
+      "rule_id": "CKV_AWS_46",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "189c98e1946a71447eca7b28ae1f887a4a520dc6891390a62521c859393a1f14"
+    },
+    {
+      "case_id": "CHECKOV-044",
+      "rule_id": "CKV_AZURE_120",
+      "corpus": "terragoat",
+      "path": "terraform/azure/application_gateway.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7d2a4bbf6220b1699cd5adf3aa6b918028cd84398d047711c3a2cbabd5643be0"
+    },
+    {
+      "case_id": "CHECKOV-045",
+      "rule_id": "CKV_AZURE_36",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "32209fe48b0e5314a413f5f0b24e85117f4ebaba1b1d1ebfbb0cef1d30693428"
+    },
+    {
+      "case_id": "CHECKOV-046",
+      "rule_id": "CKV_AZURE_227",
+      "corpus": "terragoat",
+      "path": "terraform/azure/aks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3e00480fb6f486f0cff55e49f437db2b1cb3770a04924f3b072a9719b47877ac"
+    },
+    {
+      "case_id": "CHECKOV-047",
+      "rule_id": "CKV_AWS_356",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "5f6ec3fb8ddb50d6780ee01c48ef2dfb7e42866a7cc423d23b89b6edd1fac831"
+    },
+    {
+      "case_id": "CHECKOV-048",
+      "rule_id": "CKV_ALI_9",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "62b9ef17df20aa3217643fc4ee9c38621b6036b7fd4fa74d5486ea7ae3099855"
+    },
+    {
+      "case_id": "CHECKOV-049",
+      "rule_id": "CKV_AZURE_128",
+      "corpus": "terragoat",
+      "path": "terraform/azure/sql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "0456d817aa6afc68aeeb21b5505a476f2b40a070d3e31acfa3691117733d1740"
+    },
+    {
+      "case_id": "CHECKOV-050",
+      "rule_id": "CKV2_AWS_62",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "26508624b8e5cd12a96d4aefec07f3c25e93fa9f09772251ddeda31e5be12bf4"
+    },
+    {
+      "case_id": "CHECKOV-051",
+      "rule_id": "CKV_AWS_336",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "0f38291a62510ac75aa2310bdd2a5e1f125d6816ab9af4a2aeb8798d26162c3b"
+    },
+    {
+      "case_id": "CHECKOV-052",
+      "rule_id": "CKV_AWS_5",
+      "corpus": "terragoat",
+      "path": "terraform/aws/es.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e72e349df547a3d08fdccb9891a7085887f4d3a7e6c5091cd830a0e9281cf096"
+    },
+    {
+      "case_id": "CHECKOV-053",
+      "rule_id": "CKV_GCP_70",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d3f1a5dc5f576418cef8a0a0d0cb1555686bd9e4088a0521abd19a2bae7b3d39"
+    },
+    {
+      "case_id": "CHECKOV-054",
+      "rule_id": "CKV_AWS_130",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e991fe7e668d2d5cfe8cd51b0ff3d2a184bb974ebd1da622f84a6e1709ea6ded"
+    },
+    {
+      "case_id": "CHECKOV-055",
+      "rule_id": "CKV_GCP_34",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ae939d888b1c7703380b084ab6959f03343afb73cb094194c71e588d23e7bb9d"
+    },
+    {
+      "case_id": "CHECKOV-056",
+      "rule_id": "CKV_AWS_41",
+      "corpus": "terragoat",
+      "path": "terraform/aws/providers.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "c16fc5e1444f6c048df7d2f46459a005abcc855a823dbdf8fe8f06f8bb76c391"
+    },
+    {
+      "case_id": "CHECKOV-057",
+      "rule_id": "CKV_AWS_145",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ec2.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "baffb17f8cbf82091bd8d36eb5c65fe649007cbd663e75076a4df8d8798533b1"
+    },
+    {
+      "case_id": "CHECKOV-058",
+      "rule_id": "CKV_ALI_1",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "bba0836b1af2d6616d1afa70a7a6b49f54f09f0917207c9caa2a027affebc665"
+    },
+    {
+      "case_id": "CHECKOV-059",
+      "rule_id": "CKV2_AWS_20",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3207c00cfbd911bb5f52064996dd41767af4e0e2b904da15310de7acb44d3f5f"
+    },
+    {
+      "case_id": "CHECKOV-060",
+      "rule_id": "CKV_AWS_382",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "85d37fa584cfe3eca2bba00743c62c1e5c5508d3dca40302f49a5ee897fea46f"
+    },
+    {
+      "case_id": "CHECKOV-061",
+      "rule_id": "CKV_AZURE_10",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "af3c08114408d0d9248d401553777d935235926127c6a67aeec811c8e2e8254c"
+    },
+    {
+      "case_id": "CHECKOV-062",
+      "rule_id": "CKV_AWS_326",
+      "corpus": "terragoat",
+      "path": "terraform/aws/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3c6e67aefa20de04dda78bfcd954c1c852ad0bc165eba1f2d658e2effcad33b8"
+    },
+    {
+      "case_id": "CHECKOV-063",
+      "rule_id": "CKV_AWS_363",
+      "corpus": "terragoat",
+      "path": "terraform/aws/lambda.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "31774be055000f453f17085bd2f53c6b9ab6b1783493a0f87bc19516d206f735"
+    },
+    {
+      "case_id": "CHECKOV-064",
+      "rule_id": "CKV_AZURE_44",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3a0d360e477f0a434e02d544ad04380f00b3fc4bb56be3a19d06774cf395859c"
+    },
+    {
+      "case_id": "CHECKOV-065",
+      "rule_id": "CKV2_AZURE_33",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f1a0b0304412a1b93579b4a64b96f41030f121c59163bda5f2d6a5f9d1ebe4fd"
+    },
+    {
+      "case_id": "CHECKOV-066",
+      "rule_id": "CKV_AWS_273",
+      "corpus": "terragoat",
+      "path": "terraform/aws/iam.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "535b125408c3c8942cfef5e4f2cfd8b44ee24ed0a5623cfbd04a49ac4b3fe2e9"
+    },
+    {
+      "case_id": "CHECKOV-067",
+      "rule_id": "CKV_AZURE_206",
+      "corpus": "terragoat",
+      "path": "terraform/azure/mssql.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "a79c5da7ef6a11b2bef073c2e5650d74c065d82179b4960dfe2d68ffc7d908db"
+    },
+    {
+      "case_id": "CHECKOV-068",
+      "rule_id": "CKV_GCP_13",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "95f4e531da75a777b74e926bd6253401d2a02e2e337b1e8553775de5d155965a"
+    },
+    {
+      "case_id": "CHECKOV-069",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a36787812d034abcb8adc489ded61e7f7a8b30c96d0d9f9edd5ef53295a5bc0e"
+    },
+    {
+      "case_id": "CHECKOV-070",
+      "rule_id": "CKV_AZURE_38",
+      "corpus": "terragoat",
+      "path": "terraform/azure/logging.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "6c7c8fcdf168578e1902d6d0e78671fc2d54ed51d95ecb2140155ef85141c9c9"
+    },
+    {
+      "case_id": "CHECKOV-071",
+      "rule_id": "CKV_ALI_25",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "3546bb767e1f79db18d5fa60e44095dbeea2ef555fec36cbbe298f751cde23b8"
+    },
+    {
+      "case_id": "CHECKOV-072",
+      "rule_id": "CKV_K8S_12",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "46a66625003d829e4b88b5a0b2615f15ba30147bc67178a40e1cc221ae6aa3f1"
+    },
+    {
+      "case_id": "CHECKOV-073",
+      "rule_id": "CKV_AWS_394",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e5ec3c213a179927877eeafeec269e30d9fd67fda87d13b85a85182ccec0e9f1"
+    },
+    {
+      "case_id": "CHECKOV-074",
+      "rule_id": "CKV_GCP_32",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "98af4d07912ef772a98714e7b216e8b446e45ad5bf405b7a66259f74e0e73cd7"
+    },
+    {
+      "case_id": "CHECKOV-075",
+      "rule_id": "CKV2_AZURE_38",
+      "corpus": "terragoat",
+      "path": "terraform/azure/storage.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b54512f0799bf6463db0487f8b76a126a874ce7a4724998150d8eb7fdfb25fcc"
+    },
+    {
+      "case_id": "CHECKOV-076",
+      "rule_id": "CKV_OCI_8",
+      "corpus": "terragoat",
+      "path": "terraform/oracle/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "91a0d503f0c30a456b40c018f9acb25e52236c9254f95b605fc50d1612605d9e"
+    },
+    {
+      "case_id": "CHECKOV-077",
+      "rule_id": "CKV_AWS_287",
+      "corpus": "terragoat",
+      "path": "terraform/aws/iam.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "df8f543eda84a8e8fe9a139e576a3e17c78e3cd973a9f5dde6cd5ccb1ed55ad6"
+    },
+    {
+      "case_id": "CHECKOV-078",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c719618032de6200f3b010cdcc572498a102e807005ba52ffbe29102459cead4"
+    },
+    {
+      "case_id": "CHECKOV-079",
+      "rule_id": "CKV_AZURE_41",
+      "corpus": "terragoat",
+      "path": "terraform/azure/key_vault.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e2d191ce0762349a8307a07a88707444676ce5b2a6dc6ed3dc9653280c2945fb"
+    },
+    {
+      "case_id": "CHECKOV-080",
+      "rule_id": "CKV_AZURE_151",
+      "corpus": "terragoat",
+      "path": "terraform/azure/instance.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "38a066b25aa16769be049378b854840cd89e52226ce6d1c1ddd345d93833980a"
+    },
+    {
+      "case_id": "CHECKOV-081",
+      "rule_id": "CKV_AZURE_20",
+      "corpus": "terragoat",
+      "path": "terraform/azure/security_center.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f06ee53142f10e117e7fa1193d5379fc1c24b7a2e9a273d92d259e6e425fa89d"
+    },
+    {
+      "case_id": "CHECKOV-082",
+      "rule_id": "CKV_GCP_25",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "84b771ce65ee722461b01e40f4011486b1ca6ba571303d4f4c102fde58c916d8"
+    },
+    {
+      "case_id": "CHECKOV-083",
+      "rule_id": "CKV_AWS_7",
+      "corpus": "terragoat",
+      "path": "terraform/aws/kms.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "f59bfc0df0b159075d791aef2b9dc044eb6b66995309d1a8737df81ae5cf831a"
+    },
+    {
+      "case_id": "CHECKOV-084",
+      "rule_id": "CKV_GCP_28",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "6d554175adcac54cd65cd672e86e1f5fc9ae0f00b1020c682a7d08e1c2357887"
+    },
+    {
+      "case_id": "CHECKOV-085",
+      "rule_id": "CKV_K8S_8",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/google-cloud-operations/otel-collector.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a2806e600bf592f9ecbeb58f0ed21452278a972e00fdf786b343abee453d2902"
+    },
+    {
+      "case_id": "CHECKOV-086",
+      "rule_id": "CKV_GCP_39",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/instances.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "5a4341a211488b30e68d535bb99dfc200e3ab4ec586e0fa444692dba09120d26"
+    },
+    {
+      "case_id": "CHECKOV-087",
+      "rule_id": "CKV_AWS_260",
+      "corpus": "juice-shop",
+      "path": "terraform/networking.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3b8d19fcc8bc484cec7f0a01f48ba244c62332b7650774581b05e5a127c4cdf9"
+    },
+    {
+      "case_id": "CHECKOV-088",
+      "rule_id": "CKV_ALI_5",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "707e042d8c0a8362748e25784af2567bde5dd62b04ef9e2a72c117ad9081ef0d"
+    },
+    {
+      "case_id": "CHECKOV-089",
+      "rule_id": "CKV_AWS_51",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ecr.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "58b29839dd033450a858426d86c3d3300bdaa11463e7051e1db05fe1e5eb8ced"
+    },
+    {
+      "case_id": "CHECKOV-090",
+      "rule_id": "CKV_AWS_131",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "62cb9c819fe9bb552b6c94b6a4aa40d84870f202afe02513f907e1088ecc87b8"
+    },
+    {
+      "case_id": "CHECKOV-091",
+      "rule_id": "CKV_AWS_116",
+      "corpus": "terragoat",
+      "path": "terraform/aws/lambda.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "dc19cc5d6fc48c39b29380d3b412da51be413d45f950e64707c72a3b24daec44"
+    },
+    {
+      "case_id": "CHECKOV-092",
+      "rule_id": "CKV_GCP_12",
+      "corpus": "microservices-demo",
+      "path": ".github/terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "eb0686a12b91945431d38982dad6bbd6b8b6a7a17eb92ee3848a13d77c8490d7"
+    },
+    {
+      "case_id": "CHECKOV-093",
+      "rule_id": "CKV_K8S_10",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f3cf921481fb8d892295f9449ec6bf6bc611fc3d409c705529a078927d5650a6"
+    },
+    {
+      "case_id": "CHECKOV-094",
+      "rule_id": "CKV_TF_1",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "fc61a8d1e437d1d5ebdcff2b99263895e10e80a2de03440f549075699b9cb508"
+    },
+    {
+      "case_id": "CHECKOV-095",
+      "rule_id": "CKV_AWS_162",
+      "corpus": "terragoat",
+      "path": "terraform/aws/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "4cd6a298365cbf48a02dd8727c7183b153a71631928af935661394d9e611d3eb"
+    },
+    {
+      "case_id": "CHECKOV-096",
+      "rule_id": "CKV_AWS_333",
+      "corpus": "juice-shop",
+      "path": "terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6941b4f14495a18c2c1d3efd9f795062a5e26d0c4ad484ef72bbfb5c077e539e"
+    },
+    {
+      "case_id": "CHECKOV-097",
+      "rule_id": "CKV_GCP_62",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "e3d76583592066ae9c9c1e646f64f37153fdc8d3c5964b37b2574b9ce95fd8cb"
+    },
+    {
+      "case_id": "CHECKOV-098",
+      "rule_id": "CKV_AWS_289",
+      "corpus": "terragoat",
+      "path": "terraform/aws/iam.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "0ca637c839280998c6019eefdd9d47891b9fe68b4d863bc4db0e9b896392f06a"
+    },
+    {
+      "case_id": "CHECKOV-099",
+      "rule_id": "CKV_AWS_38",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "25d29d68d7894636b123293df7745b6b50bda7eac615908ea312764b9e49cebd"
+    },
+    {
+      "case_id": "CHECKOV-100",
+      "rule_id": "CKV_GCP_20",
+      "corpus": "microservices-demo",
+      "path": "terraform/main.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "08608cd42fd0f36412ade386df400344dd974dc4def9da1caa3b07048c8ce4f7"
+    },
+    {
+      "case_id": "CHECKOV-101",
+      "rule_id": "CKV_AWS_163",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ecr.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "428c148a76e575d706e777432ed41a3cf71f64a02b60c21a632fb502aba4f9dd"
+    },
+    {
+      "case_id": "CHECKOV-102",
+      "rule_id": "CKV_AWS_115",
+      "corpus": "terragoat",
+      "path": "terraform/aws/lambda.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "b6fc2c1f794c96f664baa936368c9ecc35bbcba8ebd969dcab9e984272cfb8a6"
+    },
+    {
+      "case_id": "CHECKOV-103",
+      "rule_id": "CKV_AWS_136",
+      "corpus": "terragoat",
+      "path": "terraform/aws/ecr.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "45b6803221aec4d4064907ca9911dc79a64821f8c2a5867eccf226d5428701b6"
+    },
+    {
+      "case_id": "CHECKOV-104",
+      "rule_id": "CKV_GCP_78",
+      "corpus": "terragoat",
+      "path": "terraform/gcp/gcs.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "c156ed108facb8d3ef24594eb89d0792e75b4ec2a487ab5f1a1a579c3e174fd4"
+    },
+    {
+      "case_id": "CHECKOV-105",
+      "rule_id": "CKV_K8S_9",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "5213988c7ea2240db5812457d5f623d1fa20b8dbaf860969f3263f955a6e23cd"
+    },
+    {
+      "case_id": "CHECKOV-106",
+      "rule_id": "CKV_ALI_37",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/rds.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "8e0fe6a1ffd3891063f70ba5e122d8cc91aaca0036be81d394b938d16ab98213"
+    },
+    {
+      "case_id": "CHECKOV-107",
+      "rule_id": "CKV_AZURE_22",
+      "corpus": "terragoat",
+      "path": "terraform/azure/security_center.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "2559bc1d3ac8667987df20069c30afe1d3509104a8b31db56f88728a0a24b32b"
+    },
+    {
+      "case_id": "CHECKOV-108",
+      "rule_id": "CKV2_AWS_5",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "d783ea97e37fe0e6cba63990387c51d08c370530625489cd8abf0f40dbf1b86a"
+    },
+    {
+      "case_id": "CHECKOV-109",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "006aa51c3e2eabf95860eefe5c64eed5bbbe684a79e7f1b764e2d5ca137ee328"
+    },
+    {
+      "case_id": "CHECKOV-110",
+      "rule_id": "CKV_AZURE_9",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "165bfdf8aceaa4d99dba94b1ee1aeae137b91e7fb93a6427b651acbbe75e2ff2"
+    },
+    {
+      "case_id": "CHECKOV-111",
+      "rule_id": "CKV_AZURE_218",
+      "corpus": "terragoat",
+      "path": "terraform/azure/application_gateway.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "01fdf685c6574933004d9336158910f082ed8c33f5840eddc0ac2549ea973057"
+    },
+    {
+      "case_id": "CHECKOV-112",
+      "rule_id": "CKV_AWS_150",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ca0416fb82026450c0c8a9d2bb8d61a59598475ce2c57a83880cb76c7958f6db"
+    },
+    {
+      "case_id": "CHECKOV-113",
+      "rule_id": "CKV2_AWS_6",
+      "corpus": "terragoat",
+      "path": "terraform/aws/s3.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "54e4b8f33243894b6d4589d9f6d088677fda0139208ec2d59c24eb8cd67b9389"
+    },
+    {
+      "case_id": "CHECKOV-114",
+      "rule_id": "CKV_ALI_10",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "df852e428ca2c80a115b6944fabca3b8be8971532ad9406783b3e98a2579faf7"
+    },
+    {
+      "case_id": "CHECKOV-115",
+      "rule_id": "CKV_AWS_378",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a5200262c047e2cb5afb58b27cee1fc094b4ec2c5c933fa8e9b2d40198a2e5e7"
+    },
+    {
+      "case_id": "CHECKOV-116",
+      "rule_id": "CKV_K8S_23",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/without-loadgenerator/delete-loadgenerator.patch.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6dda6f881ce2819a8b0596267dfbe3e96bb3a6f7e5c9c6131d250d3190b1fd23"
+    },
+    {
+      "case_id": "CHECKOV-117",
+      "rule_id": "CKV_AWS_39",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "26fe4a65b6685acb02a4b21af3c744c4ff76cb19792060467bc12ca6c05e00bf"
+    },
+    {
+      "case_id": "CHECKOV-118",
+      "rule_id": "CKV_K8S_29",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/without-loadgenerator/delete-loadgenerator.patch.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "77123cdf1f017c032ab75a7b440cb3fc4c85648b118c53df9beaa9e269ec3869"
+    },
+    {
+      "case_id": "CHECKOV-119",
+      "rule_id": "CKV_ALI_11",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "2352cf4dd69f735254e7ed2820fdd2ae495d44d1abcafcd0db896c6096fcac0a"
+    },
+    {
+      "case_id": "CHECKOV-120",
+      "rule_id": "CKV2_AWS_11",
+      "corpus": "terragoat",
+      "path": "terraform/aws/eks.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "7d6bb3b0cb5536ea8b83201da8e632010e758a87dbf04f5406e8e6bf5ceebab6"
+    },
+    {
+      "case_id": "CHECKOV-121",
+      "rule_id": "CKV2_AWS_64",
+      "corpus": "terragoat",
+      "path": "terraform/aws/kms.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "be97335c87e6f045e31a0ea32d752f3262f939e831457b9de49fb7ac3ea8c0f0"
+    },
+    {
+      "case_id": "CHECKOV-122",
+      "rule_id": "CKV_AWS_158",
+      "corpus": "juice-shop",
+      "path": "terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "bbe757c039fd5102fa7ad03cfe7969ceacc5c444accd3e1f869fb9e0bd36087f"
+    },
+    {
+      "case_id": "CHECKOV-123",
+      "rule_id": "CKV_AWS_2",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "349810c0122490c9cf2b399ad2a255dddf07f4e4643519377615a67f5aae44e1"
+    },
+    {
+      "case_id": "CHECKOV-124",
+      "rule_id": "CKV_AWS_184",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "71c1619d47e228d0bc1ae01a1564c244f3b40028858d2ed73262f9b8975c807c"
+    },
+    {
+      "case_id": "CHECKOV-125",
+      "rule_id": "CKV_AZURE_12",
+      "corpus": "terragoat",
+      "path": "terraform/azure/networking.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "cbfd8a46ba5793d9db819f223659eb05c277b01ab1a68b8a785ae81a970bb605"
+    },
+    {
+      "case_id": "CHECKOV-126",
+      "rule_id": "CKV_K8S_22",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "82bcb7458d72ae7396b5e499da9139790d02bdb173dd28ccc3853bae2ce96169"
+    },
+    {
+      "case_id": "CHECKOV-127",
+      "rule_id": "CKV_AWS_127",
+      "corpus": "terragoat",
+      "path": "terraform/aws/elb.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "bf4de6cab90e89d4527cbf01c3b8eec3b1ddeda4a2f654c28c35059093147ef4"
+    },
+    {
+      "case_id": "CHECKOV-128",
+      "rule_id": "CKV_GCP_95",
+      "corpus": "microservices-demo",
+      "path": "terraform/memorystore.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "8ebac1142f7cb95af48c58c4694e29549f21c1a074f1c4ea02e289e6ac212b19"
+    },
+    {
+      "case_id": "CHECKOV-129",
+      "rule_id": "CKV_AZURE_39",
+      "corpus": "terragoat",
+      "path": "terraform/azure/roles.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "db2984d42e2653f2e95fd9d6f69aa734ce44ba23c2f8b083be788419e8fdb61e"
+    },
+    {
+      "case_id": "CHECKOV-130",
+      "rule_id": "CKV_OCI_7",
+      "corpus": "terragoat",
+      "path": "terraform/oracle/bucket.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "ee18b694ff7b97d25f2e4f36c6304a2794c688584b61e6855fde50de24cc0314"
+    },
+    {
+      "case_id": "CHECKOV-131",
+      "rule_id": "CKV_GCP_97",
+      "corpus": "microservices-demo",
+      "path": "terraform/memorystore.tf",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "cf9801287d1b6b331490de30b011eca5a86fcefcfa53cd0b77be51952a90f365"
+    },
+    {
+      "case_id": "CHECKOV-132",
+      "rule_id": "CKV_K8S_11",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "8631d7844bf0cd86559c0abb83f54abe61870f5ef9af89cfd5bdded7da23e6db"
+    },
+    {
+      "case_id": "CHECKOV-133",
+      "rule_id": "CKV_AWS_376",
+      "corpus": "terragoat",
+      "path": "terraform/aws/elb.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "94fafc53f137e51f4ae7eae452cb4835698cd4ffdf2b64327d328f20461e3742"
+    },
+    {
+      "case_id": "CHECKOV-134",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/without-loadgenerator/delete-loadgenerator.patch.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a2b81136ec75b1a9520b720566101684a8f6a3fceb81a14ef4ba40936dca88f7"
+    },
+    {
+      "case_id": "CHECKOV-135",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7c3cfb80843ffa662f639151cf9790c8aee9f7bc4633260ae385584369f284fd"
+    },
+    {
+      "case_id": "CHECKOV-136",
+      "rule_id": "CKV_ALI_12",
+      "corpus": "terragoat",
+      "path": "terraform/alicloud/trail.tf",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "95f77cbcfba3228b573d070e6fb04ba37dcbb077bc5224639f1a587f99aad00c"
+    },
+    {
+      "case_id": "CHECKOV-137",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e9c6ab9035c16c70b1ddcbe895eacbf2f9c26ec198d61815b45a4baa382a5a68"
+    },
+    {
+      "case_id": "CHECKOV-138",
+      "rule_id": "CKV_AWS_338",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5c6584b61c2db18fc6eb6122fd3d00052f0876df20d2b3ec09bb153819669c01"
+    },
+    {
+      "case_id": "CHECKOV-139",
+      "rule_id": "CKV_K8S_13",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/loadgenerator.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a05c9b0d52be125f54e46d1f0f4ae213a0fb1d258a3ad54a094a29aa7178478a"
+    },
+    {
+      "case_id": "CHECKOV-140",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "0fcae60bb1e1184f22aceec412a6591f6be71b1244323c8fc31007968cff934d"
+    },
+    {
+      "case_id": "CHECKOV-141",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6da7d38bac3d1c5091af5277ffbf1bb3dd934618fb1aa12b438a2d781728db4c"
+    },
+    {
+      "case_id": "CHECKOV-142",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e3fb326b736f7488fc6dfc4cfaa177b9d6d304322becfe1a00193f7ee3d55a3e"
+    },
+    {
+      "case_id": "CHECKOV-143",
+      "rule_id": "CKV_AWS_333",
+      "corpus": "juice-shop",
+      "path": "infrastructure/terraform/main.tf",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "475d21e7877cfcd416d39461100c15835a713648cbe601d1a8a7885bd4bcb784"
+    },
+    {
+      "case_id": "CHECKOV-144",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "350124e53ae7e54a83d90e35ad66cf71a81d9e3a2b48fd5e8c4e012b1837e112"
+    },
+    {
+      "case_id": "CHECKOV-145",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "80d4e8610afbfb33e848d09da7297d6b2abb941e2322f02649f08b82a8e2d706"
+    },
+    {
+      "case_id": "CHECKOV-146",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b2e58a28ac457fcbb01d6f828c0e4c6d9a5942a6c7c38ed63b92e368ff5b2914"
+    },
+    {
+      "case_id": "CHECKOV-147",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "8d7401dca857fc626a8d94e6c2fdebe75ce768092f3d64735564c1cd0ff30686"
+    },
+    {
+      "case_id": "CHECKOV-148",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "1023c125b1533f4f3374f0293ed0b7f9114f7c8b629b7f449ba7e7f1800a2862"
+    },
+    {
+      "case_id": "CHECKOV-149",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6e642e7c395d07e6a16dad395cdde1044095963f53582c7e4e8501c71f4eece0"
+    },
+    {
+      "case_id": "CHECKOV-150",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b989b8b25d0b6bab96efca832c153a70305da62ca6b117e77a8ca1289e5c21a2"
+    },
+    {
+      "case_id": "CHECKOV-151",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3971eeaca7f63dbd456762a43fe45fc72b259471b8b60a3eeaef92c780a08130"
+    },
+    {
+      "case_id": "CHECKOV-152",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "78e28ae1f068d14f828ca5304766007b312769f5a069d41f2a9f987f880f3469"
+    },
+    {
+      "case_id": "CHECKOV-153",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c8003a257099db299cd997277d570bec2b210e19e2da989d31b3eabb82363269"
+    },
+    {
+      "case_id": "CHECKOV-154",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "c04cd312cb7b3d2047378498f5cd7749a0945db21912a414ca6660cc983ce6d6"
+    },
+    {
+      "case_id": "CHECKOV-155",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "034ead293925ad0e859cec485c45d838882fef456be6274ffd605939ac410882"
+    },
+    {
+      "case_id": "CHECKOV-156",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b2951f5588cec8ad1bd726cabfed9ed73b99e39083b68ec52ed19a4420c4ad5b"
+    },
+    {
+      "case_id": "CHECKOV-157",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "532f92e56bce3fad97ad8cd30275796dd659d2960a54db394a2857f2606b475c"
+    },
+    {
+      "case_id": "CHECKOV-158",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7edbc9804d60cc038262a74eb4edded0e89f108f528ef8bb817637aae5c65226"
+    },
+    {
+      "case_id": "CHECKOV-159",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9965337b8111ec191b15e05c7051c45b4f17ff086ed3b76546cb82690ef3c837"
+    },
+    {
+      "case_id": "CHECKOV-160",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3e95035b8f0d2dc097de5c67023a64e4feb722d6ff771c6acf1ef78b0f4a0474"
+    },
+    {
+      "case_id": "CHECKOV-161",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ea7a8eee0cbb19341336cad39dc9040d1af552450936c52be844961653a41ca2"
+    },
+    {
+      "case_id": "CHECKOV-162",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2b0bbc261c92e03ea39cca04f8c09b969258ad1ec71145b21dcbc6a9710cd79b"
+    },
+    {
+      "case_id": "CHECKOV-163",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "cc7e8ed8e883bf540ec967d07f025f5fbe4e67f8ab736e812a9a2d52ccdc6c96"
+    },
+    {
+      "case_id": "CHECKOV-164",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "0fa3257be3c42844372a355886042719739017b4136fdecda02472674cafc69c"
+    },
+    {
+      "case_id": "CHECKOV-165",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "55f263c6e0ba6e11b8dc8c418fa2d8b6816ed667d93315271d047377ef096cee"
+    },
+    {
+      "case_id": "CHECKOV-166",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "fe16fdc9a36253b3c289171ff5e652e76a4008107211ebc6d789862b67b5db62"
+    },
+    {
+      "case_id": "CHECKOV-167",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b692babc68468c9e91619bd91889c434959c07786ca1287547bcd56b162242cc"
+    },
+    {
+      "case_id": "CHECKOV-168",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7e2d85fd10a51f639de9d7e58f8cd5a04e36ea0f394961fd34cd23812f277d7e"
+    },
+    {
+      "case_id": "CHECKOV-169",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e8e977359f8cccaa549e530200b70185ce3d21cfb4f060f4a6931fe804d7cb2a"
+    },
+    {
+      "case_id": "CHECKOV-170",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "964eb96c4597e0e0e959aafb4ae30539d361870facc523154283ec23b33652aa"
+    },
+    {
+      "case_id": "CHECKOV-171",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7a023dd701d034819f159f3f23c64e4c646c784f0c73f3b7387860fe0e36da92"
+    },
+    {
+      "case_id": "CHECKOV-172",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6c791c8c8ec9cfd76cf8c22f60b0510fea4b46c03d78fcb9c38bd2a398e8b982"
+    },
+    {
+      "case_id": "CHECKOV-173",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "33ecae0338ac6ab9f835df59ea6b0e0deabd957e720eb91a20a0083c09fb4389"
+    },
+    {
+      "case_id": "CHECKOV-174",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/checkoutservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "53c92e07b7742111c39da78368ab7e1f67697219edfafff9fc6265844c7828e2"
+    },
+    {
+      "case_id": "CHECKOV-175",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "47b2ad29ea2bd5c60780bb569daeba3520ba488271ee22f462197f16ecb027b6"
+    },
+    {
+      "case_id": "CHECKOV-176",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "de9fea52effbb6de6d9bca7a38f72e4e55ac8089960c42e9941cd62f2ec7569d"
+    },
+    {
+      "case_id": "CHECKOV-177",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/paymentservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "3d10c7b71cb24dbe023ecfd554e3eaf053466687b7d60a728f8c3fb0d93de4b1"
+    },
+    {
+      "case_id": "CHECKOV-178",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6aaca978d08e459feb0576dfc61d444e5743548067c3df62ce3c755e08e06bff"
+    },
+    {
+      "case_id": "CHECKOV-179",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7c3ea19540e73d1c150ab199afc4545f6fe1f1f7c4471bcff6cb11b7bce781e3"
+    },
+    {
+      "case_id": "CHECKOV-180",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "bc23ddb27951399169928c7a6a9786ce6c74dd83dc9471bcc094ce6d29bb3cdc"
+    },
+    {
+      "case_id": "CHECKOV-181",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "43546edb0e3ac9b81d3c0bb00ae46e3e93b4e9df7c2f8149d85d073d4fba1103"
+    },
+    {
+      "case_id": "CHECKOV-182",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9122e5b0e1dae16c6184042ffa6a4180fd236cd20be668325f25d43ba114359e"
+    },
+    {
+      "case_id": "CHECKOV-183",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a3f2e9ba07e7d1f19ef13ea890da378399d4b0f5b49e775a81155e66f3086323"
+    },
+    {
+      "case_id": "CHECKOV-184",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "20db02bdc548dce6a8a04ee4b76624f57e71d025648f9be29838050a7e3b8f4a"
+    },
+    {
+      "case_id": "CHECKOV-185",
+      "rule_id": "CKV_K8S_15",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "358b41ede20473a9438b8ac63dec6e941ad2ff72e64abb2090e990f0c123c38c"
+    },
+    {
+      "case_id": "CHECKOV-186",
+      "rule_id": "CKV_K8S_14",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "740a21eb109b5a7d14948ad3cdf6798def8e1e2a75b764140109c247ae5fbe22"
+    },
+    {
+      "case_id": "CHECKOV-187",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/currencyservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "62d8af7c616593c3619dc1e27acb45bbb8e0c06c02b13fd115522de3921ec4fa"
+    },
+    {
+      "case_id": "CHECKOV-188",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/frontend.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "77db47264ef11301552ae0d9ae82b5412fde4eb691a0cfccdec21d3a23143b81"
+    },
+    {
+      "case_id": "CHECKOV-189",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e0c11f0aa27890ba10adc85afe48f61e58ed3b61162c3b394d5965f37cc61216"
+    },
+    {
+      "case_id": "CHECKOV-190",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/emailservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7d3cd997eb3b25a4742688d3184b11b6bf6fd071641755716c441a5c1a969933"
+    },
+    {
+      "case_id": "CHECKOV-191",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/cartservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "12a34054464f03e8d303809951ed61cec12c2a6bc80adbffc5c867035eb50de8"
+    },
+    {
+      "case_id": "CHECKOV-192",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/adservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "fdd499983a59292206c8f8577888ffb7de8acde8988bc0907474a886055e0e95"
+    },
+    {
+      "case_id": "CHECKOV-193",
+      "rule_id": "CKV_K8S_38",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/shippingservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7d6b573dfad3a7cfc633e3fd0f90ca0a0c51cb2aa6fec1b919f9d985664780a0"
+    },
+    {
+      "case_id": "CHECKOV-194",
+      "rule_id": "CKV_K8S_31",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e7a465441e73118cd7924b6e7e683c52c5adfcacdad14fb6ec165a8d591925e5"
+    },
+    {
+      "case_id": "CHECKOV-195",
+      "rule_id": "CKV_K8S_43",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "6e7f5a918b46fd099ed1c1a3d09377f2fdad076dddbf09fd4a40b4fb77678b94"
+    },
+    {
+      "case_id": "CHECKOV-196",
+      "rule_id": "CKV_K8S_40",
+      "corpus": "microservices-demo",
+      "path": "kustomize/base/productcatalogservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "1051ce419e9dacfac392ac98ae3ac6329a60d8ebfb9bf6463e3693b8263af374"
+    },
+    {
+      "case_id": "CHECKOV-197",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": "kubernetes-manifests/recommendationservice.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "2123d76cd6f62fef73cc9032b80618b27d3d9dfaade3ee6ce52df9f8f2c7c4f8"
+    },
+    {
+      "case_id": "CHECKOV-198",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": ".github/release-cluster/frontend-ingress.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "899f26be578a0f72887544c6fb85c9cb5a65159074fe2809933ec70668a70527"
+    },
+    {
+      "case_id": "CHECKOV-199",
+      "rule_id": "CKV_K8S_21",
+      "corpus": "microservices-demo",
+      "path": ".github/release-cluster/frontend-service.yaml",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ef4af35cfc3bbb5a1d5dea8565e6d262720ce593dcaa67721d1912e276767f1e"
+    }
+  ]
+}

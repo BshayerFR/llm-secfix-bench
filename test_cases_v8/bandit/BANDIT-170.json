@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-170",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 87,
+  "vulnerable_code": "# Copyright 2015 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START gae_flex_storage_app]\nfrom __future__ import annotations\n\nimport logging\nimport os\n\nfrom flask import Flask, request\nfrom google.cloud import storage\n\napp = Flask(__name__)\n\n# Configure this environment variable via app.yaml\nCLOUD_STORAGE_BUCKET = os.environ[\"CLOUD_STORAGE_BUCKET\"]\n\n\n@app.route(\"/\")\ndef index() -> str:\n    return \"\"\"\n<form method=\"POST\" action=\"/upload\" enctype=\"multipart/form-data\">\n    <input type=\"file\" name=\"file\">\n    <input type=\"submit\">\n</form>\n\"\"\"\n\n\n@app.route(\"/upload\", methods=[\"POST\"])\ndef upload() -> str:\n    \"\"\"Process the uploaded file and upload it to Google Cloud Storage.\"\"\"\n    uploaded_file = request.files.get(\"file\")\n\n    if not uploaded_file:\n        return \"No file uploaded.\", 400\n\n    # Create a Cloud Storage client.\n    gcs = storage.Client()\n\n    # Get the bucket that the file will be uploaded to.\n    bucket = gcs.get_bucket(CLOUD_STORAGE_BUCKET)\n\n    # Create a new blob and upload the file's content.\n    blob = bucket.blob(uploaded_file.filename)\n\n    blob.upload_from_string(\n        uploaded_file.read(), content_type=uploaded_file.content_type\n    )\n\n    # Make the blob public. This is not necessary if the\n    # entire bucket is public.\n    # See https://cloud.google.com/storage/docs/access-control/making-data-public.\n    blob.make_public()\n\n    # The public URL can be used to directly access the uploaded file via HTTP.\n    return blob.public_url\n\n\n@app.errorhandler(500)\ndef server_error(e: Exception | int) -> str:\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        \"\"\"\n    An internal error occurred: <pre>{}</pre>\n    See logs for full stacktrace.\n    \"\"\".format(\n            e\n        ),\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n# [END gae_flex_storage_app]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/storage/main.py",
+    "license": "Apache-2.0"
+  }
+}

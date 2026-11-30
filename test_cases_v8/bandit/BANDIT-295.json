@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-295",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 98,
+  "vulnerable_code": "# Copyright 2015 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport base64\nimport json\nimport logging\nimport os\n\nfrom flask import current_app, Flask, render_template, request\nfrom google.cloud import pubsub_v1\n\n\napp = Flask(__name__)\n\n# Configure the following environment variables via app.yaml\n# This is used in the push request handler to verify that the request came from\n# pubsub and originated from a trusted source.\napp.config[\"PUBSUB_VERIFICATION_TOKEN\"] = os.environ[\"PUBSUB_VERIFICATION_TOKEN\"]\napp.config[\"PUBSUB_TOPIC\"] = os.environ[\"PUBSUB_TOPIC\"]\napp.config[\"PROJECT\"] = os.environ[\"GOOGLE_CLOUD_PROJECT\"]\n\n\n# Global list to storage messages received by this instance.\nMESSAGES = []\n\n# Initialize the publisher client once to avoid memory leak\n# and reduce publish latency.\npublisher = pubsub_v1.PublisherClient()\n\n\n# [START gae_flex_pubsub_index]\n@app.route(\"/\", methods=[\"GET\", \"POST\"])\ndef index():\n    if request.method == \"GET\":\n        return render_template(\"index.html\", messages=MESSAGES)\n\n    data = request.form.get(\"payload\", \"Example payload\").encode(\"utf-8\")\n\n    # publisher = pubsub_v1.PublisherClient()\n    topic_path = publisher.topic_path(\n        current_app.config[\"PROJECT\"], current_app.config[\"PUBSUB_TOPIC\"]\n    )\n\n    publisher.publish(topic_path, data=data)\n\n    return \"OK\", 200\n\n\n# [END gae_flex_pubsub_index]\n\n\n# [START gae_flex_pubsub_push]\n@app.route(\"/pubsub/push\", methods=[\"POST\"])\ndef pubsub_push():\n    if request.args.get(\"token\", \"\") != current_app.config[\"PUBSUB_VERIFICATION_TOKEN\"]:\n        return \"Invalid request\", 400\n\n    envelope = json.loads(request.data.decode(\"utf-8\"))\n    payload = base64.b64decode(envelope[\"message\"][\"data\"])\n\n    MESSAGES.append(payload)\n\n    # Returning any 2xx status indicates successful receipt of the message.\n    return \"OK\", 200\n\n\n# [END gae_flex_pubsub_push]\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        \"\"\"\n    An internal error occurred: <pre>{}</pre>\n    See logs for full stacktrace.\n    \"\"\".format(\n            e\n        ),\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/pubsub/main.py",
+    "license": "Apache-2.0"
+  }
+}

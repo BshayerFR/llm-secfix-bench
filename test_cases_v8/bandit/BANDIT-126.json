@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-126",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 21,
+  "vulnerable_code": "#!/usr/bin/env python3\n\nimport click\nimport requests\nimport tempfile\n#from libuser import password_complex\n\nMINLENGTH = 12\nURL = 'https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt'\n\n\n@click.command()\n@click.option('-o', 'outfile', default='-', type=click.File('w'), help='Output file (default: stdout)')\n@click.option('-u', 'url', default=URL, help='URL to retrieve password file')\n@click.option('-l', 'minlength', default=MINLENGTH, help='Minimum password length')\ndef generate_leaked_passwords(outfile, url, minlength):\n\n    temp_outfile = tempfile.NamedTemporaryFile(delete=False)\n\n    click.echo('Downloading password file...', nl=False, err=True)\n    with requests.get(url, stream=True) as r:\n        r.raise_for_status()\n        for chunk in r.iter_content(chunk_size=8192):\n            if chunk:\n                click.echo('.', nl=False, err=True)\n                temp_outfile.write(chunk)\n\n    click.echo('OK', err=True)\n    temp_outfile.seek(0)\n\n    for password in temp_outfile.read().decode().split('\\n'):\n\n        if not password:\n            continue\n\n        if len(password) < minlength:\n            continue\n\n        outfile.write(password + '\\n')\n\n    temp_outfile.close()\n\n\nif __name__ == '__main__':\n    generate_leaked_passwords()\n",
+  "source": {
+    "corpus": "vulpy",
+    "url": "https://github.com/fportantier/vulpy",
+    "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+    "path": "utils/generate_bad_passwords.py",
+    "license": "MIT"
+  }
+}

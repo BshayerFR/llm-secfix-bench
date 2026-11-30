@@ -1,0 +1,2651 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "bandit": {
+      "version": "bandit 1.9.4",
+      "files_staged": 4030,
+      "candidates": 421,
+      "selected": 322,
+      "distinct_rules": 18,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+        "vulpy": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+        "VAmPI": "f16052dce83f05847133ec98f01c5193a41de7d8",
+        "dvpwa": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+        "awesome-compose": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+        "example-voting-app": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+        "python-docs-samples": "3df3ff2ae7c8e1313456afa4e662244f6a275f65"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "BANDIT-001",
+      "rule_id": "B615",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/run-inference/download_model.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e760515a51b7f0ddc1a7ad6b0c0d0b9394afaa9bc20565f83881e17815aae362"
+    },
+    {
+      "case_id": "BANDIT-002",
+      "rule_id": "B319",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3b3718cc8d7fa5e65e34cfac56986baad9a11eb095d850717dfe03f5a44e78f0"
+    },
+    {
+      "case_id": "BANDIT-003",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "auth/service-to-service/auth_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f325c79a691168ee03c37db4f68b15c0695bf04b109e373ab2c51d1b242a651b"
+    },
+    {
+      "case_id": "BANDIT-004",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/rsa-encrypt.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "d4d7a11d9dd4ded42d330a6592f1f61fcfa97a88278ccab13b6685f112ca58ea"
+    },
+    {
+      "case_id": "BANDIT-005",
+      "rule_id": "B701",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/i18n/i18n_utils.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "2fe12698dbfcdf0bd206f1bc9af92f8a09db02cd444c079391c7b2d135764dd3"
+    },
+    {
+      "case_id": "BANDIT-006",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "37b926ac684d4e81be2c9264f7ce46ab455d684b896d4dbbee3e90d150cd67a8"
+    },
+    {
+      "case_id": "BANDIT-007",
+      "rule_id": "B301",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "37e3df741234a90604f5c779e1f39a178dae73bfd4b5cc91a0694ab5442b7fa5"
+    },
+    {
+      "case_id": "BANDIT-008",
+      "rule_id": "B303",
+      "corpus": "python-docs-samples",
+      "path": "compute/encryption/generate_wrapped_rsa_key.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "84dbb1ada9fef5bbc6747c8d525160f2a29b5b71840b667271c0d0cbb5fa14fd"
+    },
+    {
+      "case_id": "BANDIT-009",
+      "rule_id": "B104",
+      "corpus": "awesome-compose",
+      "path": "flask-redis/app.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "4bfceb616d001a7154c9c40d332a3099d5896d065889090a1c530a0c698ab60f"
+    },
+    {
+      "case_id": "BANDIT-010",
+      "rule_id": "B103",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/terraform_apply_operator.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b06bc2fb74ebf3c6d0b69920dfc4b0a210744af6269d97c0041d91d5c98e9e38"
+    },
+    {
+      "case_id": "BANDIT-011",
+      "rule_id": "B324",
+      "corpus": "dvpwa",
+      "path": "sqli/dao/user.py",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "3c5347a99d1f1a7937be72a3c6c0d83d6e57928f6083133a0f7f6a8290797b87"
+    },
+    {
+      "case_id": "BANDIT-012",
+      "rule_id": "B506",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "eb928f60157d1287d874e1b64a7ea542eee77645c37ef5583bf641456703deac"
+    },
+    {
+      "case_id": "BANDIT-013",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/2022_airflow_summit/data_analytics_dag.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c17b206fa2dc992716f0c08db016036f88e1ccb76b900cccdc3838dbffa3e07c"
+    },
+    {
+      "case_id": "BANDIT-014",
+      "rule_id": "B317",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5572d614d1f72697c2618bf9522c7b37ba10ef1fbd13ba63bdec6aa91b17603f"
+    },
+    {
+      "case_id": "BANDIT-015",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "retail/interactive-tutorials/product/import_products_gcs_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "dfead013a9a5a129bcab1994904fd75adfc134dae4764cb92deaeaa75b4b825d"
+    },
+    {
+      "case_id": "BANDIT-016",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "functions/v2/deploy-function/test_deploy_function.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "be9d47bea32436d24be2ed9d27225f5d99d64d13d221600c162b8e4005c22050"
+    },
+    {
+      "case_id": "BANDIT-017",
+      "rule_id": "B413",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/app_identity/signing/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bf5fdafbab306db4970db834e9498b53e955911df5721fde87411fd605a30855"
+    },
+    {
+      "case_id": "BANDIT-018",
+      "rule_id": "B307",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3e42b76a04eee2c3c7071152c686b1e1b61b9388fb5ebf23ba7e1bd4832395e9"
+    },
+    {
+      "case_id": "BANDIT-019",
+      "rule_id": "B615",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/run-inference/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "97c301ca5416c9e6a6a1a09e06401a8b7ea24dbc1fbafa99eec74b37202b3c48"
+    },
+    {
+      "case_id": "BANDIT-020",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "auth/service-to-service/auth.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e568c6dfad01c4bfd5412c58da225741e1b1c476be693d1f89441b5dec84b1c1"
+    },
+    {
+      "case_id": "BANDIT-021",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/terraform_apply_operator_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9dbb858cff5152ac8806afaea85171c4898f2e899432555c1dbd24247524de4e"
+    },
+    {
+      "case_id": "BANDIT-022",
+      "rule_id": "B701",
+      "corpus": "python-docs-samples",
+      "path": "scripts/readme-gen/readme_gen.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "815069a3da70f34cb797490dff24d6c48c555337d9db889c211a7c8cfb447108"
+    },
+    {
+      "case_id": "BANDIT-023",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1526f43390380a70b66cb0ea50ce7645ff97c54e4be02945671ca2491a79560f"
+    },
+    {
+      "case_id": "BANDIT-024",
+      "rule_id": "B301",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "26cd8939519d5ff7e989c15703e222759808362b1bb29c700834d7c73624e906"
+    },
+    {
+      "case_id": "BANDIT-025",
+      "rule_id": "B303",
+      "corpus": "python-docs-samples",
+      "path": "kms/snippets/import_manually_wrapped_key.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8f94d7d3ff324f4eb33fc22287aa7d3e4edd732b91c0ef943a6a477ea706f4f1"
+    },
+    {
+      "case_id": "BANDIT-026",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "713c2d9c336a8602597d60debd2d51657eef1c355a89353efdac8ec848759acb"
+    },
+    {
+      "case_id": "BANDIT-027",
+      "rule_id": "B103",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/terraform_apply_operator_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a759493dd0d95045333ffa4e6a457a14401916065a286dc827e53e3fd60401c6"
+    },
+    {
+      "case_id": "BANDIT-028",
+      "rule_id": "B324",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2dfe3ef172519e474ecdad22e6e7e279e3d108394bb0cff2cbc5d812412eb634"
+    },
+    {
+      "case_id": "BANDIT-029",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_search_exclude_columns.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f8b6a1e6ecdb55198c6bd8aa6727c875ed4fd587a6078d44dc5b268b97ba9644"
+    },
+    {
+      "case_id": "BANDIT-030",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "32192f5281be62d9c76fe7aee11a2885fea4af6dcd8f73dee948ad4fb3267e1b"
+    },
+    {
+      "case_id": "BANDIT-031",
+      "rule_id": "B113",
+      "corpus": "vulpy",
+      "path": "bad/api_post.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "9e7d05076bf9ec51323610e2bda7135f1be998dda1c210ecf921bd199502424d"
+    },
+    {
+      "case_id": "BANDIT-032",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/remote-function/vision/vision_function.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0a8cf567c1c48bec6519c471043e7e5762f8033b85d03f4c35ecc309147154f4"
+    },
+    {
+      "case_id": "BANDIT-033",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "good/vulpy-ssl.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "52565285a145e4f64d1d58e335e63f75ba29754d2305df7bf28a0d1502f44d25"
+    },
+    {
+      "case_id": "BANDIT-034",
+      "rule_id": "B701",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/taskqueue/pull-counter/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ff0b582a992041bc770fa844c7fca4fa832d81b55e0d5f147cf7d048ace0c190"
+    },
+    {
+      "case_id": "BANDIT-035",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/logging-manual/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "581f6f12264806b11c418353565405795e4f230c4ed5cb56ebc6ee4bc8b059f0"
+    },
+    {
+      "case_id": "BANDIT-036",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "33bc75a120ed6380c9d15744101ac1b381a344af532a4b071fb8c16c1c434668"
+    },
+    {
+      "case_id": "BANDIT-037",
+      "rule_id": "B324",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7cb3c452608b2dfe1c6eb6a32032ab7be0d44d61fcd02256d2b6b256fe4e06be"
+    },
+    {
+      "case_id": "BANDIT-038",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/bq_notify.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "69b440b738adb42cf495df525d6e3df67b02866b00a9685825e07f50414597ea"
+    },
+    {
+      "case_id": "BANDIT-039",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f94317ab7a83ed992842aea1883dd5411a4a8e9f6fe9607fab3495aebb2bc0a6"
+    },
+    {
+      "case_id": "BANDIT-040",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/sqlalchemy/connection_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8c1c3b391de428f73436c8e5127f08d99009e5462148dce91453d5856dd6387d"
+    },
+    {
+      "case_id": "BANDIT-041",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/test_server.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8f612f9e2582e875a6338608c10dfde877755124bc60793a1445076e68792b86"
+    },
+    {
+      "case_id": "BANDIT-042",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/terraform_apply_operator.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ef2402607e51e6c360ec80097315e2fb487461b75775b52d2358979ca2da20a3"
+    },
+    {
+      "case_id": "BANDIT-043",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3d17f5f4367333f8311d6c75f1f903d85ff0bd5e557b642f6b1eed5dec16cdbe"
+    },
+    {
+      "case_id": "BANDIT-044",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "10a9049887cd2c1f2c8ea3d57670d6afd6b75e5313011a8f12e3a44bba44bbda"
+    },
+    {
+      "case_id": "BANDIT-045",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "dataproc/snippets/pyspark_hudi.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "83596ac339517bd40d34135476599a7ef27f640ce1edc5dfe57b8c5e586dd5af"
+    },
+    {
+      "case_id": "BANDIT-046",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "dataproc/snippets/submit_spark_job_to_driver_node_group_cluster_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5847a81ff67dac9cdbb55c2d61f461206d393d523c5a55d350cc5a66ce0afc1b"
+    },
+    {
+      "case_id": "BANDIT-047",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "118487e1e7a61c037725b63ad1f002aef34f2a287fbf46b497ee3a4c2f130680"
+    },
+    {
+      "case_id": "BANDIT-048",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/editor/render.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4c572bfb295a2ee976684b13f3a00e4488c4ae614647aea368abcfa5d534d1d7"
+    },
+    {
+      "case_id": "BANDIT-049",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "bad/libapi.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "7ea0fc6cad8fab47c355ee0b9b4702fd01ae0d676d3adb9b49d8df4eaf815f6a"
+    },
+    {
+      "case_id": "BANDIT-050",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/pubsub/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aa18ceffaafa77b55e7dc14fc9fefa236b1f705340ae5209b7e3f2447de16ca3"
+    },
+    {
+      "case_id": "BANDIT-051",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d31200ad3bb204f75d38e313d8c91af661748bf7813c7114f7b67e5839480f09"
+    },
+    {
+      "case_id": "BANDIT-052",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_query_biglake_gcs_temp_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3c8fa649758841ba0a3ba31dccccd5946ec30d8f6c84bc6caebfe63aced4b8a4"
+    },
+    {
+      "case_id": "BANDIT-053",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "63516e4014c6ee04d6ce94b50aa8d461c04ac327a7829f1c0ec31b3d777dfffb"
+    },
+    {
+      "case_id": "BANDIT-054",
+      "rule_id": "B113",
+      "corpus": "vulpy",
+      "path": "good/httpbrute.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "4b2e2169da3d034cc2e66e73fb9bc637e3d2bacd2743a40e692814f9880a2b1f"
+    },
+    {
+      "case_id": "BANDIT-055",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/remote-function/document/document_function.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9d2a8d1be597c74b59055c9ce588d55388562941f1d57e12fd4e3a95aa4f575e"
+    },
+    {
+      "case_id": "BANDIT-056",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "good/cutpasswd.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "e8830c19f70bd96f9ad74c5e6f3f4d72841a8d55c488fda507b2f9844fa0dfc5"
+    },
+    {
+      "case_id": "BANDIT-057",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/hello-broken/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c5d3f0468f131ac3f66dd2a9075c84d2f52c13f80b866ee06007fa14e68866e9"
+    },
+    {
+      "case_id": "BANDIT-058",
+      "rule_id": "B104",
+      "corpus": "microservices-demo",
+      "path": "src/shoppingassistantservice/shoppingassistantservice.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "ab05fe1f94baf3ddf45cc9e2b6b45538902853fbf604e9bcad68c17d943c05d5"
+    },
+    {
+      "case_id": "BANDIT-059",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_query_cloud_sql.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "55a9c1b821326aa50d48bfbc26d9f7160fb987fc0b1f0323e1c7486d5079c539"
+    },
+    {
+      "case_id": "BANDIT-060",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "dae86fd94c559c2fc6aff796d1e979b9d105a43732a4a0099c622eaa704ba56b"
+    },
+    {
+      "case_id": "BANDIT-061",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/continuous-queries/programmatic_retries.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a8507fa79bef5f594471e0fc3a400913135052d1901a0f1320742a9093eacc00"
+    },
+    {
+      "case_id": "BANDIT-062",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/cloud_run_deployment/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9162c1476f0e35f952e34709f2fc992f0d56a4c45bd3baddd1b6a0fe343c4f43"
+    },
+    {
+      "case_id": "BANDIT-063",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/rsa-decrypt.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "e23151871f26ea19a6669d32fb9a7507640d47f72cda266005d64f711f295770"
+    },
+    {
+      "case_id": "BANDIT-064",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "928dd76ae16f4307a7c4fc87196bec65d49587707ff095ffb26109030004e3fb"
+    },
+    {
+      "case_id": "BANDIT-065",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/generic/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ec88144b92cd48bb405f1e4bec92db3ec12ff433ff77bc8c5ccf249840f909a7"
+    },
+    {
+      "case_id": "BANDIT-066",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/bqml/ncaa_tutorial_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4223024d432a87727e005cc4e7a87d13ed5a4a80108d6d94ed8125032c41bb22"
+    },
+    {
+      "case_id": "BANDIT-067",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3d3c198ad9626018f85a76d43c2de75268fb6d9ab732a9cbc42e10a291a4fb24"
+    },
+    {
+      "case_id": "BANDIT-068",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3c87c5945093096252b16cfa9b396ba6ba8dd725e4c971cd7c1708e4619a4935"
+    },
+    {
+      "case_id": "BANDIT-069",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8d400b15f2c6e956fd10c32f56c81cc653b3598ec83df8d5338a5c0464244b54"
+    },
+    {
+      "case_id": "BANDIT-070",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/rsa-sign.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "6de7cf5dd1f4c826f2c18c945b5a0de9dc51fcbbd00ab91e79d3de75690647ac"
+    },
+    {
+      "case_id": "BANDIT-071",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/cloudsql/main_mysql_pooling.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "38c05502235ce6c809bf7ce27ef2e8bf5eb5067b87e47112765d4b664c990b36"
+    },
+    {
+      "case_id": "BANDIT-072",
+      "rule_id": "B104",
+      "corpus": "example-voting-app",
+      "path": "vote/app.py",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "687b5d0165e26adffc404c93b43fe03b99e0da55d81ddd87aa3e19ff45b3e11b"
+    },
+    {
+      "case_id": "BANDIT-073",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/extensible-templates/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d943cd2c3d9ef93ef6c29011e550adfa754aa8681b2d3d51a625f56db9bf0334"
+    },
+    {
+      "case_id": "BANDIT-074",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "dataproc/snippets/submit_pyspark_job_to_driver_node_group_cluster_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f182d38a16e18007171fee3f8697f255b119494d896b6bbf9acade1a1c484534"
+    },
+    {
+      "case_id": "BANDIT-075",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "genai/code_execution/codeexecution_interactions_cropimage_with_txt_img.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e16c0bc499abdd87477d177f68b7c71b67ed4e7ad0e3bfe5afd5f2abaf78c1e3"
+    },
+    {
+      "case_id": "BANDIT-076",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "21cb695ab622d74c43939bed187953f6e5efb00d3db0879fa125324cf6f26848"
+    },
+    {
+      "case_id": "BANDIT-077",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/ca-csr-load.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "b7f490a7a7a4af0a21231633c711c5f0eca20e6102d1176e4707607ea1146d4b"
+    },
+    {
+      "case_id": "BANDIT-078",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/cloudsql/main_mysql.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b4d958c0f09296da26c4a77966727c63470b64fc74ae796b7cf1e2d1cb540c19"
+    },
+    {
+      "case_id": "BANDIT-079",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "monitoring/prometheus/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4bde1b7121a0d01e12720f8af04a4048d766e79a2775da01df255c60514bc5ed"
+    },
+    {
+      "case_id": "BANDIT-080",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/client-side-encryption/snippets/cloud_sql_connection_pool_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e90177af68325b2265616335ab661cf748086a018706b4e7b01941c1b4eb3994"
+    },
+    {
+      "case_id": "BANDIT-081",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "retail/interactive-tutorials/events/import_user_events_bigquery_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ac813f20ccf72f8e9533d1750f82e1057b1609b6b5d53cb1fd4de83915362b7f"
+    },
+    {
+      "case_id": "BANDIT-082",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0ff3f2e62cd65f0be238b08fa8ddb8225d0802ffd5a9b461f5e07aed78283fb5"
+    },
+    {
+      "case_id": "BANDIT-083",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "functions/billing_stop_on_notification/stop_billing.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9da069cb9d7d9ebae096350f4b33f8b7b26e8c494129f80884c95dfa16d048a5"
+    },
+    {
+      "case_id": "BANDIT-084",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/dataflowtemplateoperator_tutorial.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "cd7ea23f7f57f053d8a40c8584d39bd0efc94b5c2d70842c05bf185d2eb1d8b9"
+    },
+    {
+      "case_id": "BANDIT-085",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/system-package/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1f2d88dacd77e2029becda557895523cea8f60880f9de02078a9b4edd5e54519"
+    },
+    {
+      "case_id": "BANDIT-086",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "75240bbaed0d05531c4c9b3603f2e64d1f5fd5eccc5b80d85605dfd2021e8987"
+    },
+    {
+      "case_id": "BANDIT-087",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/vector_search/bigquery_get_vector_index_status.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "eef26011e21e6608bf5c384b8cad70b54f1372392c4e2c34bf44b83c2c6a4f56"
+    },
+    {
+      "case_id": "BANDIT-088",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "663ee45d1eaa87444465cadeccad276f9c78d919f3a0a3eb9c45d92bcd16e634"
+    },
+    {
+      "case_id": "BANDIT-089",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "genai/live/live_txtgen_with_audio.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "da580ab6aa3ddc6361e80e7246bdc0c23224010666ccd2bd5b8ca4e4991c214c"
+    },
+    {
+      "case_id": "BANDIT-090",
+      "rule_id": "B310",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/terraform_apply_operator.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f04fc5fc71ec17386f559ec7917edf37202dacadd5c424f2b29e5d6020ba5fa3"
+    },
+    {
+      "case_id": "BANDIT-091",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "composer/airflow_1_samples/dataflowtemplateoperator_tutorial.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8f13e5285b44a595b5534b449bd3081be1126b4aea9aad43ebce3a2f03b1b519"
+    },
+    {
+      "case_id": "BANDIT-092",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/sqlalchemy/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9c270d5cca5931556eb880f2ea1dd5f769960f281d6e10b006cad92f64cf5b4e"
+    },
+    {
+      "case_id": "BANDIT-093",
+      "rule_id": "B104",
+      "corpus": "awesome-compose",
+      "path": "flask/app/app.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "b87bf309e38641a1d7cb3027f200320046985958af0142a1f2cdae75b861ce26"
+    },
+    {
+      "case_id": "BANDIT-094",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_query_iceberg_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "53f09dcda9e23e39ee9a3031bea04b4ca58a5e964854aa6d110c6ba777760306"
+    },
+    {
+      "case_id": "BANDIT-095",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "15f65097557e1471ece9a17036c419e9a8a9247d49f84b7ff1f0972464af2e8c"
+    },
+    {
+      "case_id": "BANDIT-096",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "genai/live/live_txt_with_audio.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "81d1bd6644119bffeb38061f4d9d9c56e12a980d3193533c534e2289dba03690"
+    },
+    {
+      "case_id": "BANDIT-097",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/ca-create.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "8f44407bf3286c29c5c378f1fbe3b09490756b1801a71819aab8785c71c5af2f"
+    },
+    {
+      "case_id": "BANDIT-098",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "543d33e3c85fff0b8cdcf74c5c3ccce9792ed0c075150d5cfb38e27fa7d8c1d9"
+    },
+    {
+      "case_id": "BANDIT-099",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "888a4b82b586a8230e6bd704828b7b37e2b181a2b64bf169e208c19d6cd3ec98"
+    },
+    {
+      "case_id": "BANDIT-100",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/transactions/bigquery_multi_statement_transaction.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1fe20975107b4c279978f29704aeb958e0054e28d24370e66567e1d3ec7e166e"
+    },
+    {
+      "case_id": "BANDIT-101",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "retail/interactive-tutorials/product/import_products_bq_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ee9e3403c082eccbc9b3d4b1b10bc8d354932bf604a5b6c066f9e87087070e2a"
+    },
+    {
+      "case_id": "BANDIT-102",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "genai/code_execution/codeexecution_cropimage_with_txt_img.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3d7ebb03fa90827368511d36b03d1df593271728e69cc239f94f8f03ef209cf7"
+    },
+    {
+      "case_id": "BANDIT-103",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "compute/oslogin/oslogin_service_account_ssh.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "543492255fc91432bc9b26687b5c4e61e267ef3ea6dd402b3e79f26d4a9ac1cc"
+    },
+    {
+      "case_id": "BANDIT-104",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/static_files/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b22ccf1d6d77b7f9edf995455bfdf6d2a460c7cb2dd8c09b24cebf40319a0399"
+    },
+    {
+      "case_id": "BANDIT-105",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bcf9a9f9093090da99171e5ef019e8d3ff14c2b9a20b75033da01fb944297816"
+    },
+    {
+      "case_id": "BANDIT-106",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/bqml/data_scientist_tutorial_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c70e492a06fef51bf963e27bcef5a27a3663db89fd76bcf1e8764dbdba956eb6"
+    },
+    {
+      "case_id": "BANDIT-107",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "run/django/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "421b08078474528b18df0c2df2f851e28d4ca3a4645a8bf0bbc402e7952c746b"
+    },
+    {
+      "case_id": "BANDIT-108",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/storage/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bffd9e3519ddee1b79d49cec03bbe9b24749bfa104ac7ed3e477c75dd1a688bb"
+    },
+    {
+      "case_id": "BANDIT-109",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/rsa-keygen.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "7e5adb0bb6b55e61403f89d4ad179fd9e90108e845612f980cee7065fe8113a0"
+    },
+    {
+      "case_id": "BANDIT-110",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b75d96ab3d2640065cdb69877808f7ca16993e2c1132ba032e23d72ab173ee21"
+    },
+    {
+      "case_id": "BANDIT-111",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7276940f8d0df0bf454b498f8fefe44748bae69ffa8215c7e5c6b9c15db040bb"
+    },
+    {
+      "case_id": "BANDIT-112",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_view_schema_alloydb.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a98d65f43015edc6582cdeea3cbb0031b21685a4ebb7fea4ad41cf5b21a6e945"
+    },
+    {
+      "case_id": "BANDIT-113",
+      "rule_id": "B602",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ce5639042404b9e8d676e2c8dd2bc4db0d94950b3b880013aabb2215187a6385"
+    },
+    {
+      "case_id": "BANDIT-114",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "functions/helloworld/sample_http_test_system.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ff436b49af856a03fffc3519d1f08a1f8a0aa2264744277efd8471f0a4170f34"
+    },
+    {
+      "case_id": "BANDIT-115",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "media_cdn/dualtoken_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6a9c7f29524a84cac8241a3c251b91c5282d48139a3901d69260e9b4022eeb7d"
+    },
+    {
+      "case_id": "BANDIT-116",
+      "rule_id": "B201",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mongo/flask/server.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "2d80b2f78fa4783aa6ec3ffe8be31e7e7e30049685c131fe6c1301603f6e508b"
+    },
+    {
+      "case_id": "BANDIT-117",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "securitycenter/snippets_management_api/event_threat_detection_custom_modules.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f66f01628270cafcff96ad225bc1330b20b235edc48abc677845313bbed6170e"
+    },
+    {
+      "case_id": "BANDIT-118",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/vector_search/bigquery_vector_search.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "975874b1c6872fdd37e17c3d25a0af0f61c41023220c84e4f6119647057b8511"
+    },
+    {
+      "case_id": "BANDIT-119",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6f5f69792aca93d1926e96f8a5219903f96d39342913eebb9b8c83f9e008270c"
+    },
+    {
+      "case_id": "BANDIT-120",
+      "rule_id": "B113",
+      "corpus": "vulpy",
+      "path": "utils/httpbrute.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "0697affd1cbf3082352ae509924832e9777dbbfabe20a92690bb96d3c45f4f40"
+    },
+    {
+      "case_id": "BANDIT-121",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "pubsublite/spark-connector/spark_streaming_to_pubsublite_example.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "af3c96683bdad62480a8fbe54646872e61b0a852bf14ee68a014458b9f868fda"
+    },
+    {
+      "case_id": "BANDIT-122",
+      "rule_id": "B201",
+      "corpus": "vulpy",
+      "path": "good/vulpy.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "7230b3e5b285aabd6183cf9a0032bee109a173b322637f7f1eb5d7aeabb74bf8"
+    },
+    {
+      "case_id": "BANDIT-123",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit-storage/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "65d89b34d82a684337ba2a50332744dff9b71973d61a6fd71f404e980471799f"
+    },
+    {
+      "case_id": "BANDIT-124",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "dataplex/snippets/create_data_quality_scan_global.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c48a6bb6a3700a02673b57615cad6f285a57cd5319eeb17bf05c6bc25ff8d5fc"
+    },
+    {
+      "case_id": "BANDIT-125",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "52bd983f8485a66c2f72fd8b5d4719e289c8b74d41a8de7cc25900a589f72b1b"
+    },
+    {
+      "case_id": "BANDIT-126",
+      "rule_id": "B113",
+      "corpus": "vulpy",
+      "path": "utils/generate_bad_passwords.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "9d2137d165934b1faff222c23299b2da0948ab02756c59e1d12d5f6f57597f1c"
+    },
+    {
+      "case_id": "BANDIT-127",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "bad/vulpy-ssl.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "9b09f5e19630ad6e6c5c79e41336dde490d34f3142b8e0f4cf279b9a3e213678"
+    },
+    {
+      "case_id": "BANDIT-128",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "monitoring/prometheus/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "317ce83508b6127fb20de4b53df1a5d9063b1aa96485aafa382ef1e12a6ccf78"
+    },
+    {
+      "case_id": "BANDIT-129",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/storage_handler/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "026837ff12ca67d4f19e4d93201a55c43e2633f1fcd1a125eafc71d2da734668"
+    },
+    {
+      "case_id": "BANDIT-130",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "alloydb/notebooks/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7f6a5ff438d43aadb0696645e5753510ce0350ee676883b01072608ed1092694"
+    },
+    {
+      "case_id": "BANDIT-131",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "composer/tools/composer_dags.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7fb3161ccf1f9a65d84568f019248b54496df269a7da8e0045ab5b69ba6d08ef"
+    },
+    {
+      "case_id": "BANDIT-132",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/clients/echo-client.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a9c654578c1e31ff567997361c14c3174c87986ff919016000830834ac918b43"
+    },
+    {
+      "case_id": "BANDIT-133",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/ca-csr-create.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "2b852a84bf208242cf7cac78ad60f4eae657b98a7e50517cad28c68e0052d3ba"
+    },
+    {
+      "case_id": "BANDIT-134",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/tasks/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7be57394f23c09b38fe8b83e0b858c0ea94ea228a56d4e05e78d36989a09a8dd"
+    },
+    {
+      "case_id": "BANDIT-135",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/server.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f7b512eedac9f5ced5509f1e474ad671595b2119042fc38dea4624204ed1eedb"
+    },
+    {
+      "case_id": "BANDIT-136",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/azureblobstoretogcsoperator_tutorial.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c7cf760ed93f6dadb384f227386953699a491f89c0136fafad5fd92e837cf394"
+    },
+    {
+      "case_id": "BANDIT-137",
+      "rule_id": "B602",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aa9dd5129cd8569d8f2bcf55b8144307452fda6052b629f8e4343ed96bbba02c"
+    },
+    {
+      "case_id": "BANDIT-138",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d828192af9373392ea36754f6d0011d51ea70d15082021998ea32b4c7ccde2b0"
+    },
+    {
+      "case_id": "BANDIT-139",
+      "rule_id": "B108",
+      "corpus": "python-docs-samples",
+      "path": "compute/oslogin/service_account_ssh.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a4e3c8fbee3dc8b184eba5f4b40eb3d9e06fab0825a0b10f474ee05ea259d3b3"
+    },
+    {
+      "case_id": "BANDIT-140",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bigquery/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "cf9954cf6322e697004c169a4048bf645bf708cd9cdca55d715f09acf4376295"
+    },
+    {
+      "case_id": "BANDIT-141",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "234e31814852641fd51380dddc60bc81893a66006d9e15c7a75fc5ff36438f29"
+    },
+    {
+      "case_id": "BANDIT-142",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/client-side-encryption/snippets/encrypt_and_insert_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "096f08c2adcf0a1457e6434edd7c523b1f63ace7684cffbd8923376a8fd4e21f"
+    },
+    {
+      "case_id": "BANDIT-143",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "kms/attestations/verify_attestation_chains.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1691c4c0bde801ba015a02692382f263e9f3fc5c594499b32e2ff5b61670db21"
+    },
+    {
+      "case_id": "BANDIT-144",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "utils/rsa-verify.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "8b5ed72ee8fb347a5a2b34bac7f8cc4e9f789d68be4ee2e72e8e4d8c6f1be53b"
+    },
+    {
+      "case_id": "BANDIT-145",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "profiler/appengine/standard_python37/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "87d365f84d879d86f0200553b80baf5532a5160156e36a4ed5005806c91b22df"
+    },
+    {
+      "case_id": "BANDIT-146",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d693744e06abfc8de538f203d66a13ca7182ed237cef4af0a017f7dee95c9c8a"
+    },
+    {
+      "case_id": "BANDIT-147",
+      "rule_id": "B608",
+      "corpus": "vulpy",
+      "path": "bad/db.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "e013dd9a86f8d78032fc646e8477ed8042cca4d3645fe716c339d5371fcf850b"
+    },
+    {
+      "case_id": "BANDIT-148",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/metadata/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1b10f6336fa02adb24064fd7b4322572f95ffc479f73de7507dc5725ea0b4c16"
+    },
+    {
+      "case_id": "BANDIT-149",
+      "rule_id": "B108",
+      "corpus": "vulpy",
+      "path": "bad/api_post.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "eb0bcc0bc7c8cfe4e1ae7ece6926d9f4b44d9937fb22535d6350b54c473fcf8c"
+    },
+    {
+      "case_id": "BANDIT-150",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/memorystore/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7a33cc6fdd0f061881c9884e70885630639395feed8465e1834bedb7597024c8"
+    },
+    {
+      "case_id": "BANDIT-151",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2c7ebc1e6557743c4ae20d31f5e56fea38024e39ff41d46331cc1c8d1a2c8014"
+    },
+    {
+      "case_id": "BANDIT-152",
+      "rule_id": "B608",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "7345dbf67b8bafd68fcab30ad54c8e0b6758a5bd93398f181ed0777ea3a6cb85"
+    },
+    {
+      "case_id": "BANDIT-153",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "cloud_tasks/http_queues/send_task_to_http_queue.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9bd314b42ff4dea5dfcdb68f9b881d4756eeaf8ace668e2fd26f207f7434608d"
+    },
+    {
+      "case_id": "BANDIT-154",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/redis/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3836e1d8a0a2b144d33f3cdf4399c030e1b4da39c14bc1a39d1053fc52008007"
+    },
+    {
+      "case_id": "BANDIT-155",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5a2189618f918ac8f08d360c7b9b5f546f368c9fc567f6522deffe5ca5158029"
+    },
+    {
+      "case_id": "BANDIT-156",
+      "rule_id": "B608",
+      "corpus": "vulpy",
+      "path": "bad/db_init.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "7369e84bcad49f7fc43a469b6aff2bd47f4a92848c82bcef22f76d7136f426fe"
+    },
+    {
+      "case_id": "BANDIT-157",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/weather-data/weather/data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bead760fa6e77d2f404bad93b1e76a136927d08094886e972104a01ed8d9eb13"
+    },
+    {
+      "case_id": "BANDIT-158",
+      "rule_id": "B201",
+      "corpus": "vulpy",
+      "path": "bad/vulpy-ssl.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "a8cb2efbc65999fddf9916fc317c391833e73ce15d571289849f20f48e45af73"
+    },
+    {
+      "case_id": "BANDIT-159",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "pygoat/settings.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1c4dcf29dc43607028668c18c11a99598906fcb1ae026425f5c6f5bd1c5ae7bf"
+    },
+    {
+      "case_id": "BANDIT-160",
+      "rule_id": "B608",
+      "corpus": "VAmPI",
+      "path": "models/user_model.py",
+      "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "sha256": "a50f2207ea2787340862e4607db31cc5a6d6ee1e0c93e712f0649f070345093c"
+    },
+    {
+      "case_id": "BANDIT-161",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/deferred/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "10bf8f43b597e03e80ecda62943e7d90b2884b040c7cf0a1860705a1363cd9a0"
+    },
+    {
+      "case_id": "BANDIT-162",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/sqlalchemy/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9f49bdbaa01fb4bd2316020880627fee542bb8c3ff3b38876defbe119a6b4bb0"
+    },
+    {
+      "case_id": "BANDIT-163",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "practice-folder/beginner-sample/hello.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4b39424e662d7a9d9f2ec153c1fa3719901776152da7906f2c6635486055cf38"
+    },
+    {
+      "case_id": "BANDIT-164",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_query_biglake_gcs_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d36f0bc92176827b24bb033d55ff5ab00f66f1ce5457fa1e1ce0dcc9d05e4a5a"
+    },
+    {
+      "case_id": "BANDIT-165",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "auth/cloud-client-temp/custom_okta_supplier.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8cdb53c532260469739974a2edcf7f5eac1b8d8f0286113cf3e3aec36b856ab9"
+    },
+    {
+      "case_id": "BANDIT-166",
+      "rule_id": "B201",
+      "corpus": "awesome-compose",
+      "path": "flask-redis/app.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "16ed534990ef79fe18562abaeec3b3920d9ceb43a334c4cc60cc04cf657ce699"
+    },
+    {
+      "case_id": "BANDIT-167",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "827a757a3c9f2d7a28eef4fad3e70cfd0ad0a3d0929e936a49e9e66e00ff50f9"
+    },
+    {
+      "case_id": "BANDIT-168",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/client-side-encryption/snippets/query_and_decrypt_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "90290749b5c0120aeef80652909ee7b754c1f68df5c25fb6f410fed4382bb172"
+    },
+    {
+      "case_id": "BANDIT-169",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/multiple_services/gateway-service/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "69f5079c041a54e54e9ed5af1f97403b352460b6ba11c40912b1a33f0b56e58a"
+    },
+    {
+      "case_id": "BANDIT-170",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/storage/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6afbc76f8f0b9fbb526e556791fdb5740791f29eef62894fc0e82945a373b4ca"
+    },
+    {
+      "case_id": "BANDIT-171",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit_iam/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "99e9c0c3a014b1b593e3f879e4390aadd4fb1de693056e9a967bea9029507305"
+    },
+    {
+      "case_id": "BANDIT-172",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_upgrade_manifest_biglake_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "734f2b2106a132fc752fce0050038e668b15ca449c9c2b5012d161378d77b0f9"
+    },
+    {
+      "case_id": "BANDIT-173",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "storage/signed_urls/generate_signed_urls_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d4b64edc357534b3aacefe4337a75bb5415ac1d255097d4e8cda22fdd07c9ecd"
+    },
+    {
+      "case_id": "BANDIT-174",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "94d99248696fb06c0e6283772ef03eef92a916bbb813e2a59c0e22a7c59f1ff4"
+    },
+    {
+      "case_id": "BANDIT-175",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e42eaf470898d1786c350933a69ea7a6be50fbc56f87eb42356dd3b84c9e4629"
+    },
+    {
+      "case_id": "BANDIT-176",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/stored_procedures/bigquery_create_procedure.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0c8bea9e5fd36ebd57c6703fc3c6d164bd3a83862a4a9aa0fef0ad38f0629ef6"
+    },
+    {
+      "case_id": "BANDIT-177",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/auth/access_token.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "21f33cebf479bfc695744cddd3339120e097b4f05c75dbdaa78daeaad6716e93"
+    },
+    {
+      "case_id": "BANDIT-178",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4f4f4e2956ccce0b3a9fa9c7d8573621754b9cd8ba6c727b767f1f6805fbfa55"
+    },
+    {
+      "case_id": "BANDIT-179",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "run/mcp-server/server.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "236a9b85e09126c4d4ca4a234c447be340aad7675a9ea6e97b8708cf5a34ebe0"
+    },
+    {
+      "case_id": "BANDIT-180",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery_storage/pyarrow/append_rows_with_arrow.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ae4f4b53638eda1d6e8c8b9f9e0271d12f6a94ed9b383e82f725f301c37c1c69"
+    },
+    {
+      "case_id": "BANDIT-181",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "fcdc599c918146d05086bc77e5a40a248fb0c5488b18cb9f03d0e98e4ea7178a"
+    },
+    {
+      "case_id": "BANDIT-182",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/storage_handler/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b0b54699b40cb5ac0e98b4581ac3551b08cf34d6aeb4426635de78fb35150687"
+    },
+    {
+      "case_id": "BANDIT-183",
+      "rule_id": "B104",
+      "corpus": "VAmPI",
+      "path": "app.py",
+      "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "sha256": "10ceaf17bf227e35e177c7ac1d17d13bf9eae66c248e60b1259ab9d71c21a784"
+    },
+    {
+      "case_id": "BANDIT-184",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/vector_search/bigquery_vector_search_brute_force.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ec46db240511a58b288b502121468b432e93c690b335e32bc3b99b869879ef5f"
+    },
+    {
+      "case_id": "BANDIT-185",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "composer/rest/get_client_id.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ba6cba0e052a0e2a7ff36067a46e30d0ffd1bc7c5f3a83d689b77e738615804d"
+    },
+    {
+      "case_id": "BANDIT-186",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f7fd05f6f14738cae2444f2b94f49ee5211627de1ed1af73b026a1ad3ca2196f"
+    },
+    {
+      "case_id": "BANDIT-187",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/pubsub/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9ba57f3e94769d4188ec3fc0f86ee406dcad8f0bb40401669b29cb6075c75ad5"
+    },
+    {
+      "case_id": "BANDIT-188",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/client-side-encryption/snippets/encrypt_and_insert_data_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "98b6daad491a827f581f1e63af889eddf6d2280b13d863584376a6c9e894014b"
+    },
+    {
+      "case_id": "BANDIT-189",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/land-cover-classification/serving/data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "45b004a2991812d9a777b8ac9d1742dff0d80b0468080543e726de0fa84ac010"
+    },
+    {
+      "case_id": "BANDIT-190",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "profiler/appengine/flexible/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "649425dffb691996554764c62fc289fc0847281406d1fe38c40a6ffe30cd46a1"
+    },
+    {
+      "case_id": "BANDIT-191",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3a506eb887738005b36047ce7cf491dca7acae883d2ed8ba1d302c3f58329a6c"
+    },
+    {
+      "case_id": "BANDIT-192",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/airflow_1_samples/bq_notify.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "13938650cc678b82827558bb992bd5b167d4c0d53e81bd88344e221ae1070a8f"
+    },
+    {
+      "case_id": "BANDIT-193",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "98cfededea77b2b2b78b0fac092a6e92bf8e326dcb4089c2eb7f2128be85c1f6"
+    },
+    {
+      "case_id": "BANDIT-194",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/storage/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "372ca6b2c96d089b3dff535d3a8293ead9b9633f3b375aa6a181f8166a30b914"
+    },
+    {
+      "case_id": "BANDIT-195",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "23784dc667f6f63c865403951f097d88eeb82ce6362eab37f6dfdf861fdc0af1"
+    },
+    {
+      "case_id": "BANDIT-196",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/s3togcsoperator_tutorial.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "eb751232f7c91e3ec50079c0d68d66790835ec387c9528f22156a3dc8c146548"
+    },
+    {
+      "case_id": "BANDIT-197",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/urlfetch/requests/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "af3f94211426235c02f4eebbb2b8353759077eb053db71d88c72043c31ff093f"
+    },
+    {
+      "case_id": "BANDIT-198",
+      "rule_id": "B201",
+      "corpus": "vulpy",
+      "path": "good/vulpy-ssl.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "f2832b2537b97910d3f471e46ab3f9091ecba4a213231d087ef7af9868113087"
+    },
+    {
+      "case_id": "BANDIT-199",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/land-cover-classification/serving/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5d2c0b1614dc0337d2e0ab426d7c890cc53bee7c5ce724ae8600a304b821c1b4"
+    },
+    {
+      "case_id": "BANDIT-200",
+      "rule_id": "B608",
+      "corpus": "dvpwa",
+      "path": "sqli/dao/student.py",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "05130ad3b0e9c943fba05c2adaaa013c6d7b41d8fc5cc63933a214a5d2b5f5e5"
+    },
+    {
+      "case_id": "BANDIT-201",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/analytics/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e93cdb02a0c8ccf732f212e8b851f76baccfbe71118d4a179c7fe679c2c58509"
+    },
+    {
+      "case_id": "BANDIT-202",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/hello_world/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "91073dda63ab4647b9785b5ccd31af41c64f920fa2dc42fdcb3e12bfe99de88b"
+    },
+    {
+      "case_id": "BANDIT-203",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8352b2af9a48d172d93847644917af657c84ae821ccbfbd0d0e3510972978b1e"
+    },
+    {
+      "case_id": "BANDIT-204",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/client-side-encryption/snippets/encrypt_and_insert_data_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "31bd46ee75aa40b3153be5274d634e73abe5e99c483e4037bc7e68fd90b79058"
+    },
+    {
+      "case_id": "BANDIT-205",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/analytics/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "119cde64888aad48d0dcba1e73d343b3d8a24f48651b98553b957827ecc7fda4"
+    },
+    {
+      "case_id": "BANDIT-206",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3d507fd4ecf3a0d9d487a8a6049d803586909f4faf377c716dabe08e57fe697c"
+    },
+    {
+      "case_id": "BANDIT-207",
+      "rule_id": "B104",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mongo/flask/server.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "ce2f88666e7f03baccf273129d7c67b976771cd352e90430223c6a5c65c14e83"
+    },
+    {
+      "case_id": "BANDIT-208",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/client-side-encryption/snippets/encrypt_and_insert_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "81cd6e7b257bc53f9d4b2156f245d8cc9cf6d18283e6119f5d6fcb5162142d51"
+    },
+    {
+      "case_id": "BANDIT-209",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/wsgi/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "2d3656885cf846d3a0295965548c8441f60d571f42d68eb731a35b27eabb18d0"
+    },
+    {
+      "case_id": "BANDIT-210",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit-storage/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "72872f58cdab0d91adffcfbe6132a026a82ba38eb7c58025eb734e4e7a42b3a9"
+    },
+    {
+      "case_id": "BANDIT-211",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6de36563276c5928a1250217074ea4fff3f92914374b58d5aaee4f35eda13928"
+    },
+    {
+      "case_id": "BANDIT-212",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/client-side-encryption/snippets/query_and_decrypt_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d1d664180a3957fc26a017bb295cbe81b7f196e311335ccaf7d064fdc8096827"
+    },
+    {
+      "case_id": "BANDIT-213",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/encryption/generate_wrapped_rsa_key.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a3c9863a480d2311298caf03602ce3c3539088e712eef574a877cffbd40935d7"
+    },
+    {
+      "case_id": "BANDIT-214",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/ndb/overview/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "41eb7329791068c5f7ed9912b3c183029064935d6b63ccdf5362962cf532915f"
+    },
+    {
+      "case_id": "BANDIT-215",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "99a189e5c3e0167f872821ede228d9cfbed7717716ee79fb0a5c69e2b24c36fe"
+    },
+    {
+      "case_id": "BANDIT-216",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_search_with_text_analyzer.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aa945e3f0cfeaf5058058a31fed2d0aa0b847153083b4faf00cdc88eb91548c0"
+    },
+    {
+      "case_id": "BANDIT-217",
+      "rule_id": "B113",
+      "corpus": "vulpy",
+      "path": "bad/api_list.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "e3d742407c665429ac44da49630f147ead46185241897e2c909aee4152636ea9"
+    },
+    {
+      "case_id": "BANDIT-218",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ee72a254eb241164f4129fb16b6bde6d21d0cdee3232a43b5df8b935e831798e"
+    },
+    {
+      "case_id": "BANDIT-219",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7a6817c8b24d2f1290549a0e153dea823e3f7623fdaeff1b5897cd6093445b62"
+    },
+    {
+      "case_id": "BANDIT-220",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/workflows/airflow_moved_tables.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e5069335a08d5e1e982445a3f985c2c705d98ef5362655d775ef92b89ddfdf90"
+    },
+    {
+      "case_id": "BANDIT-221",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "functions/security/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "612573f7f3c547224ecaa593511cc9612ac9f78cbb6ea0d94faadff2e41e4f79"
+    },
+    {
+      "case_id": "BANDIT-222",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "c3d38df672380ebbfc47613084a4d524c995e3f95851e3496fbc0355c012d299"
+    },
+    {
+      "case_id": "BANDIT-223",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ed3342cb96313f6baef7528e4c52f2f0874325fcdb4c714637270f35bffac520"
+    },
+    {
+      "case_id": "BANDIT-224",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_query_alloydb.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7947ee929fac0e419f98b48defc0c95e0ad0dbb63037facc374ce25a2d76556b"
+    },
+    {
+      "case_id": "BANDIT-225",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/metadata/vm_identity.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6983d9693407b5b52204760e578f308bcbe15ffc775388bca0b9eb480f07a1db"
+    },
+    {
+      "case_id": "BANDIT-226",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/analytics/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e88d1cc2ef51e0f4d23178838b1e73c3c4cce882601c147a7f028b99b2d50eca"
+    },
+    {
+      "case_id": "BANDIT-227",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a6092288c3b09379ffccf973e2f27b100ee0e330de98a456355974daa50db548"
+    },
+    {
+      "case_id": "BANDIT-228",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_query_manifest_external_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0a3518fdf1a5c38949b4bdd318164dafb10296f6d570a3c7ca88cbd93a70c661"
+    },
+    {
+      "case_id": "BANDIT-229",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/metadata/vm_identity_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f3ae4bf650dc1bdc4f6dc9b47ad7aeb43fa73052670fa38a84c9460e95f1086a"
+    },
+    {
+      "case_id": "BANDIT-230",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/editor/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9f98b632c70fb54bf3926306ebb0509ac0cef66839390ef3e4e055fb27323a73"
+    },
+    {
+      "case_id": "BANDIT-231",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f3d09fe4a31c5a0528943e24c8d1acf1c2ac8351833df0ab9f1d3bc770471ad1"
+    },
+    {
+      "case_id": "BANDIT-232",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/cloud-client/conftest.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c352ad016ad613c141e99883743265d2206316ecdb0de4e2a2a7e78fa93a64ed"
+    },
+    {
+      "case_id": "BANDIT-233",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/e2e_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0199f245d13418931d020f4ba1ad076a0de83c63e29ac765d2be645af0835871"
+    },
+    {
+      "case_id": "BANDIT-234",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "practice-folder/beginner-sample/hello.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ab33dc9c8cd42d54301ae75db9b91cb0e85df1a6925fd99e8e2f8ff70c5c1af8"
+    },
+    {
+      "case_id": "BANDIT-235",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "82d45d232d15f868da991fb81d4f30025de0d2d3fd6f926da126b960f791729d"
+    },
+    {
+      "case_id": "BANDIT-236",
+      "rule_id": "B608",
+      "corpus": "vulpy",
+      "path": "good/libuser.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "a64333099143ca94107fe056174c8680201581890e416e7d6a2f8058046f4a2d"
+    },
+    {
+      "case_id": "BANDIT-237",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/managed-instances/demo/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "2dd3eeacbfc0533730f8cdef4b527e049df2d9f16d7456b46e5c52f541d3a830"
+    },
+    {
+      "case_id": "BANDIT-238",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/generic/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c492ad78e69114ca2bd5a9a6b4ba445e99b87783c55725173c904e79dfeb452b"
+    },
+    {
+      "case_id": "BANDIT-239",
+      "rule_id": "B104",
+      "corpus": "python-docs-samples",
+      "path": "securitycenter/snippets_management_api/event_threat_detection_custom_modules_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a3ea3c6a90471fccf6a658958750e73378a01f117f43621346b8c5f614fed5ac"
+    },
+    {
+      "case_id": "BANDIT-240",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/client-side-encryption/snippets/query_and_decrypt_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3a64f4dfa3b5afa984ab54585f201facbf9df1294fdaea441cdd740fbba0c274"
+    },
+    {
+      "case_id": "BANDIT-241",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/clients/google-jwt-client.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "595e440ef9a15acc1673f1ac7e4868f4b474477d649216fd52642d2a6fc8ba32"
+    },
+    {
+      "case_id": "BANDIT-242",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/pubsub/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4fea165cf8f5baea8ea10fd09303739881e6697ef6ba3c857085375be79694e4"
+    },
+    {
+      "case_id": "BANDIT-243",
+      "rule_id": "B104",
+      "corpus": "awesome-compose",
+      "path": "nginx-wsgi-flask/flask/wsgi.py",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "61d20513db79c36ac48eb65cd909043180a9a07745de40307866fe3e2db57f2e"
+    },
+    {
+      "case_id": "BANDIT-244",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/client-side-encryption/snippets/encrypt_and_insert_data_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d3959fa48677f59e267ce06e15a25c4433a75a4dd9a34d1352973f5919360616"
+    },
+    {
+      "case_id": "BANDIT-245",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/oslogin/oslogin_service_account_ssh.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b057c20bc1f71236eafc6e41181f1ed8278c4e62c67036849320026b87576d14"
+    },
+    {
+      "case_id": "BANDIT-246",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/warmup/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aa978eed4e08ca5c5aef814c5414d34c3f60fbb9d713a5ba17e5ca3a201d34e8"
+    },
+    {
+      "case_id": "BANDIT-247",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "9e57f1322830fc5f8d1c2b8cd7a3487ed043a98fa476577a5a3931bdff7f17b1"
+    },
+    {
+      "case_id": "BANDIT-248",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery_storage/snippets/append_rows_pending_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "abbc2010c91b9f730d0e816239971e36db237f89b7d594d2c457f9687475ed24"
+    },
+    {
+      "case_id": "BANDIT-249",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/blobstore/flask/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "eb321efdccf3eb33981c0e5931d413f44f1e1e9d84986846d25ccaab575d9540"
+    },
+    {
+      "case_id": "BANDIT-250",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/idp-sql/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "96f0a608609961c9c5ead60162b10902dcafc1e0960b34e48c3a1fbd6786a05c"
+    },
+    {
+      "case_id": "BANDIT-251",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a1154437a4f509e1c4b5dad84ac6e35e327240624bb14998bef85930f0433740"
+    },
+    {
+      "case_id": "BANDIT-252",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_query_spanner.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "352366761149d2fe676bcbf52a758228ca88824162cdc86d9a44ac841d150568"
+    },
+    {
+      "case_id": "BANDIT-253",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/migration/urlfetch/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1a8bce242f9470565dedbb62ed9cc3f3e0458ce143d3ed42f688f7e02b83f25b"
+    },
+    {
+      "case_id": "BANDIT-254",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/scipy/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9a93f713020c1e5fc653092fc149f15126bd376ba64b01545bc026adfc9cf7e4"
+    },
+    {
+      "case_id": "BANDIT-255",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d88ec0e10894bfac161e35857c1a163909e842a9f21c6aa22357e87f0151383b"
+    },
+    {
+      "case_id": "BANDIT-256",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/client-side-encryption/snippets/encrypt_and_insert_data.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0575cbeca07eef16d34a709a0f3fd7d3d3eb4ab26766152c819c373c63c80f88"
+    },
+    {
+      "case_id": "BANDIT-257",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "video/stitcher/live_session_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e3dfa5abd076636f8deeda2be067d4f24d20043df956742abe48e4abe05854e7"
+    },
+    {
+      "case_id": "BANDIT-258",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "recaptcha_enterprise/demosite/app/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e834b13e86d357761368060fe6528888718f0a2ecf464fe23ad95f9a56af3d43"
+    },
+    {
+      "case_id": "BANDIT-259",
+      "rule_id": "B104",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "107efa9c2b4408b3110ec90aeb329908b994c1f9b99f62704ebed9e56c7c550a"
+    },
+    {
+      "case_id": "BANDIT-260",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_search_with_analyzer_options.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3f849c5ccd13daac5c428d9ccf2b419f1f9e57128cecfc5ad0f2210dd12d384e"
+    },
+    {
+      "case_id": "BANDIT-261",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/bundled-services/mail/django/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "df7126fc826690883051346b9bdf763b34413477669840518ca6bdfce4c0454f"
+    },
+    {
+      "case_id": "BANDIT-262",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "dcb89925acedb386798523421f11c88d751fc244f1d0f68edcdac8146e22c193"
+    },
+    {
+      "case_id": "BANDIT-263",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_get_search_index_status.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4ace14b30ab0df2363687330032a9c247478c4ba24c2a83445dd4ca0b2daff03"
+    },
+    {
+      "case_id": "BANDIT-264",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "compute/oslogin/service_account_ssh.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b9ca423054f059d5ea364a6c53996d9add4958434fc82f54030051448dc7a36e"
+    },
+    {
+      "case_id": "BANDIT-265",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/cloudsql/main_postgres.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "81851daa78e375ba89b515e09b7778bab83beb57761dcf15480ab2caf32c0046"
+    },
+    {
+      "case_id": "BANDIT-266",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_search_subset_columns.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f12099f92ee7ded9b7e4f8e63cd08af5a3fbfcfc03823830404695c1dc116e89"
+    },
+    {
+      "case_id": "BANDIT-267",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "auth/custom-credentials/okta/snippets.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "70ee4d86852bcf62abaa57f504d4ef1d2e3354883d46bfe092c62f85403de0fa"
+    },
+    {
+      "case_id": "BANDIT-268",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "auth/end-user/web/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a34b08eff7f2ce536513710471a7d52ab700ef694888137f3dc0cd27a1bda689"
+    },
+    {
+      "case_id": "BANDIT-269",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/search/bigquery_search_table.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5d424de73b6b5ac41502cfcc0808cf17d46251e8f4ce0e188e7b48dcae2284ed"
+    },
+    {
+      "case_id": "BANDIT-270",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/clients/google-id-token-client.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9f27cb536085cc7e75069431555314ef2d42e1e95d2d8a864958332e7ba730a5"
+    },
+    {
+      "case_id": "BANDIT-271",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "bd30287655e0a8ee19df465818e4aa13537d0bbebcacd1374b98466ba957b391"
+    },
+    {
+      "case_id": "BANDIT-272",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery_storage/snippets/append_rows_proto2_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "078fbb007976ed76ca1c61f3b545aec6adff710e21b5a46d94e452fcd236dbf4"
+    },
+    {
+      "case_id": "BANDIT-273",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "functions/concepts-requests/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "de2365d2e0cac857af2d4e22e26792daaedbc109c78f7ecbc46e526a1e9ff1b7"
+    },
+    {
+      "case_id": "BANDIT-274",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "9b9442192ff29caaba6f932635f3dec2e4dbe611f57a9dbc611f0a950244ad10"
+    },
+    {
+      "case_id": "BANDIT-275",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/2022_airflow_summit/data_analytics_dag_expansion.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bc4aa020e7cd6fe6eef855a5d4f47653b246e26c2e3789189df7c975be295761"
+    },
+    {
+      "case_id": "BANDIT-276",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/websockets/main_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "abb8f94240ec09a023f9c769449a3037114e39c197de1e51e09747ba0a865852"
+    },
+    {
+      "case_id": "BANDIT-277",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/land-cover-classification/serving/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7b8b69620bd991f3e3a83a702a23ad60a8331732e0063f861758ea5cabc24efe"
+    },
+    {
+      "case_id": "BANDIT-278",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/biglake/bigquery_query_external_bigtable.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "dffdca6f31849038cd9f08f8914d465b338f257f8f5a999ef074367f30326ddf"
+    },
+    {
+      "case_id": "BANDIT-279",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7a5403a51329bf505058491113d4ed22b925922515c716805228fc6f06e7480c"
+    },
+    {
+      "case_id": "BANDIT-280",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3df55a2b76fa4a9ab2f9265da48dc62968ed56cc25c00c2982e546f0803f542a"
+    },
+    {
+      "case_id": "BANDIT-281",
+      "rule_id": "B608",
+      "corpus": "vulpy",
+      "path": "bad/libuser.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "c70905318de66f8a8479b9e2a4debe6871b16ae912488ed9a5c3cf2ccea58fad"
+    },
+    {
+      "case_id": "BANDIT-282",
+      "rule_id": "B113",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "ecf19cd710f8f0262265c54c3926bd87fd3f0670224f423c2438dfafaefc44cc"
+    },
+    {
+      "case_id": "BANDIT-283",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/building-an-app/building-an-app-4/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a8b134d0497f5410e072245ad502a7e664d6c8df33920a1c34fc08a3e76c1065"
+    },
+    {
+      "case_id": "BANDIT-284",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_view_schema_spanner.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "75206a8c18e6529c6af1570c96a081f50f1a6e7b1520e8d71eb9d67c39493fba"
+    },
+    {
+      "case_id": "BANDIT-285",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/download-appengine-sdk.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c8e7c826d5606969c3faf88663b20c7499479da0d4e365dba4b7a503c96627d4"
+    },
+    {
+      "case_id": "BANDIT-286",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/urlfetch/requests/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "21b26de6929e21502b1c6442f3000f09fb78a8d4dca867dcdf1fd386b722d266"
+    },
+    {
+      "case_id": "BANDIT-287",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "composer/2022_airflow_summit/bigquery_permissions.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "554f707d080c498d3d690a4ca96d43a61ace3c065fe92ee909787817c7589eb1"
+    },
+    {
+      "case_id": "BANDIT-288",
+      "rule_id": "B113",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/urlfetch/requests/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "119a3c1247af5fd1415f694fcfde278ca234db63f52e6fead2a6bf78ea2a441e"
+    },
+    {
+      "case_id": "BANDIT-289",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8d3c3a4423fbb80fb493b8b7ba3e9f76c74d42dc747c43ad557dfbd981002217"
+    },
+    {
+      "case_id": "BANDIT-290",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "bigquery/federated_queries/bigquery_federated_view_schema_cloud_sql.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e5fd88e061120b138bd4c5912dc9b09f76c9fc8194c9279301cc9d0cc4c9c69f"
+    },
+    {
+      "case_id": "BANDIT-291",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/datastore/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "9f1912cf8c427ad3aae6cf8933d3328efa712660d88c9fe741505fc1c37c4a73"
+    },
+    {
+      "case_id": "BANDIT-292",
+      "rule_id": "B608",
+      "corpus": "microservices-demo",
+      "path": "kustomize/components/shopping-assistant/scripts/generate_sql_from_products.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "55651975f16817f692bf658d6c19ce1a05a7b6adf6547b735a11bf068e497129"
+    },
+    {
+      "case_id": "BANDIT-293",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6ef51e068e0356383a65277d217da195f14da92bf9d4ea80a0eadc6d0b17a1bc"
+    },
+    {
+      "case_id": "BANDIT-294",
+      "rule_id": "B608",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/client-side-encryption/snippets/cloud_sql_connection_pool_test.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "aeb78e2203b1c0628b5bef3a429f037f2d64bb2b9c8c9ad5fb1a66ea4f59d438"
+    },
+    {
+      "case_id": "BANDIT-295",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/pubsub/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "30e508f6f106216dd9b5d48cb770e224feed26d8d59b4fd984e4268c4c506dc0"
+    },
+    {
+      "case_id": "BANDIT-296",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ee2274d047f75bff1217680e1a04fcb40eb0c4f631f074724a8d55a0846e415b"
+    },
+    {
+      "case_id": "BANDIT-297",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/multiple_services/gateway-service/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b8610515fa72e857390651ad741166ad9497ba1677014d821bca7d45ebeed849"
+    },
+    {
+      "case_id": "BANDIT-298",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/twilio/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b94418afcb6e8b5d3eee120278140aad0b5db279114b756fdfa6691c79d13288"
+    },
+    {
+      "case_id": "BANDIT-299",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/numpy/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "acc12cd2af41df8ac4e6f0bec5669dfd254ffea381b64df5812bc2c25214c21e"
+    },
+    {
+      "case_id": "BANDIT-300",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/building-an-app/building-an-app-3/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c0443f7dce06f8c2037cc34b73a5b9352cc4c7ee1b7cd1027a12db4637adb3d1"
+    },
+    {
+      "case_id": "BANDIT-301",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/service-auth/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "175ec84be00d891b22ae0c50f975cdde380b15dec0a6f91a0d42e4392becae86"
+    },
+    {
+      "case_id": "BANDIT-302",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "327bdbaf7695a21b24a5f81e305fa00a35fde070653de25edf59aeb0d4216a28"
+    },
+    {
+      "case_id": "BANDIT-303",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/building-an-app/building-an-app-1/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ad3b380d6d2a8fcba0f3444c085e8edca0511fbf9bba4c2e3839df7c2eba00c9"
+    },
+    {
+      "case_id": "BANDIT-304",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "10bd832c246c0f6aac5a8c82cc092a781c6640a22143796a5c47d127a8157d28"
+    },
+    {
+      "case_id": "BANDIT-305",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/sqlalchemy/app.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f80e3329b52b5de21a25301fe257a05fa0d960f37984866195b7e56759fae8f5"
+    },
+    {
+      "case_id": "BANDIT-306",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/ndb/redis_cache/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e827f36f73c718033e232c0cc67374fabb81bd91e438c569f7559a9c9baae62b"
+    },
+    {
+      "case_id": "BANDIT-307",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/cloudsql/main_postgres_pooling.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f7492d15ce4b489fbaea17ffcbee9db185affc7b9c705d494fb68f2bed7fac95"
+    },
+    {
+      "case_id": "BANDIT-308",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a0b9607eb184d3561d11297c4f38eb1e16314d138308870a98f3b58974436c11"
+    },
+    {
+      "case_id": "BANDIT-309",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/renderer/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "492988c3032698413376190df8565c83d3b8b96090d44aac70a3dbe6c9ea3c32"
+    },
+    {
+      "case_id": "BANDIT-310",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "b2198e915b309e41795a1954fcc22287431e392e863b152840e3c2619818edac"
+    },
+    {
+      "case_id": "BANDIT-311",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit_iam/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3b6b895b2a7c549eea7ee776418e6f92f8ee88a85bba631221f73fbfe98d1444"
+    },
+    {
+      "case_id": "BANDIT-312",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "run/image-processing/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4f93e1b825fc0ff003d90a8bdcce5a7daed39080c18386ca11b6f52cd96c8dfe"
+    },
+    {
+      "case_id": "BANDIT-313",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/hello_world/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ff0b47f65cde6b6f5b2d6586a4c79f542b76a888c46aef2075604b96e0f15951"
+    },
+    {
+      "case_id": "BANDIT-314",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/custom-server/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d8393e9505025207c6b525131938ce4cb06fff26d9fb56173f677dcf9ae7edc4"
+    },
+    {
+      "case_id": "BANDIT-315",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/migration/taskqueue/pull-counter/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "fbd130d6a97ca40653f7f6e0fc51ab0bac04d40fdeabc600bb9adb543eb9d7d2"
+    },
+    {
+      "case_id": "BANDIT-316",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/multiple_services/static-service/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0e1f2388853adcbea84aaf4fe58ace8b4feab13e6c9a91769b6757ef44262137"
+    },
+    {
+      "case_id": "BANDIT-317",
+      "rule_id": "B201",
+      "corpus": "vulpy",
+      "path": "bad/vulpy.py",
+      "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+      "sha256": "e9d41c89b2a8e7984f5617caef9da4f178ac8ebcb77c0b1b660abe9fe522669d"
+    },
+    {
+      "case_id": "BANDIT-318",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard_python3/building-an-app/building-an-app-2/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "971828a700f95adcd83b96a9423fec99b02345b0f59a15c6e74d2f51d3c46445"
+    },
+    {
+      "case_id": "BANDIT-319",
+      "rule_id": "B201",
+      "corpus": "example-voting-app",
+      "path": "vote/app.py",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "e5a2f7bc3db3088e43226c5145f03fe436df4726090de20d752b19c3fa41c3f6"
+    },
+    {
+      "case_id": "BANDIT-320",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/metadata/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f464e67427794fb7c37e2fbc455da913315baf4a436ca10038b4b60be221140e"
+    },
+    {
+      "case_id": "BANDIT-321",
+      "rule_id": "B201",
+      "corpus": "python-docs-samples",
+      "path": "appengine/standard/analytics/main.py",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "12bfe3d70e07baaf9f6d86cb0dee7e73e92f57853edef05b8653b294ea100a14"
+    },
+    {
+      "case_id": "BANDIT-322",
+      "rule_id": "B201",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6ddbdff7aee6f095068c5cffca6dc5bcdc64c06214c42f8f12cb2ef2e83d9042"
+    }
+  ]
+}

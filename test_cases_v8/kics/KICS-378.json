@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-378",
+  "scanner": "KICS",
+  "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+  "rule_name": "Missing User Instruction",
+  "rule_description": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user.",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 15,
+  "vulnerable_code": "# syntax=docker/dockerfile:1.4\nFROM --platform=$BUILDPLATFORM node:26-alpine AS development\n\nRUN mkdir /project\nWORKDIR /project\n\nCOPY .npmrc .\nCOPY .yarnrc.yml .\nCOPY package.json package-lock.json ./\nRUN npm ci\n\nCOPY . .\nCMD [\"npm\", \"run\", \"dev\"]\n\nFROM development as dev-envs\nRUN <<EOF\napk update\napk add git\nEOF\n\nRUN <<EOF\naddgroup -S docker\nadduser -S --shell /bin/bash --ingroup docker vscode\nEOF\n# install Docker tools (cli, buildx, compose)\nCOPY --from=gloursdocker/docker / /\nCMD [\"npm\", \"run\", \"dev\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "vuejs/vuejs/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

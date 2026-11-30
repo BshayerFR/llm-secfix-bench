@@ -1,0 +1,1227 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "conftest": {
+      "version": "Conftest: v0.71.1",
+      "files_staged": 219,
+      "candidates": 144,
+      "selected": 144,
+      "distinct_rules": 4,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+        "vulpy": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+        "VAmPI": "f16052dce83f05847133ec98f01c5193a41de7d8",
+        "dvpwa": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+        "awesome-compose": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+        "example-voting-app": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+        "python-docs-samples": "3df3ff2ae7c8e1313456afa4e662244f6a275f65"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CONFTEST-001",
+      "rule_id": "DF002",
+      "corpus": "microservices-demo",
+      "path": "src/checkoutservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b19ef004cd24d42fd6411bff9f9b145d85098543a9a89321d401c80e698d55ba"
+    },
+    {
+      "case_id": "CONFTEST-002",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "appengine/flexible/tasks/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e8c97b9444a35fa0cc1d1840e1896d18ecc44bf4ba9b5667f7208207eb2beeb8"
+    },
+    {
+      "case_id": "CONFTEST-003",
+      "rule_id": "DF005",
+      "corpus": "python-docs-samples",
+      "path": ".kokoro/docker/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ffd416db1293f1ac95144a4aa1c649ad0fb6c382ae7d5546a711e8623eb28b76"
+    },
+    {
+      "case_id": "CONFTEST-004",
+      "rule_id": "DF004",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "2400e3f1385784b0def6ca7f10591a76c698af78b4180fd22ba70a6f19e330f7"
+    },
+    {
+      "case_id": "CONFTEST-005",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc-transcoding/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1594300ccfe6ed5c29c651b929945616800020dd0a21c666bb026708ad125acd"
+    },
+    {
+      "case_id": "CONFTEST-006",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-golang-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "69f62285a3eecf9d91c3719b617e5c1c72d51efcd9ca3fa68dd2c2c78a3a3280"
+    },
+    {
+      "case_id": "CONFTEST-007",
+      "rule_id": "DF004",
+      "corpus": "awesome-compose",
+      "path": "wasmedge-mysql-nginx/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "e4dac18b8684f213cf84a5f74145b08ef3056820837e7fa2c44df4aea1f2ed20"
+    },
+    {
+      "case_id": "CONFTEST-008",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/streaming_beam/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "73fc2c14d3ecff97380981d85b56b6c416586baa96de99c403c3be92df480dd3"
+    },
+    {
+      "case_id": "CONFTEST-009",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "apache-php/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "eecb94c6864e72e591bef7b71fe94d4654e801c311e2324a104b977dd9b63d8d"
+    },
+    {
+      "case_id": "CONFTEST-010",
+      "rule_id": "DF004",
+      "corpus": "awesome-compose",
+      "path": "wasmedge-kafka-mysql/etl/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "c79d87ea637c605e1b86bba4c7216b215cfd73191a75ada929eb529024ee916c"
+    },
+    {
+      "case_id": "CONFTEST-011",
+      "rule_id": "DF002",
+      "corpus": "juice-shop",
+      "path": "test/smoke/Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "846d99627ff93cf5f46afe4731a2bd1bfc0317cca73ce8f9b67d4392f459a786"
+    },
+    {
+      "case_id": "CONFTEST-012",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-landsat-prime/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7db58dad9f449b138b8fd1d63a7a94285f5381c3c5523167a3af5ea0c79dd5d9"
+    },
+    {
+      "case_id": "CONFTEST-013",
+      "rule_id": "DF002",
+      "corpus": "juice-shop",
+      "path": "Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "70718f430283a535ec8cc3a30d90b095d00680b5e9dc30329d245cc3b43c6e81"
+    },
+    {
+      "case_id": "CONFTEST-014",
+      "rule_id": "DF001",
+      "corpus": "dvpwa",
+      "path": "Dockerfile.app",
+      "commit": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+      "sha256": "2b4e3b7e042e993c047607e81ae9067b08174681b6c3cc9efecba775243cbe5a"
+    },
+    {
+      "case_id": "CONFTEST-015",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/Dockerfile.custom",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6759a1715191177e4fd0b8c56538b9de0b2092756b6d9b168f4884e68dc6406d"
+    },
+    {
+      "case_id": "CONFTEST-016",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "traefik-golang/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "d252e5ecdb44a67e252a1b6ee4438bcc2ea853bc547136aab7e3329420af3c56"
+    },
+    {
+      "case_id": "CONFTEST-017",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "bee092f552c23a2b383e43fe5b4bc9ee50062684209018eec79ca929ed9c2254"
+    },
+    {
+      "case_id": "CONFTEST-018",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "sparkjava-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "a45544e394582301fb1959d2065e4abdb5c2891b2925e418add0634a5a53073e"
+    },
+    {
+      "case_id": "CONFTEST-019",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/gke_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b1e74bfbbc9249eaf51bd99ae0ce2c195e4493db079f174025f64f188becf655"
+    },
+    {
+      "case_id": "CONFTEST-020",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-nodejs-redis/nginx/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "eaa96d3e3b19e0259b1a008abcb31fb5dd11f70122e9111b6ecd078a38be194b"
+    },
+    {
+      "case_id": "CONFTEST-021",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/miniconda/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6b637d95ead5e2987796478655a5a32b04178bd84c805e30d1bea5dfb682155c"
+    },
+    {
+      "case_id": "CONFTEST-022",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/system-package/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "e2830bc441ec5c560e8f561345a16b8c74db825900d21b0e5137faa858655cfc"
+    },
+    {
+      "case_id": "CONFTEST-023",
+      "rule_id": "DF002",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "9ba1bd22d507848c7dbee07b8c61146f2627656014a359ea67850c691e0ea948"
+    },
+    {
+      "case_id": "CONFTEST-024",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mysql/proxy/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "344503c931e6ac9aef4907d57a211a0ee87233926b702f4c405eebb71499c908"
+    },
+    {
+      "case_id": "CONFTEST-025",
+      "rule_id": "DF002",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "28d4fee477bd1dd4eef45b3f0a44d8f84b9e53f5061279991a0712f845805210"
+    },
+    {
+      "case_id": "CONFTEST-026",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/miniconda/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "a3d73fffa371c4c76bd44ac1d568a6769d41d31fd9075ca5c1121b1430696a3d"
+    },
+    {
+      "case_id": "CONFTEST-027",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3eabc488274029548d0d523b8ad0cf9eced04f9e3194c0a50551fd6ef61fc0f1"
+    },
+    {
+      "case_id": "CONFTEST-028",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/logging-manual/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1e75967e09b0ee8037876222d0609db60a5698916db52cf0d0160ad4e5e1df35"
+    },
+    {
+      "case_id": "CONFTEST-029",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6d80435b54b31ee7b4f7e6bd0545338d4ebb932cfd2f59902284f96915c85a4c"
+    },
+    {
+      "case_id": "CONFTEST-030",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/package_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "120267bd2964d46c708a6e2d6dbc183b4b677372e212fe8bb6acde530dea3ac8"
+    },
+    {
+      "case_id": "CONFTEST-031",
+      "rule_id": "DF002",
+      "corpus": "python-docs-samples",
+      "path": "kubernetes_engine/django_tutorial/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "69615ae06929ae6f1e4dd1c065ddcbd8b4a9bc3ee03075243f3c5b681bcb5bf7"
+    },
+    {
+      "case_id": "CONFTEST-032",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mongo/flask/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "1082bd08ba3a4c532af2c0c9e54d84d8036ab227d8b80e78888953b331d1411b"
+    },
+    {
+      "case_id": "CONFTEST-033",
+      "rule_id": "DF002",
+      "corpus": "microservices-demo",
+      "path": "src/productcatalogservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "35c69eb299e1d8ded328fffa77a6f398fe9032b680157e32a3ce51c13dacf91c"
+    },
+    {
+      "case_id": "CONFTEST-034",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/ssrf_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "59d5ad986aba5cf6ed912e9cf25434d32cbf399a195302b527dcc147fd32e1da"
+    },
+    {
+      "case_id": "CONFTEST-035",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6f45da451f93784a4708428b3f105284fdb5e3a3cefa5e0f30434f5b6ec66c92"
+    },
+    {
+      "case_id": "CONFTEST-036",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "aspnet-mssql/app/aspnetapp/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "60ce3cfd968d4752568bc3da4d303f09849c03c6ba6624015361e0e468912a0c"
+    },
+    {
+      "case_id": "CONFTEST-037",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "service_extensions/callouts/add_header/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d6f5f32d708465e8101b975f2546c1a217a9cc00171ecf4daf0fa0fde5e8ab93"
+    },
+    {
+      "case_id": "CONFTEST-038",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "recaptcha_enterprise/demosite/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4f9d147f8d8e41e3aef04352007e302ad2f1c59ddebde716890ac5acb0989a18"
+    },
+    {
+      "case_id": "CONFTEST-039",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-rust-postgres/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "0fb8b7316bb8831d46f48ad1d70ec19744444e6325098c6614bc05ad5869c123"
+    },
+    {
+      "case_id": "CONFTEST-040",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "sparkjava/sparkjava/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "e3508beee80b2d2e339fd53a0a635255dd9e612c53be677fca4b557d3221e15c"
+    },
+    {
+      "case_id": "CONFTEST-041",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/dependency_attack_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "70fbae598b58e5d3d3ee1cc3b25f87a430078948d0c420ef54f3bc382e916ba1"
+    },
+    {
+      "case_id": "CONFTEST-042",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xss_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d516596e851e2972a26dd4db3404277c903532ed92021b5bd6d9940aeb9ab3af"
+    },
+    {
+      "case_id": "CONFTEST-043",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/cloud_run_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "8ce61f85e849abbb8364230a15d555c3116c75ab9883040d3443197693365a92"
+    },
+    {
+      "case_id": "CONFTEST-044",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sec_misconfig/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "3c2192ec02dfa079d6e63bbeda526384e6ddfb54a9fc7654a3393bc8b941c9c9"
+    },
+    {
+      "case_id": "CONFTEST-045",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-nginx/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "262d1df2ef13b8d901ca4c778ff6deb0d8433918fcdce53ed806927d2f49aacc"
+    },
+    {
+      "case_id": "CONFTEST-046",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma-flex-template/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3883608b8c72f432933ede3f1febe59921eb3f8433392ed95aa2d288d1259727"
+    },
+    {
+      "case_id": "CONFTEST-047",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/postgres/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4aac645eea3e8cc3317d5042ac796ffa48046305ed168a792fec0c9a71d47422"
+    },
+    {
+      "case_id": "CONFTEST-048",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/pipeline_with_dependencies/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d60829133cb66acf88a37b4a5491a08174ab1c9eff8b958b77e6316aabc0cff6"
+    },
+    {
+      "case_id": "CONFTEST-049",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/hello-broken/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6301c2540237cb7e2b84957438d1de5e146ab72fd45a616e06d2fbd368c1a5f1"
+    },
+    {
+      "case_id": "CONFTEST-050",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/shoppingassistantservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "096d95b60b8a4ddb9cb91249dea56eeec188ff79c958fd420e6a0c14bc4cee90"
+    },
+    {
+      "case_id": "CONFTEST-051",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/renderer/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3a33053ca9fe6b699824cda8073efd5dc73bf40353d7fc785c00d7ed54bc144f"
+    },
+    {
+      "case_id": "CONFTEST-052",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "30a9486aa076f05d3bc63312989a4aac3c7520fd7e3c54ce4f94c679ce9b9eee"
+    },
+    {
+      "case_id": "CONFTEST-053",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/weather-forecasting/serving/Dockerfile.backup",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7abc33236e517747c4725ac8f1e7027fde34cbb07ffdd613ddd4f4dae268db36"
+    },
+    {
+      "case_id": "CONFTEST-054",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "33df949b36059bfdb80160e38f47024df2ac729e965f275d391462af7c1a6723"
+    },
+    {
+      "case_id": "CONFTEST-055",
+      "rule_id": "DF001",
+      "corpus": "VAmPI",
+      "path": "Dockerfile",
+      "commit": "f16052dce83f05847133ec98f01c5193a41de7d8",
+      "sha256": "843e3e1a3bce020968b8d1fff8aaf93edcd4ab3ad6b203dca9d0470093d6fd9e"
+    },
+    {
+      "case_id": "CONFTEST-056",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-express-mongodb/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "1cdffca7161b5a5bdf74810b032af99c2225d7702b76157085d2184ca6b00fe5"
+    },
+    {
+      "case_id": "CONFTEST-057",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "people-and-planet-ai/timeseries-classification/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "1e3914b02a24aa927e455643a719bc6b28b19006679289c8aa4db39612a5e207"
+    },
+    {
+      "case_id": "CONFTEST-058",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/cartservice/src/Dockerfile.debug",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "735bbd95917ba6fcc9672bdcabc33a31c0a5bb0fcf9f45e537d748d7ccac1c27"
+    },
+    {
+      "case_id": "CONFTEST-059",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/flex-templates/streaming_beam/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7b5c9b27db67090ff3439a5720c6c4116d481418140c25bad154266bfb33a470"
+    },
+    {
+      "case_id": "CONFTEST-060",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-express-mongodb/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "6ae72e79833703026c946b258e773a5bc71de790923162fc4548d80b87e67cb9"
+    },
+    {
+      "case_id": "CONFTEST-061",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "kubernetes_engine/django_tutorial/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "da010dfdc34a304316a58cd063d8ece6a054f5723e69f52d3227175881b212cd"
+    },
+    {
+      "case_id": "CONFTEST-062",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/idp-sql/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f5396bb02e0fa287f23f3c3f268aefc62a903d5c35514055c22baca7e9b2c1c5"
+    },
+    {
+      "case_id": "CONFTEST-063",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/image-processing/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "309eee9c2e01c0fca4e03f9d6a0522eb6818e140e6d58c9cef832783b138483a"
+    },
+    {
+      "case_id": "CONFTEST-064",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "logging/redaction/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d9803c96b8c42a86d4d0670698fdd600bdb41011c5a233e73f0e0f1b9eeb783b"
+    },
+    {
+      "case_id": "CONFTEST-065",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/loadgenerator/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e39a224ccbec876a26d9a10f4521039bc284ba20bd2d9effa1b565e807124998"
+    },
+    {
+      "case_id": "CONFTEST-066",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-flask-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "ca14a6c1ba328719f50c5906de418d9deff94d3bbcc275d6dba1f4a7a4e18d63"
+    },
+    {
+      "case_id": "CONFTEST-067",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/currencyservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "df39e3d752337ef3f584b9dfaed64050d3d62d70fca04b8a040bd2e1eede4fa7"
+    },
+    {
+      "case_id": "CONFTEST-068",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/checkoutservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "508fb1eada4582f340373882e5e73a5630c9b110daf511ddb922ca0669300af5"
+    },
+    {
+      "case_id": "CONFTEST-069",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "wasmedge-kafka-mysql/etl/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "323bc4d6a0425673418335ea0216fa330102bec7fe06cea245db4a3d99d3c90b"
+    },
+    {
+      "case_id": "CONFTEST-070",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "django/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "b0f3c1426613991022c7b590ae61d5fded5447cd9d717b45327cf3f8b0d168de"
+    },
+    {
+      "case_id": "CONFTEST-071",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/a9_uckv_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "52663f334ccb3b3ed58388c8e2d6b03c137bff4a541e5544834384521a42e3a4"
+    },
+    {
+      "case_id": "CONFTEST-072",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/open_source_library_attack_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "6b03883e8f5b6e001a4c2c75c078d599677a7b25bc3ddf74acda2611af12cc4e"
+    },
+    {
+      "case_id": "CONFTEST-073",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-golang-postgres/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "61fab6abbfd14820051eb1dc110e3d920447a2d6abdbc3298257daa7dc7d9490"
+    },
+    {
+      "case_id": "CONFTEST-074",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": ".kokoro/docker/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "5a50c98a3f7450a9043ace6199601dbf09dddb953e2cf4e66c40aa9bd574f273"
+    },
+    {
+      "case_id": "CONFTEST-075",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-aspnet-mysql/proxy/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "40e9a11af6a9b7a227235eb707d409d2906b8f7802d381ddd0e6927b0f9a5f80"
+    },
+    {
+      "case_id": "CONFTEST-076",
+      "rule_id": "DF001",
+      "corpus": "example-voting-app",
+      "path": "result/tests/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "ceb19b15c8ae8b786a6bf98ae38168b55d5eb464d22e2b0f0eb1318476eb3397"
+    },
+    {
+      "case_id": "CONFTEST-077",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/emailservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "17c1093e3417e5681419a461f14fab12910742376a9dfa4e5483c3850d030f77"
+    },
+    {
+      "case_id": "CONFTEST-078",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-java-mysql/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "a088fe734a693cd44a7e2d8d213e1b38e5acce1ea2b2f81b721daa432a64a320"
+    },
+    {
+      "case_id": "CONFTEST-079",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "flask/app/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "52ba287d37e0b636902d155cc05ddadf4c605506f0d2ecd3e4585a255ae195f0"
+    },
+    {
+      "case_id": "CONFTEST-080",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sql_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "24048837d15f31e40f93785b7f7d627b9da55029bd6718831be041e8f1a68e4b"
+    },
+    {
+      "case_id": "CONFTEST-081",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/pubsub/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "f45c538b2d06c9cb85e31f60c2b867ab979433720b9440d361e3c1205be87fc9"
+    },
+    {
+      "case_id": "CONFTEST-082",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/paymentservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "1f1e4b8d8ebe760aefdde650007ef881e4668cffd905b0f4a0f592360d912984"
+    },
+    {
+      "case_id": "CONFTEST-083",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-nodejs-redis/web/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "65210fec02c1dea843744e12b1b71ebce6d3950120da03be16f9c4a5f32d4f14"
+    },
+    {
+      "case_id": "CONFTEST-084",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/generic/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "52485527e6af23bac608f6005229cb5992e7dc87d97ca341f2f57054c74e240a"
+    },
+    {
+      "case_id": "CONFTEST-085",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "29a2a02259c7ff583f8e5f8f1317b147f8fd188c7a4e5792a90409a54c093d0b"
+    },
+    {
+      "case_id": "CONFTEST-086",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "trace/cloud-trace-demo-app-opentelemetry/app/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "04e35de5700f35744c2f8589c33dc4d1dddb6d72d5258fa437ad23a8e6b2aa1c"
+    },
+    {
+      "case_id": "CONFTEST-087",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "challenge/labs/bopla_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "baa040e13e146dde751e0f2bff002a5cbbe1830f2511240a3f27a4638c884356"
+    },
+    {
+      "case_id": "CONFTEST-088",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "fastapi/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "922496bd51cf51a7e120bc16736eba15610a48aa231ca986dbad87381ea1366c"
+    },
+    {
+      "case_id": "CONFTEST-089",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d85c8b9069f30c1d1badb7a1e82beac825c7d3818fe071278b2caa61607141aa"
+    },
+    {
+      "case_id": "CONFTEST-090",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/markdown-preview/editor/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0cc80e8a9e1fc02ebc462839c7929deb76d99fa29fcca221d9e941255ae02b85"
+    },
+    {
+      "case_id": "CONFTEST-091",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f409877c2c420ece03e09c7e2fa3df194de0b334432c2ae8417634eade534f48"
+    },
+    {
+      "case_id": "CONFTEST-092",
+      "rule_id": "DF001",
+      "corpus": "example-voting-app",
+      "path": "worker/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "bc94b9cb711e19e3090807c42bc2e97650003f55177921c6245e27c75b405047"
+    },
+    {
+      "case_id": "CONFTEST-093",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-java-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "f470e2b76ba80e906ff7b01ffb3eea5299c468baeda223ba978661088e6b5f58"
+    },
+    {
+      "case_id": "CONFTEST-094",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-landsat/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "67dcbae0b997a63493d9fe1cdcde67363d6d80f528c541679c73388a34835d4d"
+    },
+    {
+      "case_id": "CONFTEST-095",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/recommendationservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b20c6a95adb4bad89cd6f6cbe5847de9bfb80640007b325db06f6fb0bd4721ab"
+    },
+    {
+      "case_id": "CONFTEST-096",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-express-mysql/frontend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "42bf706bc079642db21398aec8b2452ac96876c98c80bb6ed1685c826ea0ffb0"
+    },
+    {
+      "case_id": "CONFTEST-097",
+      "rule_id": "DF001",
+      "corpus": "terragoat",
+      "path": "terraform/aws/resources/Dockerfile",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "sha256": "47e66ed9e4c5b0f94b53131b450c1261ca3426a3c90b288f5bd9df75e0d04442"
+    },
+    {
+      "case_id": "CONFTEST-098",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/adservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a928c58f94d8a3b32f38a2a7a89798e90c3338b13af9fccf7c6a4254abbf7204"
+    },
+    {
+      "case_id": "CONFTEST-099",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "b31f3800b62fe495240a75168344ae2a0f22b7b7e326f707a8f285cb941b9fa2"
+    },
+    {
+      "case_id": "CONFTEST-100",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "318405a94e8fe1af0e73ed9fe2b67fbf9f4de0cfb1959f469d67bedd4a21fb4d"
+    },
+    {
+      "case_id": "CONFTEST-101",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/mysql/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c5da8bee426f94f5b7d7ab153d32c56efb933f32bd5157cea414b09e596e6e97"
+    },
+    {
+      "case_id": "CONFTEST-102",
+      "rule_id": "DF001",
+      "corpus": "juice-shop",
+      "path": "test/smoke/Dockerfile",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c39b1ac30582c3a5d3b49af856ad29c173296ffa4ddf844715f34589335d3ceb"
+    },
+    {
+      "case_id": "CONFTEST-103",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "memorystore/redis/gke_deployment/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "0cb128818d734058ed270b0dbd9ad5987b686aa64146e2fabbe30b758b409277"
+    },
+    {
+      "case_id": "CONFTEST-104",
+      "rule_id": "DF001",
+      "corpus": "example-voting-app",
+      "path": "seed-data/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "603bdbd8b0f7ea57c796add3a425b8066a84943f5572b1400195e407723a4e97"
+    },
+    {
+      "case_id": "CONFTEST-105",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/productcatalogservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "cd1824f86886d5a2f0a1f39ad3fadf1d1227b3458f5fc92f731d67db365b2257"
+    },
+    {
+      "case_id": "CONFTEST-106",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "wasmedge-mysql-nginx/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "f7cf9004f228dd0fc1a8c89750cc6604c06ca0423115fc7ee9a17afcd5b97c26"
+    },
+    {
+      "case_id": "CONFTEST-107",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7d74dbcd30fad8c8da51640153e02a70eb5f365daca07b8bc8ae27161e1bce28"
+    },
+    {
+      "case_id": "CONFTEST-108",
+      "rule_id": "DF001",
+      "corpus": "example-voting-app",
+      "path": "vote/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "5029d1a8d3336bb2b920ca11c4ed9fd796916f93fe7e141af52b116cf09ad3d1"
+    },
+    {
+      "case_id": "CONFTEST-109",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/helloworld/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "d595b752387d488bba7f45dd00391cdee3255116ac6fc5c62c5f3431d569f4a3"
+    },
+    {
+      "case_id": "CONFTEST-110",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gemma/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "71b453e924d4255b64e70d1b7c9df8277cce9a2e87616bb6231f07bd91998243"
+    },
+    {
+      "case_id": "CONFTEST-111",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "eventarc/audit-storage/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "10eb3d19fbfcebfd2e5b0ab7084a23b35d984435948c1d9a85f4bcb74c8edd1f"
+    },
+    {
+      "case_id": "CONFTEST-112",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "909b2de24d19c0d825739687020270102b440e790431fda8a1823fb7d89d29a3"
+    },
+    {
+      "case_id": "CONFTEST-113",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/custom-containers/ubuntu/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "3d84d49c518c44a9977a6b2a6a68ee4303f86d84433b52db8d2fc905093ee4bd"
+    },
+    {
+      "case_id": "CONFTEST-114",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-rust-postgres/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "7e838c8e76ead2f4caa0ebd951347d73163875853d70c5044ec342c93d65d212"
+    },
+    {
+      "case_id": "CONFTEST-115",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "fd19117252d2619bc9e4843658e46a7b51d9faeba16762bbed2408e8d583c603"
+    },
+    {
+      "case_id": "CONFTEST-116",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "composer/blog/gcp-tech-blog/unit-test-dags-cloud-build/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "c694eeae992c862b7551ff7540e7b858bec137d7029c71515a381103d690f447"
+    },
+    {
+      "case_id": "CONFTEST-117",
+      "rule_id": "DF001",
+      "corpus": "WebGoat",
+      "path": "Dockerfile_desktop",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "044251c6fc942f170f5f6dd405d7d55923d52f402437ee4d6ace159e4ef1d32e"
+    },
+    {
+      "case_id": "CONFTEST-118",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "flask-redis/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "71b85e49475d73664fbf56edadbd9cab7fbb38abb72f478460ceb2311bc010ee"
+    },
+    {
+      "case_id": "CONFTEST-119",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/snippets/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "7f68b5389feb02f15a30cb34c52f6b727b38627de9db50f6f0c872a8dfd35f48"
+    },
+    {
+      "case_id": "CONFTEST-120",
+      "rule_id": "DF001",
+      "corpus": "example-voting-app",
+      "path": "result/Dockerfile",
+      "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+      "sha256": "53afde4c1b066e9f63202921b8028582ce02ab0b3afd9a6fbc51c315ee6d79cf"
+    },
+    {
+      "case_id": "CONFTEST-121",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/xxe_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "90d7901709a3775987f01a293041812363493d9d49b5b2e3f458d9c87db48ec5"
+    },
+    {
+      "case_id": "CONFTEST-122",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "53d32dd10ba3394357b50f47bb3d2d846819df67e986f18592611da961803b1b"
+    },
+    {
+      "case_id": "CONFTEST-123",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "angular/angular/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "18daef3510135009b9c01f5bbf5b78e2f747cd378ca9e634bec4d4fa18a743d6"
+    },
+    {
+      "case_id": "CONFTEST-124",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "challenge/labs/business_logic_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f346a6cad0059391c1ae3f2c443399a68afb062e427600bfa415dda2d917aac1"
+    },
+    {
+      "case_id": "CONFTEST-125",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "117a70734bb10ffd86815fdac0bf61b5fad62ceb7157940755b7a2bc7c9148f8"
+    },
+    {
+      "case_id": "CONFTEST-126",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/pytorch-minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "510dd7de1394afe2b226b5d30133fadc47c5e304681b5f364052876cca7905ae"
+    },
+    {
+      "case_id": "CONFTEST-127",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "run/mcp-server/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "515b2dc1d5643211bfc9f04688dccca5297ef5f18dc24512a9b8284e5fbfd506"
+    },
+    {
+      "case_id": "CONFTEST-128",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sensitive_data_exposure/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "b9403d0bf579c7afcbf9d1b68876c425138b191938560e15ef02e5f0f147741d"
+    },
+    {
+      "case_id": "CONFTEST-129",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/command_injection_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "37f705940715dac4d2a8209f030a92a98fbb3dc6283f78c458a8e45eade7b58e"
+    },
+    {
+      "case_id": "CONFTEST-130",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "vuejs/vuejs/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "b7ea3c36f3499183b7d739b2f58f4bc3fe86a6063c7bfaa5b283db3855b07a57"
+    },
+    {
+      "case_id": "CONFTEST-131",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "cloud-sql/sql-server/sqlalchemy/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "80878f41c772dbb863701c631dec7d65265d744ab8f613932ebf5d1ba07b2a87"
+    },
+    {
+      "case_id": "CONFTEST-132",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "spring-postgres/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "a3637c36e11bdc93b5e5ebd2f58e1bffa7cad6593847a7e9a7a7c7d3dcd5f5bd"
+    },
+    {
+      "case_id": "CONFTEST-133",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "react-express-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "9c093a7b508c8fa03a61f94700f60521ca5ed3a0075dd540f1a1360c91c7c80e"
+    },
+    {
+      "case_id": "CONFTEST-134",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insufficient_logging_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "01e9a146b5bd955341d09055e30e52f20ec5b4a37d189b1565152b1ab02bf9ad"
+    },
+    {
+      "case_id": "CONFTEST-135",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "alm/ui-examples/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "538341d813777737562cd96924e70f0d855ea265f98233b22baab197a991f22d"
+    },
+    {
+      "case_id": "CONFTEST-136",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/getting-started/Dockerfile.custom",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "ba6b9f61bc4b1871c572c5fcffa20ae6d7c084cd6d3ebaa0e57ae0ab65f18146"
+    },
+    {
+      "case_id": "CONFTEST-137",
+      "rule_id": "DF001",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/Dockerfile",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "285e4ae2ae97bbfe74fc69fc9cf2131e65881cf4f3869d170ddc858be0960606"
+    },
+    {
+      "case_id": "CONFTEST-138",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2b0a947d629b90bf9d978473c087c04c727b05994cd503e56114a44215cbdfc3"
+    },
+    {
+      "case_id": "CONFTEST-139",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-golang/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "1dc8c69c60a872adfe269f6ee442668c2ba52e00f3e3051c9ad9dcf68d52dc0e"
+    },
+    {
+      "case_id": "CONFTEST-140",
+      "rule_id": "DF001",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sde/Dockerfile",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "55f786becb0dd7ea3e3bf22abeb24611153def4933a1f57d9461ad38031bf2d6"
+    },
+    {
+      "case_id": "CONFTEST-141",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc-transcoding/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "4cdd18cdb27463f61d0f9596c00816294ad99c20871bb3f203abbfc08e63f249"
+    },
+    {
+      "case_id": "CONFTEST-142",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "endpoints/bookstore-grpc/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "b92121bcb037eb8c323b39415338d89fb48b32f31abb9888a5b5133dfd1531e8"
+    },
+    {
+      "case_id": "CONFTEST-143",
+      "rule_id": "DF001",
+      "corpus": "python-docs-samples",
+      "path": "dataflow/gpu-examples/tensorflow-minimal/Dockerfile",
+      "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+      "sha256": "6679daaf5c92b4f376857bb371161a4e1046acc8600a05483ae915eed32aff58"
+    },
+    {
+      "case_id": "CONFTEST-144",
+      "rule_id": "DF001",
+      "corpus": "awesome-compose",
+      "path": "nginx-aspnet-mysql/backend/Dockerfile",
+      "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+      "sha256": "88d70365929dde54a77533ecbe6a5a269f8b73b5d4f42a1efaca40f2a8a65866"
+    }
+  ]
+}

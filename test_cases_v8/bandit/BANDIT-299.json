@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-299",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 59,
+  "vulnerable_code": "# Copyright 2016 Google LLC.\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport logging\n\nfrom flask import Flask\nimport numpy as np\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef calculate():\n    \"\"\"Performs a dot product on predefined arrays.\n\n    Returns:\n        Returns a formatted message containing the dot product result of\n        two predefined arrays.\n    \"\"\"\n    return_str = \"\"\n    x = np.array([[1, 2], [3, 4]])\n    y = np.array([[5, 6], [7, 8]])\n\n    return_str += f\"x: {str(x)} , y: {str(y)}<br />\"\n\n    # Multiply matrices\n    return_str += f\"x dot y : {str(np.dot(x, y))}\"\n    return return_str\n\n\n@app.errorhandler(500)\ndef server_error(e):\n    \"\"\"Serves a formatted message on-error.\n\n    Returns:\n        The error message and a code 500 status.\n    \"\"\"\n    logging.exception(\"An error occurred during a request.\")\n    return (\n        f\"An internal error occurred: <pre>{e}</pre><br>See logs for full stacktrace.\",\n        500,\n    )\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally. Gunicorn is used to run the\n    # application on Google App Engine. See entrypoint in app.yaml.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/numpy/main.py",
+    "license": "Apache-2.0"
+  }
+}

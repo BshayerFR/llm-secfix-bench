@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-248",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 62,
+  "vulnerable_code": "# Copyright 2021 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nimport pathlib\nimport random\n\nfrom google.cloud import bigquery\nimport pytest\n\nfrom . import append_rows_pending\n\nDIR = pathlib.Path(__file__).parent\n\n\nregions = [\"US\", \"non-US\"]\n\n\n@pytest.fixture(params=regions)\ndef sample_data_table(\n    request: pytest.FixtureRequest,\n    bigquery_client: bigquery.Client,\n    project_id: str,\n    dataset_id: str,\n    dataset_id_non_us: str,\n) -> str:\n    dataset = dataset_id\n    if request.param != \"US\":\n        dataset = dataset_id_non_us\n    schema = bigquery_client.schema_from_json(str(DIR / \"customer_record_schema.json\"))\n    table_id = f\"append_rows_proto2_{random.randrange(10000)}\"\n    full_table_id = f\"{project_id}.{dataset}.{table_id}\"\n    table = bigquery.Table(full_table_id, schema=schema)\n    table = bigquery_client.create_table(table, exists_ok=True)\n    yield full_table_id\n    bigquery_client.delete_table(table, not_found_ok=True)\n\n\ndef test_append_rows_pending(\n    capsys: pytest.CaptureFixture,\n    bigquery_client: bigquery.Client,\n    sample_data_table: str,\n) -> None:\n    project_id, dataset_id, table_id = sample_data_table.split(\".\")\n    append_rows_pending.append_rows_pending(\n        project_id=project_id, dataset_id=dataset_id, table_id=table_id\n    )\n    out, _ = capsys.readouterr()\n    assert \"have been committed\" in out\n\n    rows = bigquery_client.query(\n        f\"SELECT * FROM `{project_id}.{dataset_id}.{table_id}`\"\n    ).result()\n    row_items = [\n        # Convert to sorted tuple of items to more easily search for expected rows.\n        tuple(sorted(row.items()))\n        for row in rows\n    ]\n\n    assert ((\"customer_name\", \"Alice\"), (\"row_num\", 1)) in row_items\n    assert ((\"customer_name\", \"Bob\"), (\"row_num\", 2)) in row_items\n    assert ((\"customer_name\", \"Charles\"), (\"row_num\", 3)) in row_items\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery_storage/snippets/append_rows_pending_test.py",
+    "license": "Apache-2.0"
+  }
+}

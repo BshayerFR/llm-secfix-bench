@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-118",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 43,
+  "vulnerable_code": "# Copyright 2026 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START bigquery_vector_search]\nfrom google.cloud import bigquery\n\n\ndef vector_search(\n    project_id: str,\n    dataset_id: str,\n    table_id: str,\n) -> None:\n    \"\"\"Runs an indexed vector similarity search using a parameterized embedding array.\n\n    Args:\n        project_id: Google Cloud project ID (for example, 'example-project').\n        dataset_id: BigQuery dataset ID containing the embeddings table\n            (for example, 'example_dataset').\n        table_id: BigQuery table ID containing the indexed embedding column\n            (for example, 'example_embeddings').\n    \"\"\"\n    client = bigquery.Client(project=project_id)\n    table_ref = f\"{project_id}.{dataset_id}.{table_id}\"\n    # Pass the query embedding via ArrayQueryParameter and specify fraction_lists_to_search\n    # to control the recall-latency tradeoff across indexed inverted lists.\n    query_embedding = [1.0, 0.5, 0.25, 0.125]\n    job_config = bigquery.QueryJobConfig(\n        query_parameters=[\n            bigquery.ArrayQueryParameter(\"query_embedding\", \"FLOAT64\", query_embedding),\n        ]\n    )\n    sql = f\"\"\"\n        SELECT\n          base.id AS matched_id,\n          distance\n        FROM VECTOR_SEARCH(\n          TABLE `{table_ref}`,\n          'embedding',\n          (SELECT @query_embedding AS query_embedding),\n          query_column_to_search => 'query_embedding',\n          top_k => 3,\n          distance_type => 'COSINE',\n          options => '{{\"fraction_lists_to_search\": 0.05}}'\n        )\n        ORDER BY distance ASC, matched_id ASC;\n    \"\"\"\n\n    print(f\"Running indexed vector similarity search on table: {table_ref}\")\n    query_job = client.query(sql, job_config=job_config)\n    rows = list(query_job.result())\n\n    print(f\"Resource ID: {table_ref}\")\n    print(\"Distance Type: COSINE\")\n    print(f\"Embedding Dimensions: {len(query_embedding)}\")\n    print(f\"Job ID: {query_job.job_id}\")\n    print(f\"Neighbors Returned: {len(rows)}\")\n\n\n# [END bigquery_vector_search]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/vector_search/bigquery_vector_search.py",
+    "license": "Apache-2.0"
+  }
+}

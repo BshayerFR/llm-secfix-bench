@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-290",
+  "scanner": "KICS",
+  "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+  "rule_name": "Missing User Instruction",
+  "rule_description": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user.",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 24,
+  "vulnerable_code": "# -------- build stage --------\nFROM python:3.11-slim-bookworm AS builder\n\nWORKDIR /app\n\n# hadolint ignore=DL3008\nRUN apt-get update \\\n    && apt-get install --no-install-recommends -y \\\n        dnsutils \\\n        libpq-dev \\\n        gcc \\\n        python3-dev \\\n    && apt-get clean \\\n    && rm -rf /var/lib/apt/lists/*\n\nENV PYTHONDONTWRITEBYTECODE=1\nENV PYTHONUNBUFFERED=1\n\nCOPY requirements.txt requirements.txt\n\nRUN pip wheel --no-cache-dir --no-deps -w /wheels -r requirements.txt\n\n# -------- runtime stage --------\nFROM python:3.11-slim-bookworm\n\n# hadolint ignore=DL3008\nRUN apt-get update \\\n    && apt-get install --no-install-recommends -y \\\n        curl \\\n        libpq5 \\\n    && apt-get clean \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nCOPY --from=builder /wheels /wheels\nRUN pip install --no-cache-dir /wheels/* \\\n    && rm -rf /wheels\n\nCOPY . /app/\n\nEXPOSE 8000\n\n# HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \\\n#     CMD curl -f http://localhost:8000/healthz || exit 1\n\nCMD [\"gunicorn\", \"--bind\", \"0.0.0.0:8000\", \"--workers\", \"4\", \"--worker-class\", \"gthread\", \"--threads\", \"4\", \"--timeout\", \"600\", \"pygoat.wsgi\"]\n",
+  "source": {
+    "corpus": "pygoat",
+    "url": "https://github.com/adeyosemanputra/pygoat",
+    "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "path": "Dockerfile",
+    "license": "MIT"
+  }
+}

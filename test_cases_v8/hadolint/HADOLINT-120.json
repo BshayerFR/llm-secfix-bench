@@ -1,0 +1,18 @@
+{
+  "case_id": "HADOLINT-120",
+  "scanner": "Hadolint",
+  "rule_id": "DL1000",
+  "rule_name": "DL1000",
+  "rule_description": "unexpected '#'\nexpecting a new line followed by the next instruction",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 19,
+  "vulnerable_code": "# syntax=docker/dockerfile:1.4\n\nFROM --platform=$BUILDPLATFORM php:8.5-apache as builder\n\nCMD [\"apache2-foreground\"]\n\nFROM builder as dev-envs\n\nRUN <<EOF\napt-get update\napt-get install -y --no-install-recommends git\nEOF\n\nRUN <<EOF\nuseradd -s /bin/bash -m vscode\ngroupadd docker\nusermod -aG docker vscode\nEOF\n# install Docker tools (cli, buildx, compose)\nCOPY --from=gloursdocker/docker / /\n\nCMD [\"apache2-foreground\"]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "apache-php/app/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

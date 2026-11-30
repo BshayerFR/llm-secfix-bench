@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-376",
+  "scanner": "KICS",
+  "rule_id": "fd54f200-402c-4333-a5a4-36ef6709af2f",
+  "rule_name": "Missing User Instruction",
+  "rule_description": "Always set a user in the runtime stage of your Dockerfile. Without it, the container defaults to root, even if earlier build stages define a user.",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 25,
+  "vulnerable_code": "# because of dotnet, we always build on amd64, and target platforms in cli\n# dotnet doesn't support QEMU for building or running. \n# (errors common in arm/v7 32bit) https://github.com/dotnet/dotnet-docker/issues/1537\n# https://hub.docker.com/_/microsoft-dotnet\n# hadolint ignore=DL3029\n# to build for a different platform than your host, use --platform=<platform>\n# for example, if you were on Intel (amd64) and wanted to build for ARM, you would use:\n# docker buildx build --platform \"linux/arm64/v8\" .\n\n# build compiles the program for the builder's local platform\nFROM --platform=${BUILDPLATFORM} mcr.microsoft.com/dotnet/sdk:7.0 AS build\nARG TARGETPLATFORM\nARG TARGETARCH\nARG BUILDPLATFORM\nRUN echo \"I am running on $BUILDPLATFORM, building for $TARGETPLATFORM\"\n\nWORKDIR /source\nCOPY *.csproj .\nRUN dotnet restore -a $TARGETARCH\n\nCOPY . .\nRUN dotnet publish -c release -o /app -a $TARGETARCH --self-contained false --no-restore\n\n# app image\nFROM mcr.microsoft.com/dotnet/runtime:7.0\nWORKDIR /app\nCOPY --from=build /app .\nENTRYPOINT [\"dotnet\", \"Worker.dll\"]\n",
+  "source": {
+    "corpus": "example-voting-app",
+    "url": "https://github.com/dockersamples/example-voting-app",
+    "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4",
+    "path": "worker/Dockerfile",
+    "license": "Apache-2.0"
+  }
+}

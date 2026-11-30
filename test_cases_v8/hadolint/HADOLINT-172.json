@@ -1,0 +1,18 @@
+{
+  "case_id": "HADOLINT-172",
+  "scanner": "Hadolint",
+  "rule_id": "DL1000",
+  "rule_name": "DL1000",
+  "rule_description": "unexpected '#'\nexpecting a new line followed by the next instruction",
+  "language": "dockerfile",
+  "file": "Dockerfile",
+  "line": 33,
+  "vulnerable_code": "# syntax=docker/dockerfile:1.4\nFROM rust:1.100-slim-trixie AS base\n\nENV USER=root\nENV ROCKET_ADDRESS=0.0.0.0\nENV ROCKET_ENV=development\n\nWORKDIR /code\nRUN cargo init\nCOPY Cargo.toml Cargo.lock /code/\nRUN cargo fetch\nCOPY . /code\n\nFROM base AS development\n\nEXPOSE 8000\n\nCMD [ \"cargo\", \"run\", \"--offline\" ]\n\nFROM base AS dev-envs\n\nEXPOSE 8000\nRUN <<EOF\napt-get update\napt-get install -y --no-install-recommends git\nEOF\n\nRUN <<EOF\nuseradd -s /bin/bash -m vscode\ngroupadd docker\nusermod -aG docker vscode\nEOF\n# install Docker tools (cli, buildx, compose)\nCOPY --from=gloursdocker/docker / /\nCMD [ \"cargo\", \"run\", \"--offline\" ]\n\nFROM base AS builder\n\nRUN cargo build --release --offline\n\nFROM debian:trixie-slim\n\nENV ROCKET_ENV=production\n\nEXPOSE 8000\n\nCOPY --from=builder /code/target/release/react-rust-postgres /react-rust-postgres\n\nCMD [ \"/react-rust-postgres\" ]\n",
+  "source": {
+    "corpus": "awesome-compose",
+    "url": "https://github.com/docker/awesome-compose",
+    "commit": "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959",
+    "path": "react-rust-postgres/backend/Dockerfile",
+    "license": "CC0, see LICENSE"
+  }
+}

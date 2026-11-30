@@ -1,0 +1,18 @@
+{
+  "case_id": "BEARER-228",
+  "scanner": "Bearer",
+  "rule_id": "javascript_lang_hardcoded_secret",
+  "rule_name": "Usage of hard-coded secret",
+  "rule_description": "## Description\n\nStoring secrets directly in your code is a security risk. Instead, opt for environment variables or a secret management system to safeguard your secrets.\n\n## Remediations\n\n- **Do not** store plaintext secrets in your code. This exposes sensitive information to unnecessary risk.\n  ```javascript\n    passport.use(new OAuth2Strategy({\n        authorizationURL: 'https://www.example.com/oauth2/authorize',\n        tokenURL: 'https://www.example.com/oauth2/token',\n        clientID: 'my-id-123',\n        clientSecret: 'shh-my-secret',\n        callbackURL: 'http://localhost:3000/auth/example/callback'\n      },\n      function(accessToken, refreshToken, profile, cb) {\n        User.findOrCreate({ exampleId: profile.id }, function (err, user) {\n          return cb(err, user);\n        });\n      }\n    ));\n  ```\n- **Do** use environment variables to store sensitive information such as secrets. This method keeps credentials out of your codebase and makes them easier to manage securely.\n- **Do** consider implementing a key-management system to securely handle secrets and other sensitive information. This approach provides enhanced security measures for managing and accessing credentials.\n\n## References\n\n- [OWASP hardcoded passwords](https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password)\n- [Google Cloud Key Management Service](https://cloud.google.com/kms/docs)\n- [AWS Key Management Service](https://aws.amazon.com/kms/)",
+  "language": "javascript",
+  "file": "app.js",
+  "line": 10,
+  "vulnerable_code": "$(document).ready(function () {\n    login('Jerry');\n})\n\nfunction login(user) {\n    $.ajax({\n        type: 'POST',\n        url: 'JWT/refresh/login',\n        contentType: \"application/json\",\n        data: JSON.stringify({user: user, password: \"bm5nhSkxCXZkKRy4\"})\n    }).success(\n        function (response) {\n            localStorage.setItem('access_token', response['access_token']);\n            localStorage.setItem('refresh_token', response['refresh_token']);\n        }\n    )\n}\n\n//Dev comment: Pass token as header as we had an issue with tokens ending up in the access_log\nwebgoat.customjs.addBearerToken = function () {\n    var headers_to_set = {};\n    headers_to_set['Authorization'] = 'Bearer ' + localStorage.getItem('access_token');\n    return headers_to_set;\n}\n\n//Dev comment: Temporarily disabled from page we need to work out the refresh token flow but for now we can go live with the checkout page\nfunction newToken() {\n    localStorage.getItem('refreshToken');\n    $.ajax({\n        headers: {\n            'Authorization': 'Bearer ' + localStorage.getItem('access_token')\n        },\n        type: 'POST',\n        url: 'JWT/refresh/newToken',\n        data: JSON.stringify({refresh_token: localStorage.getItem('refresh_token')})\n    }).success(\n        function () {\n            localStorage.setItem('access_token', apiToken);\n            localStorage.setItem('refresh_token', refreshToken);\n        }\n    )\n}\n",
+  "source": {
+    "corpus": "WebGoat",
+    "url": "https://github.com/WebGoat/WebGoat",
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "path": "src/main/resources/lessons/jwt/js/jwt-refresh.js",
+    "license": "GPL-2.0-or-later"
+  }
+}

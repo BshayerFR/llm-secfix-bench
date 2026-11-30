@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-114",
+  "scanner": "Bandit",
+  "rule_id": "B113",
+  "rule_name": "request_without_timeout",
+  "rule_description": "Call to requests without timeout",
+  "language": "python",
+  "file": "app.py",
+  "line": 26,
+  "vulnerable_code": "# Copyright 2018 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the 'License');\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an 'AS IS' BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START functions_http_system_test]\nimport os\nimport uuid\n\nimport requests\n\n\ndef test_no_args():\n    BASE_URL = os.getenv(\"BASE_URL\")\n    assert BASE_URL is not None\n\n    res = requests.get(f\"{BASE_URL}/hello_http\")\n    assert res.text == \"Hello, World!\"\n\n\ndef test_args():\n    BASE_URL = os.getenv(\"BASE_URL\")\n    assert BASE_URL is not None\n\n    name = str(uuid.uuid4())\n    res = requests.post(f\"{BASE_URL}/hello_http\", json={\"name\": name})\n    assert res.text == f\"Hello, {name}!\"\n\n\n# [END functions_http_system_test]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "functions/helloworld/sample_http_test_system.py",
+    "license": "Apache-2.0"
+  }
+}

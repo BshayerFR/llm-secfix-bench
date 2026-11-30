@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-156",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 20,
+  "vulnerable_code": "#!/usr/bin/env python3\n\nimport os\nimport sqlite3\n\n\ndef db_init_users():\n\n    users = [\n        ('admin', 'SuperSecret'),\n        ('elliot', '123123123'),\n        ('tim', '12345678')\n    ]\n\n    conn = sqlite3.connect('db_users.sqlite')\n    c = conn.cursor()\n    c.execute(\"CREATE TABLE users (username text, password text, failures int, mfa_enabled int, mfa_secret text)\")\n\n    for u,p in users:\n        c.execute(\"INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')\" %(u, p, 0, 0, ''))\n\n    conn.commit()\n    conn.close()\n\n\ndef db_init_posts():\n\n    conn = sqlite3.connect('db_posts.sqlite')\n    c = conn.cursor()\n    c.execute(\"CREATE TABLE posts (date date, username text, text text)\")\n\n    conn.commit()\n    conn.close()\n\n\nif __name__ == '__main__':\n\n    try:\n        os.remove('db_users.sqlite')\n    except FileNotFoundError:\n        pass\n\n    try:\n        os.remove('db_posts.sqlite')\n    except FileNotFoundError:\n        pass\n\n    db_init_users()\n    db_init_posts()\n",
+  "source": {
+    "corpus": "vulpy",
+    "url": "https://github.com/fportantier/vulpy",
+    "commit": "5249cc8b05a1c37f6b2f757b1cf16a509c327122",
+    "path": "bad/db_init.py",
+    "license": "MIT"
+  }
+}

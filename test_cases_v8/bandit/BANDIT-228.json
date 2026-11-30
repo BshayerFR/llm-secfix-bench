@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-228",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 51,
+  "vulnerable_code": "# Copyright 2026 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START bigquery_query_manifest_external_table]\nfrom google.cloud import bigquery\n\n\ndef query_manifest_external_table(\n    project_id: str,\n    dataset_id: str,\n    table_id: str,\n    manifest_uri: str,\n) -> None:\n    \"\"\"Configures a newline-delimited manifest on an external table and queries it.\n\n    Args:\n        project_id: Google Cloud project ID (for example, 'example-project').\n        dataset_id: BigQuery dataset ID containing the external table\n            (for example, 'example_dataset').\n        table_id: BigQuery external table ID\n            (for example, 'example_manifest_table').\n        manifest_uri: Cloud Storage URI of the newline-delimited manifest file\n            (for example, 'gs://example-bucket/manifests/symlink.manifest').\n    \"\"\"\n    client = bigquery.Client(project=project_id)\n    table_ref = f\"{project_id}.{dataset_id}.{table_id}\"\n\n    # Setting FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST tells BigQuery to treat each line\n    # in manifest_uri as a Cloud Storage data file URI rather than reading the manifest as CSV data.\n    external_config = bigquery.ExternalConfig(\"CSV\")\n    external_config.source_uris = [manifest_uri]\n    external_config.file_set_spec_type = (\n        \"FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST\"\n    )\n\n    table = bigquery.Table(table_ref)\n    table.external_data_configuration = external_config\n\n    query = (\n        \"SELECT id, label, score \" f\"FROM `{table_ref}` \" \"ORDER BY id ASC \" \"LIMIT 10\"\n    )\n\n    print(f\"Configuring manifest URI and querying external table: {table_ref}\")\n    client.update_table(table, [\"external_data_configuration\"])\n    query_job = client.query(query)\n    rows = list(query_job.result())\n\n    print(f\"Resource ID: {table_ref}\")\n    print(f\"Job ID: {query_job.job_id}\")\n    print(f\"Manifest URI: {manifest_uri}\")\n    print(f\"Rows Returned: {len(rows)}\")\n\n\n# [END bigquery_query_manifest_external_table]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/biglake/bigquery_query_manifest_external_table.py",
+    "license": "Apache-2.0"
+  }
+}

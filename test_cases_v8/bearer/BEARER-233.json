@@ -1,0 +1,18 @@
+{
+  "case_id": "BEARER-233",
+  "scanner": "Bearer",
+  "rule_id": "javascript_lang_hardcoded_secret",
+  "rule_name": "Usage of hard-coded secret",
+  "rule_description": "## Description\n\nStoring secrets directly in your code is a security risk. Instead, opt for environment variables or a secret management system to safeguard your secrets.\n\n## Remediations\n\n- **Do not** store plaintext secrets in your code. This exposes sensitive information to unnecessary risk.\n  ```javascript\n    passport.use(new OAuth2Strategy({\n        authorizationURL: 'https://www.example.com/oauth2/authorize',\n        tokenURL: 'https://www.example.com/oauth2/token',\n        clientID: 'my-id-123',\n        clientSecret: 'shh-my-secret',\n        callbackURL: 'http://localhost:3000/auth/example/callback'\n      },\n      function(accessToken, refreshToken, profile, cb) {\n        User.findOrCreate({ exampleId: profile.id }, function (err, user) {\n          return cb(err, user);\n        });\n      }\n    ));\n  ```\n- **Do** use environment variables to store sensitive information such as secrets. This method keeps credentials out of your codebase and makes them easier to manage securely.\n- **Do** consider implementing a key-management system to securely handle secrets and other sensitive information. This approach provides enhanced security measures for managing and accessing credentials.\n\n## References\n\n- [OWASP hardcoded passwords](https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password)\n- [Google Cloud Key Management Service](https://cloud.google.com/kms/docs)\n- [AWS Key Management Service](https://aws.amazon.com/kms/)",
+  "language": "typescript",
+  "file": "app.ts",
+  "line": 6,
+  "vulnerable_code": "describe('/#/basket', () => {\n  describe('as wurstbrot', () => {\n    beforeEach(() => {\n      cy.login({\n        email: 'wurstbrot',\n        password: 'EinBelegtesBrotMitSchinkenSCHINKEN!',\n        totpSecret: 'IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH'\n      })\n    })\n\n    it('should show an success message for 2fa enabled accounts', () => {\n      cy.visit('/#/privacy-security/two-factor-authentication')\n    })\n  })\n\n  describe('as amy', () => {\n    beforeEach(() => {\n      cy.login({\n        email: 'amy',\n        password: 'K1f.....................'\n      })\n    })\n\n    it('should be possible to setup 2fa for a account without 2fa enabled', async () => {\n      cy.visit('/#/privacy-security/two-factor-authentication')\n\n      cy.get('#initialToken')\n        .should('have.attr', 'data-test-totp-secret')\n        .then(($val) => {\n          // console.log($val);\n          cy.get('#currentPasswordSetup').type('K1f.....................')\n\n          cy.task<string>('GenerateAuthenticator', $val).then((secret: string) => {\n            cy.get('#initialToken').type(secret)\n            cy.get('#setupTwoFactorAuth').click()\n\n            cy.get('#currentPasswordDisable').type('K1f.....................')\n            cy.get('#disableTwoFactorAuth').click()\n          })\n        })\n      cy.get('.mat-snack-bar-container').should(\n        'contain',\n        'Two-Factor Authentication has been removed.'\n      )\n    })\n  })\n})\n",
+  "source": {
+    "corpus": "juice-shop",
+    "url": "https://github.com/juice-shop/juice-shop",
+    "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+    "path": "test/cypress/e2e/totpSetup.spec.ts",
+    "license": "MIT"
+  }
+}

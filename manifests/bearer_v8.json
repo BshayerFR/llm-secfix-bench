@@ -1,0 +1,1965 @@
+{
+  "seed": 42,
+  "max_lines": 400,
+  "per_rule_cap": 100000,
+  "corpora": {
+    "juice-shop": {
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT"
+    },
+    "WebGoat": {
+      "url": "https://github.com/WebGoat/WebGoat",
+      "license": "GPL-2.0-or-later"
+    },
+    "microservices-demo": {
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0"
+    },
+    "pygoat": {
+      "url": "https://github.com/adeyosemanputra/pygoat",
+      "license": "MIT"
+    },
+    "terragoat": {
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0"
+    },
+    "vulpy": {
+      "url": "https://github.com/fportantier/vulpy",
+      "license": "MIT"
+    },
+    "VAmPI": {
+      "url": "https://github.com/erev0s/VAmPI",
+      "license": "MIT"
+    },
+    "dvpwa": {
+      "url": "https://github.com/anxolerd/dvpwa",
+      "license": "MIT-style, see LICENSE"
+    },
+    "awesome-compose": {
+      "url": "https://github.com/docker/awesome-compose",
+      "license": "CC0, see LICENSE"
+    },
+    "example-voting-app": {
+      "url": "https://github.com/dockersamples/example-voting-app",
+      "license": "Apache-2.0"
+    },
+    "python-docs-samples": {
+      "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+      "license": "Apache-2.0"
+    }
+  },
+  "scanners": {
+    "bearer": {
+      "version": "bearer version 2.1.3, build 668f5df05042088125d83d197252b5a8e78422df",
+      "files_staged": 1388,
+      "candidates": 495,
+      "selected": 237,
+      "distinct_rules": 53,
+      "corpus_commits": {
+        "juice-shop": "bbcf269708853b5b0456566e66f812e9104117cc",
+        "WebGoat": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+        "microservices-demo": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+        "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+        "terragoat": "729f8da62c6a85ce4af5ad3d123de97776d954c4"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "BEARER-001",
+      "rule_id": "javascript_express_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "lib/insecurity.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "675ad73e500a6b5fbeb31cf8e555e8b8e5829ad7b2958bf2f9e7db85a5736d52"
+    },
+    {
+      "case_id": "BEARER-002",
+      "rule_id": "javascript_lang_weak_hash_md5",
+      "corpus": "juice-shop",
+      "path": "lib/insecurity.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "618f705004577584821e5b12e1f04e05353f272137b991514c58a0d9d49bb3c0"
+    },
+    {
+      "case_id": "BEARER-003",
+      "rule_id": "python_django_debug_mode_enabled",
+      "corpus": "pygoat",
+      "path": "pygoat/settings.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "07e8c04b2ec4a3cfde3d943b8c4238f28a3721758b5616ee79c60e8bbd680dd6"
+    },
+    {
+      "case_id": "BEARER-004",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "09ef01293ebbe10b92d6a14f635a229f69063c50b6bdccc50fa4351887dc2669"
+    },
+    {
+      "case_id": "BEARER-005",
+      "rule_id": "javascript_lang_manual_html_sanitization",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/redirectChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "62d8e8838e5839b6bf36e71e9ab3d81d67f12da9684c899aa2ed6d8ccaeb82df"
+    },
+    {
+      "case_id": "BEARER-006",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_4.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e981d9b213f443d97825d9e696c00371345d0b2c1513dc9f195beaa0f5338357"
+    },
+    {
+      "case_id": "BEARER-007",
+      "rule_id": "go_lang_permissive_regex_validation",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/shippingservice_test.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "d57ee77cfa2b032f732ef0e33b24e3367e7913c9790f580e7db37e972fca24aa"
+    },
+    {
+      "case_id": "BEARER-008",
+      "rule_id": "javascript_lang_session",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/login/login.component.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "93ffe6abdbc2658cd1d5b5ebcbbdd73f6a3595a4ee5f5b8f14d30c85e0ee8d30"
+    },
+    {
+      "case_id": "BEARER-009",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/insecurelogin/InsecureLoginTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "a89fb7900ee75ff87e83bba608b693f5b0daeabc2de97b93a2c4272f2090a475"
+    },
+    {
+      "case_id": "BEARER-010",
+      "rule_id": "python_lang_weak_hash_md5",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "a0a6ad555e40ae990327d341af7962719a4b6763dc8d44e011ab545eb35141bf"
+    },
+    {
+      "case_id": "BEARER-011",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "microservices-demo",
+      "path": "src/adservice/src/main/java/hipstershop/AdService.java",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7bc258ff716539fbe277c990eae798212673958ddb00cbc19ceea4356a10ce6a"
+    },
+    {
+      "case_id": "BEARER-012",
+      "rule_id": "python_django_cookies",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "acf63cd91baaf65e54ed4c0e3e5efa8a73ae375fdb2b44e13c1565f5f08fb266"
+    },
+    {
+      "case_id": "BEARER-013",
+      "rule_id": "javascript_lang_non_literal_fs_filename",
+      "corpus": "juice-shop",
+      "path": "lib/antiCheat.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "dcc9ffcc262a81d7e6e1df7cb3d56a77640eee30e46104437276c2fddd5acda2"
+    },
+    {
+      "case_id": "BEARER-014",
+      "rule_id": "javascript_lang_http_url_using_user_input",
+      "corpus": "juice-shop",
+      "path": "routes/profileImageUrlUpload.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "52ffb504d42dc97d841aabdc2e8e15d078b51a4e85fd9f2f207de4a002581083"
+    },
+    {
+      "case_id": "BEARER-015",
+      "rule_id": "javascript_express_path_traversal",
+      "corpus": "juice-shop",
+      "path": "routes/keyServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "003c150555a7206954daa57b0b19424053340b834d8391584b4ce66903782a7b"
+    },
+    {
+      "case_id": "BEARER-016",
+      "rule_id": "java_lang_weak_hash_md5",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "8f1e333ce811e948cdc168bb63ab7ead11cc7c527e9d0bc8d81511e683698dc2"
+    },
+    {
+      "case_id": "BEARER-017",
+      "rule_id": "javascript_lang_dangerous_insert_html",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/modernizr.min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "cd43bf3fb8145c8497905f72795a98e790639c3bc2871013d426c16f7feab349"
+    },
+    {
+      "case_id": "BEARER-018",
+      "rule_id": "java_lang_jwt_verification_bypass",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f296489bed6af5e7a1167640c656c0b85badfe677aa8689ff47530f47684e7b6"
+    },
+    {
+      "case_id": "BEARER-019",
+      "rule_id": "javascript_express_jwt_not_revoked",
+      "corpus": "juice-shop",
+      "path": "lib/insecurity.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "378b391eb44a6466461f8c6934917de46e8299df4842468ab2d5708b5d5587f8"
+    },
+    {
+      "case_id": "BEARER-020",
+      "rule_id": "javascript_express_helmet_missing",
+      "corpus": "juice-shop",
+      "path": "test/api/helpers/auth.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a55844c0abb00c6fc93de8f9f328db9f989ea6f13abb3798432ad0032083f94f"
+    },
+    {
+      "case_id": "BEARER-021",
+      "rule_id": "javascript_lang_weak_hash_sha1",
+      "corpus": "juice-shop",
+      "path": "lib/utils.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f1d051340329d1e9d54f9bc6c55e576d72e80a326e75187c84f6e632a69fcc26"
+    },
+    {
+      "case_id": "BEARER-022",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f73c229408c41312e80cd4c8c3195859512314c6296ea83da7fe9c03087c0806"
+    },
+    {
+      "case_id": "BEARER-023",
+      "rule_id": "javascript_lang_path_traversal",
+      "corpus": "juice-shop",
+      "path": "routes/fileServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c44e9e306ea357c26af5f9caa8fa42b0dc69f6bb18b3663166421980971e7e8a"
+    },
+    {
+      "case_id": "BEARER-024",
+      "rule_id": "javascript_express_server_side_request_forgery",
+      "corpus": "juice-shop",
+      "path": "routes/profileImageUrlUpload.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e326ac9f51d7035db114bbaaeb7080491aa95349c2843b6a5aebb2e337e1cbae"
+    },
+    {
+      "case_id": "BEARER-025",
+      "rule_id": "java_lang_cookie_missing_secure",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/csrf/CSRFFeedbackTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "bd0ad310f7288e6f66d0b55063a69c4919703fa5b656feae51989ba43a236980"
+    },
+    {
+      "case_id": "BEARER-026",
+      "rule_id": "python_lang_exception",
+      "corpus": "pygoat",
+      "path": "challenge/labs/security_headers_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "d6c09a15fe02b87a89bc39ed7ff811a107d597ea6f3af5021166d7bec16cb8bc"
+    },
+    {
+      "case_id": "BEARER-027",
+      "rule_id": "javascript_lang_dynamic_regex",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/libs/polyglot.min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "760332ebfcfd6d481a7a2840cf11f4a76a3d639fa86ed59ab4f803570ba925fc"
+    },
+    {
+      "case_id": "BEARER-028",
+      "rule_id": "javascript_express_external_file_upload",
+      "corpus": "juice-shop",
+      "path": "routes/keyServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "08716959d759ad8f2747e4e0e6c4eb5202d491f57b256073cd2e0ada00ad7817"
+    },
+    {
+      "case_id": "BEARER-029",
+      "rule_id": "javascript_lang_eval_user_input",
+      "corpus": "juice-shop",
+      "path": "routes/b2bOrder.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6030860a0811149084c6480acc58b9df39e91a7a9b426b5411e2576855b1419b"
+    },
+    {
+      "case_id": "BEARER-030",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/nftMint.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "06895d3d51d9b665a38e02cf9fb5e84ffd8763d4cc97addc9622b963318702ba"
+    },
+    {
+      "case_id": "BEARER-031",
+      "rule_id": "javascript_express_open_redirect",
+      "corpus": "juice-shop",
+      "path": "routes/redirect.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7e0dc52c381541eea3393628c3fc43ce86857a8233b528ccc3751c03664e9ac8"
+    },
+    {
+      "case_id": "BEARER-032",
+      "rule_id": "java_lang_crlf_injection",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/webwolf/requests/LandingPage.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f34735e1ebefe3bf93c5efbd769e124728999e1648d32c1af7ba9d6c6da95edd"
+    },
+    {
+      "case_id": "BEARER-033",
+      "rule_id": "java_lang_path_using_user_input",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "52fbc835603e6e683c88bd537cfc3c97781745d2d012d6d800d1df23d780caa8"
+    },
+    {
+      "case_id": "BEARER-034",
+      "rule_id": "javascript_express_cross_site_scripting",
+      "corpus": "juice-shop",
+      "path": "routes/userProfile.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "63b9bec220777ff96db55d6e9305e244a4a8cafc42cddbaa36b669d812f9bf9c"
+    },
+    {
+      "case_id": "BEARER-035",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/webauthn/SecurityKeyCeremonyEndpoints.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "be27a54e1a4138257620daa97f27d1d53dc7f3ad3d7d03601327ca999c28ad53"
+    },
+    {
+      "case_id": "BEARER-036",
+      "rule_id": "javascript_lang_logger",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/faucet/faucet.component.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b437041a6ddfee446b6383cb9b0ede1bb6b969d610c76764339fc358f07e55ab"
+    },
+    {
+      "case_id": "BEARER-037",
+      "rule_id": "python_django_cookie_missing_http_only",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "1861ddb53b00f2e78a7b4c42e39ef388f99642e3daeb09f55c578dfd24d7450f"
+    },
+    {
+      "case_id": "BEARER-038",
+      "rule_id": "python_lang_weak_hash_sha1",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "90a2d095c811e1b182a5653be2c30b7b6e90d7efda21fe1dc3fa9efb35752d02"
+    },
+    {
+      "case_id": "BEARER-039",
+      "rule_id": "go_gosec_injection_ssrf_injection",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/packaging_info.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "b1e4a42f19ecc9c36d786870d1f401edfd7b8680dd632fbe41e1ab3b8c946503"
+    },
+    {
+      "case_id": "BEARER-040",
+      "rule_id": "python_django_cookie_missing_secure",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "2ae885f00d02ec93e043cea41c2e9f674fedd9f062c586199cc6454ef1a2a361"
+    },
+    {
+      "case_id": "BEARER-041",
+      "rule_id": "python_django_csrf_protection_disabled",
+      "corpus": "pygoat",
+      "path": "introduction/views.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e259fd45e90aea9fa916d1db2ce2ff32e5a8e0da0236cc2fde8e92907e049dba"
+    },
+    {
+      "case_id": "BEARER-042",
+      "rule_id": "go_lang_cookie_missing_http_only",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/middleware.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "413dc6701b4441343cb674ea72ff35102288d8c5d700636e67287a4c09498a91"
+    },
+    {
+      "case_id": "BEARER-043",
+      "rule_id": "javascript_lang_unsafe_deserialization",
+      "corpus": "juice-shop",
+      "path": "routes/vulnCodeFixes.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "967bc60af3a4bfdc5bd4b23c2dc5987cc105b657552b935f200db1aafc9bfcd2"
+    },
+    {
+      "case_id": "BEARER-044",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sensitive_data_exposure/dataexposure/views.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "483b385376bab2087df3299f294644f06ac2349e14fcd1da3876c85545cd0d9f"
+    },
+    {
+      "case_id": "BEARER-045",
+      "rule_id": "go_gosec_crypto_weak_random",
+      "corpus": "microservices-demo",
+      "path": "src/shippingservice/tracker.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "a8b38048f05fd070e359e0b226e208bb02bf06d6b2cdc5f674b363c56cd85bb9"
+    },
+    {
+      "case_id": "BEARER-046",
+      "rule_id": "python_lang_avoid_pickle",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "81cf27e2cb065ac87f107d8d398b32df35753f986abb41542a6fc26a59324107"
+    },
+    {
+      "case_id": "BEARER-047",
+      "rule_id": "python_lang_logger",
+      "corpus": "microservices-demo",
+      "path": "src/emailservice/email_server.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "23a936f2564120a8009269e6fa2edbf245f414ae7d614ca3113e5929922e5098"
+    },
+    {
+      "case_id": "BEARER-048",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "94f171533c76f2894f040c5c80b0ed205898e88e15e7b703f9979fc858affd88"
+    },
+    {
+      "case_id": "BEARER-049",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "frontend/src/hacking-instructor/helpers/helpers.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "76ecb6d66fb19ce3d1332f28041cfeb1c08d7b292b55b8d9fb81b18129e578ed"
+    },
+    {
+      "case_id": "BEARER-050",
+      "rule_id": "javascript_lang_raw_html_using_user_input",
+      "corpus": "juice-shop",
+      "path": "routes/userProfile.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a58ee13728ce76c040df0872d2ff3a90556af84a9669da140e7482a3401c3082"
+    },
+    {
+      "case_id": "BEARER-051",
+      "rule_id": "go_gosec_http_http_serve",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/main.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "7961facbfbb1c5ef3b3a31fd5ab85f45588a813f0e2b539208e85f7de074906b"
+    },
+    {
+      "case_id": "BEARER-052",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/server/webhook.unit.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "face5f1dffdd5409531840169cbf4420a113439710194cd377380cb850e71e5a"
+    },
+    {
+      "case_id": "BEARER-053",
+      "rule_id": "go_lang_insecure_cookie",
+      "corpus": "microservices-demo",
+      "path": "src/frontend/middleware.go",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "8ca296cb97a669c196f03eadadaec3fb756421e8c29d1916a90b87d5dd4a1e40"
+    },
+    {
+      "case_id": "BEARER-054",
+      "rule_id": "python_django_debug_mode_enabled",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/sensitive_data_exposure/sensitive_data_lab/settings.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e5cc065e3caae51c1d71226392f12b70d8bd8fffd70f987fed5949df0c1dcd71"
+    },
+    {
+      "case_id": "BEARER-055",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/commandinjection/CommandInjectionTask4Test.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2560cb11c443f66ab0346992bdbf846e43f885bc209b291a940bb0d776d63fef"
+    },
+    {
+      "case_id": "BEARER-056",
+      "rule_id": "javascript_lang_manual_html_sanitization",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ef8355c5d9beed1d551b1319cb3eb3a548b2da0cb39d438ef7a2dc1ae257e270"
+    },
+    {
+      "case_id": "BEARER-057",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e083dc24366755622b34ba47df9bdfbf5400a82ccb2c26fe5ee3199ca9d2a7b6"
+    },
+    {
+      "case_id": "BEARER-058",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACYourHashAdmin.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5200df4de2620552ae6c2b4019a0a3c4bac24453a89036e35bc7c7ff3d925229"
+    },
+    {
+      "case_id": "BEARER-059",
+      "rule_id": "python_lang_weak_hash_md5",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "69c0e74ee9b81d62e64f1fb10c885e19f4292500244e0dccaa215aeb0567e243"
+    },
+    {
+      "case_id": "BEARER-060",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b7a6f133858136c7a3bf923b101895b1d7e3eae30edd7c893a29948482f3b820"
+    },
+    {
+      "case_id": "BEARER-061",
+      "rule_id": "javascript_express_path_traversal",
+      "corpus": "juice-shop",
+      "path": "routes/quarantineServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e8f6c7c1db537114ec91257a1188399f3d0dc1940e10cd1afccd2b1669826463"
+    },
+    {
+      "case_id": "BEARER-062",
+      "rule_id": "javascript_lang_dangerous_insert_html",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/lessons/passwordstorage/js/password-storage.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f4334666986ec3b0d24a405be8253d59dc01f61aa551e1673a14dac07909e8ac"
+    },
+    {
+      "case_id": "BEARER-063",
+      "rule_id": "java_lang_jwt_verification_bypass",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "e7d174601e1b74d04aca6fae57eb0d2425c740b49254890c6d015882376367e2"
+    },
+    {
+      "case_id": "BEARER-064",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/hijacksession/HijackSessionAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "4c70dedf902e7430ab171a6442c58b4a9a34e4cecfdfa5d7d2654b6c0ff05c58"
+    },
+    {
+      "case_id": "BEARER-065",
+      "rule_id": "javascript_lang_path_traversal",
+      "corpus": "juice-shop",
+      "path": "data/staticData.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "689aaf458af76f5f9a53145f5e1296d9ee7f65bfcb2567ca4552127f23ea6303"
+    },
+    {
+      "case_id": "BEARER-066",
+      "rule_id": "java_lang_cookie_missing_secure",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b66b6d7280c8eb183d301814cc470aa2e06962e5aa7a62941f48112faa5eea33"
+    },
+    {
+      "case_id": "BEARER-067",
+      "rule_id": "javascript_lang_dynamic_regex",
+      "corpus": "juice-shop",
+      "path": "lib/utils.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a37f1f983c8eecfd5c228150650e5290562804390def7d28e2753194c937c767"
+    },
+    {
+      "case_id": "BEARER-068",
+      "rule_id": "javascript_express_external_file_upload",
+      "corpus": "juice-shop",
+      "path": "routes/logfileServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "561441f1f4a12a504f1eef97f49d657c12ea27ac225b42cda968014a72d56bff"
+    },
+    {
+      "case_id": "BEARER-069",
+      "rule_id": "javascript_lang_eval_user_input",
+      "corpus": "juice-shop",
+      "path": "routes/userProfile.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "9d20550e82531f2688c7c6293cb4fb7ee1131289614d33aa91adbe7a966af2b9"
+    },
+    {
+      "case_id": "BEARER-070",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/profile-image-upload.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "02b8764638d618ea3bc6f14708c83bff99cc987af02572be9d3443f4948a6a42"
+    },
+    {
+      "case_id": "BEARER-071",
+      "rule_id": "java_lang_crlf_injection",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/container/AsciiDoctorTemplateResolver.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "9e2cb7f4de9c295bd207628951139a57afb5711e7c8f180219044a803ae15fac"
+    },
+    {
+      "case_id": "BEARER-072",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5e97ca54c5e946da013135a1420f088625f6bbd07d325605c905a6a43fba5b85"
+    },
+    {
+      "case_id": "BEARER-073",
+      "rule_id": "python_django_cookie_missing_http_only",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/crypto_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "f7fb689ddff223d86eb569ee910460c2051f1fef9e8af7685b8bf99459afcc35"
+    },
+    {
+      "case_id": "BEARER-074",
+      "rule_id": "python_django_cookie_missing_secure",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "16ea40ac58783c6883053c00c3de7efbfffe39eaa606271f48c9b50908455216"
+    },
+    {
+      "case_id": "BEARER-075",
+      "rule_id": "javascript_lang_unsafe_deserialization",
+      "corpus": "juice-shop",
+      "path": "routes/vulnCodeSnippet.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "d920eeabfc313dd401c47050d0edf5978e01a94438aa814065f988fe6cfbfdc7"
+    },
+    {
+      "case_id": "BEARER-076",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insecure_design_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "5cbeebf3ed2c614638e26132b03a3f654c339096405f567707a399d191624334"
+    },
+    {
+      "case_id": "BEARER-077",
+      "rule_id": "python_lang_avoid_pickle",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/insec_des_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "4e8e4b3e5b620edfb524ab6d46921c4d3c009b6013d15a3a44511dd4b4ac4ff1"
+    },
+    {
+      "case_id": "BEARER-078",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson10.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "52e5ef97ecbb31b1b635e6bd4f2763cb1f208c48551060126f8815d5a086c1c2"
+    },
+    {
+      "case_id": "BEARER-079",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/lessons/passwordstorage/js/password-storage.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "1b9fbe2a94495a76abf3ea7d8ca33fa028c7693226bd3d63dac0bb80c906ae24"
+    },
+    {
+      "case_id": "BEARER-080",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/api/profile-image-upload.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "91f025c2fde40b06f61eb3c3d3ef688d0ca1b341f5edcd71f7a656707cfccd9d"
+    },
+    {
+      "case_id": "BEARER-081",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/challenges/challenge7/Assignment7Test.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f74bb0280b5787c5141b9f8517e9f00e103a93fa54b07d35525242d1b6f2d5b0"
+    },
+    {
+      "case_id": "BEARER-082",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/dbSchemaChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c9adfa5ea10043fe021ce83b4804c383a7aa5545a381a9c66872c570f6c6d441"
+    },
+    {
+      "case_id": "BEARER-083",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/commandinjection/CommandInjectionTask2.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b6981f2bebe0450703cb23f1872292439ee3026559e1e3b9d3ac88ff5564fbd1"
+    },
+    {
+      "case_id": "BEARER-084",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5ad294c2cd7341730d079e7e6f96d5dc7728abc036db448cb9152a61b5114df7"
+    },
+    {
+      "case_id": "BEARER-085",
+      "rule_id": "javascript_express_path_traversal",
+      "corpus": "juice-shop",
+      "path": "routes/logfileServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "325c2d69b759831605f02db81790d02b34e1fa0dd639a7df3668b22750eb234f"
+    },
+    {
+      "case_id": "BEARER-086",
+      "rule_id": "javascript_lang_dangerous_insert_html",
+      "corpus": "juice-shop",
+      "path": "frontend/src/hacking-instructor/index.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f99cb058f27eef15fff541613d4519ad409a23ec9dc556fca5dfc3900c4e9c6a"
+    },
+    {
+      "case_id": "BEARER-087",
+      "rule_id": "java_lang_jwt_verification_bypass",
+      "corpus": "WebGoat",
+      "path": "src/it/java/org/owasp/webgoat/integration/JWTLessonIntegrationTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "832cef14193ce67113d2daacef44e24bcdf086bbac49fe1380aeb6f1cbf879c2"
+    },
+    {
+      "case_id": "BEARER-088",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5bbc7ecfad99fd9208974dbff6c2f4066c79b2af1671983418c12d4f25cb1c17"
+    },
+    {
+      "case_id": "BEARER-089",
+      "rule_id": "javascript_lang_path_traversal",
+      "corpus": "microservices-demo",
+      "path": "src/paymentservice/server.js",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "f4342f7fd6591eb030492fd5b5edb92a940a58c070dfbab6c6dc7fed11203a01"
+    },
+    {
+      "case_id": "BEARER-090",
+      "rule_id": "java_lang_cookie_missing_secure",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/hijacksession/HijackSessionAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f59748aaa66c9134a3890d3abb2cb9de5706619e1fd294546181fb1f80bd2e96"
+    },
+    {
+      "case_id": "BEARER-091",
+      "rule_id": "javascript_lang_dynamic_regex",
+      "corpus": "juice-shop",
+      "path": "lib/codingChallenges.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f8f4b9fb82c2580e4c9fb288f175608574a05bf91d01d66e432908341cd076db"
+    },
+    {
+      "case_id": "BEARER-092",
+      "rule_id": "javascript_express_external_file_upload",
+      "corpus": "juice-shop",
+      "path": "routes/quarantineServer.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1c6980335219ac6c625b2e88c2c3ee50c79d61ddf60984b9e51e1db41353a6c8"
+    },
+    {
+      "case_id": "BEARER-093",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/feedback.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "8b1954f1682e5fee4038b0b7c50a6248f6fb298213b5c78c45e18a5f15132103"
+    },
+    {
+      "case_id": "BEARER-094",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/EncodingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "787b845eaf67eeb471b98b2de7ce3caf1921349107655b13d53a218889d50e05"
+    },
+    {
+      "case_id": "BEARER-095",
+      "rule_id": "python_django_cookie_missing_http_only",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_access_lab/main.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "8a8ddf3fd983de7553cd9449e0ba981d503bce15dfa1adc483456be8d8fac107"
+    },
+    {
+      "case_id": "BEARER-096",
+      "rule_id": "python_django_cookie_missing_secure",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/template_injection_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "554103edf20c0bdc2b6edaf38dc8d3818e082c349b0eda4e38b6354e7e909212"
+    },
+    {
+      "case_id": "BEARER-097",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "microservices-demo",
+      "path": "src/loadgenerator/locustfile.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "e0e0a379fae5e81688a8946e1fbb3f3676376807684911e1a0db5a85afec2209"
+    },
+    {
+      "case_id": "BEARER-098",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "1b79e21b552012f53f8bde2181b0dd559d58440fc9b8e24ec2534fec083e5c6b"
+    },
+    {
+      "case_id": "BEARER-099",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ad2c99a0ce87155b13c2c8497efdfffddfdf1da868994708b4f636eba5a026f4"
+    },
+    {
+      "case_id": "BEARER-100",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/api/socket.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5510ac04c12b250a0996356e5c716c8f963d918328619ee6e97a6c14a44b0c99"
+    },
+    {
+      "case_id": "BEARER-101",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f23da312f20bf683b610d521fdb4554d0a9feb431f9640c46c515b12230fd11c"
+    },
+    {
+      "case_id": "BEARER-102",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "routes/login.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "05337ca64cb77d7d3585a342843c7afb60fab5e0a05edf1faf6903cf4d7972d1"
+    },
+    {
+      "case_id": "BEARER-103",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/InternalDiagnostic.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "370a16350132a3a78f185130ccba8a3db52c2dcf4e224f0154f2144cf404a7a4"
+    },
+    {
+      "case_id": "BEARER-104",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/httpbasics/HttpBasicsExternal.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c2d03e987005ab277b2c5582c55cdd7b87ee6ed153321cda1b24cf84eb636ad0"
+    },
+    {
+      "case_id": "BEARER-105",
+      "rule_id": "javascript_express_path_traversal",
+      "corpus": "juice-shop",
+      "path": "routes/dataErasure.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b1df81d0db90ab8a8e7953ce2ca4218d991d4956219d0af2ff7a039982a1b553"
+    },
+    {
+      "case_id": "BEARER-106",
+      "rule_id": "javascript_lang_dangerous_insert_html",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/quiz.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5d9f02159737d9a02592a12d011eba0d881371f0d1df445a9706343a7d480da7"
+    },
+    {
+      "case_id": "BEARER-107",
+      "rule_id": "java_lang_jwt_verification_bypass",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/TokenTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2847819018804ce1dd51c8acb46e2396f7acd919a6b8cdd1d152c4168d901b5f"
+    },
+    {
+      "case_id": "BEARER-108",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c5694276968875471684907d676b17a7b5876647186c38211b376b5dcc1bd4aa"
+    },
+    {
+      "case_id": "BEARER-109",
+      "rule_id": "javascript_lang_path_traversal",
+      "corpus": "juice-shop",
+      "path": "lib/startup/validateDependencies.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7570856f317b8e24363005c47fb572e44720bc52372a3dbd383e51ef95b0e251"
+    },
+    {
+      "case_id": "BEARER-110",
+      "rule_id": "java_lang_cookie_missing_secure",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpointTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b0e0d27dfb594eb18b8eba941c1244f3b57e67e0add18172221d6e08f8c136dd"
+    },
+    {
+      "case_id": "BEARER-111",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e0083618e01e2b3d2167de60f4dbcaba82fd43e5684db7d646506be159666d08"
+    },
+    {
+      "case_id": "BEARER-112",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/SigningAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "cea3d39dbf55f6dd20872aa403abba1e75d29c60a52e6ce95e56502ab932d9b4"
+    },
+    {
+      "case_id": "BEARER-113",
+      "rule_id": "python_django_cookie_missing_http_only",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/software_integrity_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "062a51677c1f4cedd05af6c8fbabbc4682142a2d324be2df5e8188bd62e1c4ea"
+    },
+    {
+      "case_id": "BEARER-114",
+      "rule_id": "python_django_cookie_missing_secure",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "41df86e9bbbeedf5744709caa65ab15573d9a81644767552c0843bcbfa5c7831"
+    },
+    {
+      "case_id": "BEARER-115",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "pygoat",
+      "path": "introduction/views.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "e73b557e7002c03304755153e92daf49179066c8b8581182f38bfc34726e65e0"
+    },
+    {
+      "case_id": "BEARER-116",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5a09f6534c67639143dd0fb9d1c27c8e56a49cbe6be7dd7a35e07eb61d401e6d"
+    },
+    {
+      "case_id": "BEARER-117",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "routes/2fa.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a5a9bcb8872d952fedf5a72ae4320d5e753758521b24679c41c33bb3a453673e"
+    },
+    {
+      "case_id": "BEARER-118",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/api/vuln-code-fixes.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "fd863ad92d05e57a2ddfe841cacb4ba0760372e5ada7b7bc7880b222ed6cc9fb"
+    },
+    {
+      "case_id": "BEARER-119",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordreset/ResetLinkAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2fc5f953d9939ec0f36889b4b6affc99e4f53487cb567025f9c4497830cb0554"
+    },
+    {
+      "case_id": "BEARER-120",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "routes/search.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7a4b5595100d79533cc6a625dc4ddf2fba202a359b1f45cbcee01ab43c1a5b84"
+    },
+    {
+      "case_id": "BEARER-121",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordreset/SimpleMailAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "ffc1ba1891a70e0d48c2b1b42437ae5ac48341505f32e1b62c6503cd10b9bc14"
+    },
+    {
+      "case_id": "BEARER-122",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "bd4185fc6a6542213be3d7e44aadebaa3421ee6857c48f277a8a993b54e68792"
+    },
+    {
+      "case_id": "BEARER-123",
+      "rule_id": "javascript_lang_dangerous_insert_html",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/lessons/clientsidefiltering/js/clientSideFiltering.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "190403a0f4d3abdfbe4df7af252d28779064be8bee1f1c706d9b50bb25951227"
+    },
+    {
+      "case_id": "BEARER-124",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/hijacksession/HijackSessionAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "0ccc155bd674f92bef2a28f8e9073dbdffcb0dd22c4ccf52a7d260c5e04bd436"
+    },
+    {
+      "case_id": "BEARER-125",
+      "rule_id": "javascript_lang_path_traversal",
+      "corpus": "juice-shop",
+      "path": "lib/startup/validatePreconditions.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "32a20d5a5a598dcab1c3b4e02058694d8fa3966f3b9d902a9173d7a061e3c917"
+    },
+    {
+      "case_id": "BEARER-126",
+      "rule_id": "java_lang_cookie_missing_secure",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignmentTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "0a33b660a3902664122483a15f6e7d9e0bd22570623faa3c81907335c6fab44f"
+    },
+    {
+      "case_id": "BEARER-127",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/data-export.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4eca33c213826dff0ddec2a4feca07f6e587cfe1d9eea877b45d324b03291fd3"
+    },
+    {
+      "case_id": "BEARER-128",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/webauthn/GoatBankCeremonyEndpoints.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5621e1edfb3713dd2bf74462dadf48109535b31fc95834dc1175be1c2abd061a"
+    },
+    {
+      "case_id": "BEARER-129",
+      "rule_id": "python_django_cookie_missing_http_only",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/broken_auth_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "889f746c2b043d872e7edb70b2d511331abe4d78a5c82fd1f8b247fc224b3e5b"
+    },
+    {
+      "case_id": "BEARER-130",
+      "rule_id": "python_django_cookie_missing_secure",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "46481dd86df9f69ffd37e85d154152b55c07c0fa084544bad7779de6287ac300"
+    },
+    {
+      "case_id": "BEARER-131",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "pygoat",
+      "path": "dockerized_labs/auth_failure_lab/app.py",
+      "commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+      "sha256": "540cc29d59534386d45c4e8b263c5ae9e4ef1967f292bdfb8187176f7d632830"
+    },
+    {
+      "case_id": "BEARER-132",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson9.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "ea3bf2ec8ba2a292bdec3d8f6e2e71009cc7d5d0af6820f749292ff83316fd02"
+    },
+    {
+      "case_id": "BEARER-133",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginAdminChallenge_4_correct.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1d86eacee22910b9ad7fe0c32cac87c315f7fe794e8ff143a15f66d337656fa8"
+    },
+    {
+      "case_id": "BEARER-134",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/server/preconditionValidation.unit.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5a1dd31fe71e2b6cb13576bfda67ec546bf0f5d2bf465f35a1a1492b0424c3e9"
+    },
+    {
+      "case_id": "BEARER-135",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/securitymisconfiguration/ActuatorExposureTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "2a116371f9f49c222d98a2d3376d01e94dd0b8f8a26ef014a4d65c02c0fde22c"
+    },
+    {
+      "case_id": "BEARER-136",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "04af0d0c3d4661c2a4d270d568c9e97562d395134b7f16f3f4e37098b3c56d42"
+    },
+    {
+      "case_id": "BEARER-137",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge1/Assignment1.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "3c8436bfad51d2be3d2993bd4c95074ab7be4f7d2e69f8c19c2020f648d8745c"
+    },
+    {
+      "case_id": "BEARER-138",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/csrf/CSRFGetFlag.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5797bb96c8e6d24dc9dccf36835aef0d92f3be43b861a6eeef9b2af8588f9201"
+    },
+    {
+      "case_id": "BEARER-139",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/test/java/org/owasp/webgoat/lessons/csrf/CSRFFeedbackTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "9ffaa9b6cf16d16c8b250b581adc0834cde8645ecfd6e697c629e034220889fd"
+    },
+    {
+      "case_id": "BEARER-140",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/complain.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6a4da3da06162514bc9ecf0c40ab089b1e6d86edb872ae5d16859cfb7ddf703e"
+    },
+    {
+      "case_id": "BEARER-141",
+      "rule_id": "java_lang_trust_boundary_violation",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/container/controller/StartLesson.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b5921724f3d6601d7d6efa597c9f4acb12b2a1891b3138545005aba65eaeffa7"
+    },
+    {
+      "case_id": "BEARER-142",
+      "rule_id": "python_lang_weak_random",
+      "corpus": "microservices-demo",
+      "path": "src/recommendationservice/recommendation_server.py",
+      "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+      "sha256": "dd77a8298a108fc4de1e3967589244c1d05da6dcde77bd24d4fafa907a82501e"
+    },
+    {
+      "case_id": "BEARER-143",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson2.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "df3590b8a6889c68aa5e42c52f90ce6148f874eaf0e8d8d8f8783fb03eadd0f6"
+    },
+    {
+      "case_id": "BEARER-144",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "routes/dataExport.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b72d400e334d57ce920947e1be78db5cf8a8dfee82d1aedc795954a8bc13c316"
+    },
+    {
+      "case_id": "BEARER-145",
+      "rule_id": "javascript_express_https_protocol_missing",
+      "corpus": "juice-shop",
+      "path": "test/api/vuln-code-snippet.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "aec57ebba51dec8e8fa9c222d541f27072c0baa8009cc11b4ad40d79debaf921"
+    },
+    {
+      "case_id": "BEARER-146",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c0c75c78e557a692a77d7ca806a7d52636b6a3ed6260a9c83027c1700966094f"
+    },
+    {
+      "case_id": "BEARER-147",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_2.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "b6f04e53588618a4b272dc8d95a8b4ef71484b63b19833cef637b7b18dcc7075"
+    },
+    {
+      "case_id": "BEARER-148",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/idor/IDORLogin.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "eb8d6ae5aa9c80faf377e0eb01f64ef2b7a6df9a6db6b3f6244a719649dc89f3"
+    },
+    {
+      "case_id": "BEARER-149",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/cryptography/EncodingAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "7a82d7b148665e0810f07df0cb74d2e6f1b44322f0f40491b1484cab6d9ab997"
+    },
+    {
+      "case_id": "BEARER-150",
+      "rule_id": "java_lang_cookie_missing_http_only",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f8826178e3623e4df5ed52780e3484c51145d9a25e14a68a40a32d781cc1f097"
+    },
+    {
+      "case_id": "BEARER-151",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/server/preconditionValidation.unit.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "76a18bd7e94ae7c18ae406be7ad772e22820031d95135a9e79497de88cfe66e7"
+    },
+    {
+      "case_id": "BEARER-152",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "120017a9c281dcd71b9567c584e9e568c40c4267a6e97bc33bf70c2985606ff1"
+    },
+    {
+      "case_id": "BEARER-153",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginAdminChallenge_2.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "2ac7f44d3fcc1b735a21752dd5421a35991e4d094379915ad56388999f3fa865"
+    },
+    {
+      "case_id": "BEARER-154",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "ddb5c35443f7e0e7538b3e8cc0812bc843c45ba02063672296d63a2601c32d4b"
+    },
+    {
+      "case_id": "BEARER-155",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6c54d2d33a4fbac9b7a48463432ca7233905b1a694b10db26bd2bd360ad836f4"
+    },
+    {
+      "case_id": "BEARER-156",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordstorage/Stage1HashAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "f76f98d673eef5fecdad11079ce6706f21e10544421e03906e42b57687f59667"
+    },
+    {
+      "case_id": "BEARER-157",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge1/ImageServlet.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "add7dd581e802ea9f6d0f9fc1e0ffc12bb4b2e7bbecf8cf93bbf94971f6595c6"
+    },
+    {
+      "case_id": "BEARER-158",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/restApi.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f0631f5307cc5dbaa485012fa4ae728a4296b1c430bc735a95a3b72963a8d343"
+    },
+    {
+      "case_id": "BEARER-159",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "af1207905371d255e421c0ea4bf78684a5f200b42144ea2bdea06948856ea61a"
+    },
+    {
+      "case_id": "BEARER-160",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_4.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "50669b6bc4922bd343bc4836ad5d6066cad80a8f4f554925baafac3c4f1bfd0e"
+    },
+    {
+      "case_id": "BEARER-161",
+      "rule_id": "java_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionAC.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d73c2314e92db1ae2aaae094189b7dbe0eae316b6c4e484756f02c417d6f6876"
+    },
+    {
+      "case_id": "BEARER-162",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_4.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c99a615e545a73207e3600b0875c042db646bb076daa00c4b856f83918ad7fa0"
+    },
+    {
+      "case_id": "BEARER-163",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACYourHash.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "08a01382a2da7c2accbaa5d353faa789910102bfb6737a3ea6820099ea7bf3bf"
+    },
+    {
+      "case_id": "BEARER-164",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "1334035424e14015ecd70ae63f69eedc8d8e036108a7d77cae62f17fa0f0a11a"
+    },
+    {
+      "case_id": "BEARER-165",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/noSql.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "c66734344d6f153c0ef621d2e15df3a4010ca728afc15310db3637b1886907df"
+    },
+    {
+      "case_id": "BEARER-166",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson4.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "9321e7e01eccc969ef308c793928038bb6e392175690c646b9c7d8d7b5b17b1b"
+    },
+    {
+      "case_id": "BEARER-167",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_1_correct.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f4596712c7a07ea4102953c14bae297f8776dc76249298e657a36450ee7c7205"
+    },
+    {
+      "case_id": "BEARER-168",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginAdminChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "35eb53ed816cb760d112a9f51961282cd9644424d5712355a7402d499591a683"
+    },
+    {
+      "case_id": "BEARER-169",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/it/java/org/owasp/webgoat/integration/CryptoIntegrationTest.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "53d3aafce9497213f312f458fa180f0dbd6e33cfb565792f5d1c34ff1ad61a7a"
+    },
+    {
+      "case_id": "BEARER-170",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge7/PasswordResetLink.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "cef215a02e54fc88ae5790200add6b2545e7b1d668f6b60097fc0ef393f88b1f"
+    },
+    {
+      "case_id": "BEARER-171",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/administration.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "03500a4fdec135c44aff770e885769f760114b9035f43dbb39b362c5475b823a"
+    },
+    {
+      "case_id": "BEARER-172",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5a.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c8d5e7b0b83c65791c8877e576e92ed3ba33bb6a7c01148bdb255ef50c653487"
+    },
+    {
+      "case_id": "BEARER-173",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginAdminChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7bcc99f42df349620ac3e47b74582294f5caf3141022cf0e496dbc63294e24dc"
+    },
+    {
+      "case_id": "BEARER-174",
+      "rule_id": "javascript_lang_sql_injection",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/dbSchemaChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "95edcdb32872066aaea5d04a9c18be82b7200534c82143a7f0f53795e033916f"
+    },
+    {
+      "case_id": "BEARER-175",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordstorage/Stage2SaltAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "183adc39ffd799d99062eaebb8fce74224dd99ff5da11b5d7534d4721a9807e8"
+    },
+    {
+      "case_id": "BEARER-176",
+      "rule_id": "java_lang_insufficiently_random_values",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "735f9454082db8d8d75292edfaf11bebb382a47bb099191d30cc04c4190cb8eb"
+    },
+    {
+      "case_id": "BEARER-177",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/server/currentUser.unit.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "413c85a8109196d20e93d4fe88ec0eb8241044b7adec0aa63f891bbb4f63228b"
+    },
+    {
+      "case_id": "BEARER-178",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson3.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "814b7a83c62ad632dc0b5853e199d43ea04fe98196d110fb75e5a265877a0d23"
+    },
+    {
+      "case_id": "BEARER-179",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "test/api/search.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "0c0ab5c43c697103e81d9ebe2c7d63f97eefd6401f22815619be032cab079f56"
+    },
+    {
+      "case_id": "BEARER-180",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/securitymisconfiguration/DefaultCredentialsTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "0e4fa892435c1befca2c6159bc19c26ee83e70a6fb02df65d0c22cbbbb08118e"
+    },
+    {
+      "case_id": "BEARER-181",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/user.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "34dce59e5d6717450afabac03a9e72a27ef497c720fd28711685ccf169b81595"
+    },
+    {
+      "case_id": "BEARER-182",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionLesson6a.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "924a2b75e689afabced017978c4798e6835c9e9bc209536e649371e066dcc287"
+    },
+    {
+      "case_id": "BEARER-183",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "routes/login.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "65cbc835a11acc8c404299376de5790bea57c0197377a10cc173c54549af451f"
+    },
+    {
+      "case_id": "BEARER-184",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordreset/ResetLinkAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "74a35ab9cf2c6d5ec7ed15d1dc571d41173fa850ccf1ce1c2854dded850eadc4"
+    },
+    {
+      "case_id": "BEARER-185",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/address.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "47c580e1cb9908e44cc42cfbe2be035b1c5381514ad0271fb7d05dfdaacbaf37"
+    },
+    {
+      "case_id": "BEARER-186",
+      "rule_id": "java_lang_sqli",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "d5c6a791601d1bfd5b391a36932472be28f042cd33ae2de6f49a31de83df4ff6"
+    },
+    {
+      "case_id": "BEARER-187",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_4.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e8e59d6d13ed9e4a5071a2011ef3c0d842a961ef01f10471efd6357628bad891"
+    },
+    {
+      "case_id": "BEARER-188",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/securitymisconfiguration/VerboseErrorTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "93b5c4b2fa4ffe1c14253e36c84c4140936e51ad02100616b9e9dbaffea0cacf"
+    },
+    {
+      "case_id": "BEARER-189",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/erasure-request.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "e7a8f9b5ec972be05471d5c774a66217433a8da428dcca04f03132eda559bac3"
+    },
+    {
+      "case_id": "BEARER-190",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginAdminChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6e3485b8903660547fe27f9f1ee442d6a73384ce50aa96e9fe7c48edd60d08a9"
+    },
+    {
+      "case_id": "BEARER-191",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordstorage/Stage5DisclosureAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c55bf46818e2c7b9e70fd41a7d5d4dfa163ba836ba5f78e2400cbf2f50fc87a3"
+    },
+    {
+      "case_id": "BEARER-192",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/deluxe.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "be44057f2e7eafa477735d7f643505a2928dc360078a762d86b2d9ff140f9675"
+    },
+    {
+      "case_id": "BEARER-193",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_2_correct.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "85a2082900d62ff01027eb0f24516b23403394bd482400051a3fae3a3a4bc792"
+    },
+    {
+      "case_id": "BEARER-194",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "b4c73726b46aa5b61665ff81a4e8cc8849aa97e919a9b9f4a1e260ddf296b64d"
+    },
+    {
+      "case_id": "BEARER-195",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/changePassword.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "6b40bd9fb76ced99da1f1b91c6f4fc0c24c4e62d87ef03a97137e394ee468d8a"
+    },
+    {
+      "case_id": "BEARER-196",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/webgoat/static/js/modernizr.min.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "c89ae8372ac9a9ded608d050a7dc396c0eeb154ed31569462553a7f039fae586"
+    },
+    {
+      "case_id": "BEARER-197",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/logging/LogBleedingTask.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "5b7d218cda833774386e96170e4b35c1ad06bfedd9ddd0e9e2cb4b3083adff78"
+    },
+    {
+      "case_id": "BEARER-198",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/contact.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "0eda5177f55b0e8d6e1fad65148e3ef4263ac334a96aba0d4aa93be19fa5c14b"
+    },
+    {
+      "case_id": "BEARER-199",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_3.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "2e0d7f5f4662292680ee22136b37bce1fe4df10fd79cf1c7b4020cbbe90979c3"
+    },
+    {
+      "case_id": "BEARER-200",
+      "rule_id": "java_lang_observable_timing",
+      "corpus": "WebGoat",
+      "path": "src/main/java/org/owasp/webgoat/lessons/passwordstorage/Stage3Argon2Assignment.java",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "09b42520492bb1bfa5bb114c4aeaf73ee3aee22c0071cb06d8ba00d845685d2f"
+    },
+    {
+      "case_id": "BEARER-201",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/security-answer.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "bbcaa351bb0fc062757eadb3796bc0506aa7779ea064fb5cc9de3e97e9fc38e5"
+    },
+    {
+      "case_id": "BEARER-202",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "routes/passkey.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4f0773adc4157068a9953fd2d16529d96b0e5567ea92f25befeec4c126a067f5"
+    },
+    {
+      "case_id": "BEARER-203",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/deluxe.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "08054d2df01d49b9061a883ae97e61dfdb20da779d3b9a205891932d7006932d"
+    },
+    {
+      "case_id": "BEARER-204",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginBenderChallenge_1.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a2ec8b827e00c68a2faaf99b79c7b472485ea36d1bf097d0c9f12572ba20b70e"
+    },
+    {
+      "case_id": "BEARER-205",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/basket-item.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "ab3876b4e2d356abfb2ab169acfee0024c0d868fe6bde13fd5d08f5bc77a5a8c"
+    },
+    {
+      "case_id": "BEARER-206",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "routes/changePassword.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "973917f162b48b0fff101bce67692694936411607a1370464cafb23270cec014"
+    },
+    {
+      "case_id": "BEARER-207",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/two-factor-auth/two-factor-auth.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "7cd404276480330cb3f2cf19d5a7f7839c241320238ea96366a0f21395a52ac4"
+    },
+    {
+      "case_id": "BEARER-208",
+      "rule_id": "javascript_lang_observable_timing",
+      "corpus": "juice-shop",
+      "path": "data/static/codefixes/loginJimChallenge_2.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "123ef9c52a7870d5439f81111940379ae91535a7e7aef5100031d0aa9de37e16"
+    },
+    {
+      "case_id": "BEARER-209",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/search.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "65f7190be6b4fa3f0bfb774a24f10449d1427d7a6071e8f404f1c1cf70682031"
+    },
+    {
+      "case_id": "BEARER-210",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/basket.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f4e49045cf18370ee8f8cc7ac4391c22444e9d3cb018deca7480fde6208fbca1"
+    },
+    {
+      "case_id": "BEARER-211",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/chatbot.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1f7c0c7314fa2015c4ca2d9e51adeaa01be7f811d8aa0d75e3ab06ffd7fe78ee"
+    },
+    {
+      "case_id": "BEARER-212",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/change-password/change-password.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "d6fa551ef04c76852bca7192479ddf70bbe8a4b03a19abb464ab4d947147b800"
+    },
+    {
+      "case_id": "BEARER-213",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/product-review.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "323f4519b5144b8daf568a07f3d4cb3702d95b1a0fa95e0cd07d5b9123424163"
+    },
+    {
+      "case_id": "BEARER-214",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/Services/two-factor-auth-service.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "475e1236671f85e323262cf4c24bf779be48fc56baf356fbab9c4f1d79ffed76"
+    },
+    {
+      "case_id": "BEARER-215",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/forgot-password/forgot-password.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "0f4aa901e765365a255a1ec7097c8661c0972ba13fd83aec29f13a2264d8e692"
+    },
+    {
+      "case_id": "BEARER-216",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/user-profile.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "015a224f448d73b8083d8dd3b7c87274cead4660e5da3c161e4d4aca7b303fb8"
+    },
+    {
+      "case_id": "BEARER-217",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/profile.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "77e209ea59f6ff028204945c66749acd73193ff3c89a9c9f05d9fc647cfba33e"
+    },
+    {
+      "case_id": "BEARER-218",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/oauth/oauth.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "02ee1f6c9b99213a0e34db2d022e6c5d5d9367c2926f90d52a83f8393f84887e"
+    },
+    {
+      "case_id": "BEARER-219",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/passwordHashLeak.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3ced689a478e1ced52f2e629fd6e159607ec03f3eb7746c576c702b59a3b1f84"
+    },
+    {
+      "case_id": "BEARER-220",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/passkey.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "1800cd7cf392a187e9cb29aeb2c904b19781fec3100d6866d135d8df6bb62659"
+    },
+    {
+      "case_id": "BEARER-221",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/basket.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a38657673d13bfb2d27a7b56468773f6c0b9e6bea5fe377bc57962a14f718902"
+    },
+    {
+      "case_id": "BEARER-222",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/b2bOrder.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4752932a199172712face32eca6e308e4e50c9d01cdaff11bd54a4e30341118d"
+    },
+    {
+      "case_id": "BEARER-223",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/dataErasure.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "abea3cf67fd1431ae710aaee4526c8237ec6a58f23b9625c7274e6a860c0f54d"
+    },
+    {
+      "case_id": "BEARER-224",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/dataExport.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f86ee3c1b2495ddd893fb08c91c0797600cb015319dc66e50ce4489ae35fdc71"
+    },
+    {
+      "case_id": "BEARER-225",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/register.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "f72758477979ecadfdcde947f42f80d818769581f193bdeccdd445976ce14d62"
+    },
+    {
+      "case_id": "BEARER-226",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/order-history.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4a0ba101e72f9833259f4a36d7da1e461e5142d8501bde1b21c2064b2716fa96"
+    },
+    {
+      "case_id": "BEARER-227",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/quantity.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "631b41910416521e69ba92c43d743c5aa287df80f3073b35eb9616e504938d3f"
+    },
+    {
+      "case_id": "BEARER-228",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "WebGoat",
+      "path": "src/main/resources/lessons/jwt/js/jwt-refresh.js",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "sha256": "6490f2be15502a79b89320506f25786ff97fa310ba2c19a7b8b5e5578d073a3e"
+    },
+    {
+      "case_id": "BEARER-229",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/payment.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "339416c5a5cf72d0b5a2a29778afc64595500cc898cc2e4bdfd33309db8e9e93"
+    },
+    {
+      "case_id": "BEARER-230",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/wallet.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5d57c31ff46140a0edf5a62efa467373274595aa9d88865282f564e60ba29d4b"
+    },
+    {
+      "case_id": "BEARER-231",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "frontend/src/app/register/register.component.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "a18898635ad127b21cc77c2ee5176cebe37e8ec411ea2e31323412e5377f0f8b"
+    },
+    {
+      "case_id": "BEARER-232",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/memory.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "897b89d2bc97e62d09ba7ef043ae5f9dc3d64b1c0abb4b4379a2979efd4037b0"
+    },
+    {
+      "case_id": "BEARER-233",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/cypress/e2e/totpSetup.spec.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "3146e5130cf333855affa2bd865cbb5fdefb94356680a953240ae34cf189c0f6"
+    },
+    {
+      "case_id": "BEARER-234",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/delivery.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "2cd07efc90013ae3caf94ee7eccd8cdbc331eb5ba5503158a6deb297f58dbdf8"
+    },
+    {
+      "case_id": "BEARER-235",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/authenticated-users.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "4f1e4184ac8f73ae3ab37ddf8022749cbe74d30908abfb2d53184389cf4831b4"
+    },
+    {
+      "case_id": "BEARER-236",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/login.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "facf1180fe3e70e0fa6cd196a905357f613142e4c4afae95375407b99c255c68"
+    },
+    {
+      "case_id": "BEARER-237",
+      "rule_id": "javascript_lang_hardcoded_secret",
+      "corpus": "juice-shop",
+      "path": "test/api/password.test.ts",
+      "commit": "bbcf269708853b5b0456566e66f812e9104117cc",
+      "sha256": "5873d598bda51ea427a8cb8b6b4981dd0b810bde2bfadcdc7feb20945ff39263"
+    }
+  ]
+}

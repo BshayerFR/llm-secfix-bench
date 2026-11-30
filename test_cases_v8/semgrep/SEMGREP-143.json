@@ -1,0 +1,18 @@
+{
+  "case_id": "SEMGREP-143",
+  "scanner": "Semgrep",
+  "rule_id": "java.spring.security.unrestricted-request-mapping.unrestricted-request-mapping",
+  "rule_name": "unrestricted-request-mapping",
+  "rule_description": "Detected a method annotated with 'RequestMapping' that does not specify the HTTP method. CSRF protections are not enabled for GET, HEAD, TRACE, or OPTIONS, and by default all HTTP methods are allowed when the HTTP method is not explicitly specified. This means that a method that performs state changes could be vulnerable to CSRF attacks. To mitigate, add the 'method' field and specify the HTTP method (such as 'RequestMethod.POST').",
+  "language": "java",
+  "file": "Main.java",
+  "line": 22,
+  "vulnerable_code": "/*\n * SPDX-FileCopyrightText: Copyright © 2014 WebGoat authors\n * SPDX-License-Identifier: GPL-2.0-or-later\n */\npackage org.owasp.webgoat.container.service;\n\nimport lombok.RequiredArgsConstructor;\nimport org.owasp.webgoat.container.CurrentUser;\nimport org.owasp.webgoat.container.i18n.Messages;\nimport org.owasp.webgoat.container.users.WebGoatUser;\nimport org.springframework.stereotype.Controller;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.ResponseBody;\n\n@Controller\n@RequiredArgsConstructor\npublic class SessionService {\n\n  private final RestartLessonService restartLessonService;\n  private final Messages messages;\n\n  @RequestMapping(path = \"/service/enable-security.mvc\", produces = \"application/json\")\n  @ResponseBody\n  public String applySecurity(@CurrentUser WebGoatUser user) {\n    // webSession.toggleSecurity();\n    // restartLessonService.restartLesson(user);\n\n    // TODO disabled for now\n    // var msg = webSession.isSecurityEnabled() ? \"security.enabled\" : \"security.disabled\";\n    return messages.getMessage(\"Not working...\");\n  }\n}\n",
+  "source": {
+    "corpus": "WebGoat",
+    "url": "https://github.com/WebGoat/WebGoat",
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "path": "src/main/java/org/owasp/webgoat/container/service/SessionService.java",
+    "license": "GPL-2.0-or-later"
+  }
+}

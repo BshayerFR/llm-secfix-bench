@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-313",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 35,
+  "vulnerable_code": "# Copyright 2015 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n# [START gae_flex_quickstart]\nfrom flask import Flask\n\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef hello() -> str:\n    \"\"\"Return a friendly HTTP greeting.\n\n    Returns:\n        A string with the words 'Hello World!'.\n    \"\"\"\n    return \"Hello World!\"\n\n\nif __name__ == \"__main__\":\n    # This is used when running locally only. When deploying to Google App\n    # Engine, a webserver process such as Gunicorn will serve the app.\n    app.run(host=\"127.0.0.1\", port=8080, debug=True)\n# [END gae_flex_quickstart]\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "appengine/flexible/hello_world/main.py",
+    "license": "Apache-2.0"
+  }
+}

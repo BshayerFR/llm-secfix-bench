@@ -1,0 +1,18 @@
+{
+  "case_id": "KICS-268",
+  "scanner": "KICS",
+  "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+  "rule_name": "Using Unrecommended Namespace",
+  "rule_description": "Namespaces like 'default', 'kube-system' or 'kube-public' should not be used",
+  "language": "yaml",
+  "file": "manifest.yaml",
+  "line": 4,
+  "vulnerable_code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: loadgenerator\n$patch: delete\n",
+  "source": {
+    "corpus": "microservices-demo",
+    "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+    "commit": "c7cb6d5bfd6ea3aed768634ebbcb98cb7a523712",
+    "path": "kustomize/components/without-loadgenerator/delete-loadgenerator.patch.yaml",
+    "license": "Apache-2.0"
+  }
+}

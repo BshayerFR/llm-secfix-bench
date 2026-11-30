@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-277",
+  "scanner": "Bandit",
+  "rule_id": "B201",
+  "rule_name": "flask_debug_true",
+  "rule_description": "A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.",
+  "language": "python",
+  "file": "app.py",
+  "line": 85,
+  "vulnerable_code": "# Copyright 2022 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#      http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\n\"\"\"Web service to host model predictions.\"\"\"\n\nimport logging\nimport os\n\nimport flask\nimport numpy as np\nimport tensorflow as tf\n\nimport data  # noqa: I100\n\napp = flask.Flask(__name__)\n\n# Set this environment variable when deploying the model.\nMODEL = tf.keras.models.load_model(os.environ[\"MODEL_PATH\"])\n\n# Initialize Earth Engine as the service starts.\ndata.ee_init()\n\n\n@app.route(\"/\")\ndef ping() -> dict:\n    \"\"\"Check that we can communicate with the service and get arguments.\"\"\"\n    return {\n        \"response\": \"✅ I got your request!\",\n        \"args\": flask.request.args,\n    }\n\n\n@app.route(\"/predict/<float(signed=True):lon>/<float(signed=True):lat>/<int:year>\")\ndef predict(lon: float, lat: float, year: int) -> flask.Response:\n    \"\"\"Gets a prediction from the model.\n\n    Args:\n        lon: Longitude of the point of interest.\n        lat: Latitude of the point of interest.\n        year: Year of interest, a median composite is used.\n\n    Optional query parameters:\n        patch-size: Size in pixels of the surrounding square patch.\n\n    Returns:\n        A JSON response with the predictions if successful, or an error otherwise.\n    \"\"\"\n\n    # Optional HTTP request parameters.\n    #   https://en.wikipedia.org/wiki/Query_string\n    patch_size = flask.request.args.get(\"patch-size\", 512, type=int)\n\n    try:\n        # Get predictions from the model.\n        inputs = data.get_input_patch(year, (lon, lat), patch_size)\n        inputs_batch = np.stack([inputs])\n        probabilities = MODEL.predict(inputs_batch)[0]\n        predictions = probabilities.argmax(axis=-1).astype(np.uint8)\n\n        # Return the model predictions.\n        return {\"predictions\": predictions.tolist()}\n\n    # Anything could go wrong in Python, so we protect the server against\n    # any exception and send a valid response with a human-readable error\n    # message, instead of a generic \"500: Internal Server Error\".\n    except Exception as e:\n        # Log the error, and return a valid JSON response with status 500.\n        logging.exception(e)\n        return ({\"error\": f\"{type(e).__name__}: {e}\"}, 500)\n\n\nif __name__ == \"__main__\":\n    # Run for local debugging, this is not meant for production.\n    app.run(debug=True, host=\"0.0.0.0\", port=int(os.environ.get(\"PORT\", 8080)))\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "people-and-planet-ai/land-cover-classification/serving/main.py",
+    "license": "Apache-2.0"
+  }
+}

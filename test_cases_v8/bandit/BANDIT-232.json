@@ -1,0 +1,18 @@
+{
+  "case_id": "BANDIT-232",
+  "scanner": "Bandit",
+  "rule_id": "B608",
+  "rule_name": "hardcoded_sql_expressions",
+  "rule_description": "Possible SQL injection vector through string-based query construction.",
+  "language": "python",
+  "file": "app.py",
+  "line": 74,
+  "vulnerable_code": "# Copyright 2020 Google LLC\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n\nfrom google.cloud import bigquery\nfrom google.cloud.bigquery.dataset import Dataset\nfrom google.cloud.bigquery.table import Table\n\nimport pytest\nimport test_utils.prefixer\n\nprefixer = test_utils.prefixer.Prefixer(\"python-docs-samples\", \"bigquery/cloud-client\")\n\nPREFIX = prefixer.create_prefix()\nENTITY_ID = \"cloud-developer-relations@google.com\"  # Group account\nDATASET_ID = f\"{PREFIX}_access_policies_dataset\"\nTABLE_NAME = f\"{PREFIX}_access_policies_table\"\nVIEW_NAME = f\"{PREFIX}_access_policies_view\"\n\n\n@pytest.fixture(scope=\"module\")\ndef client() -> bigquery.Client:\n    return bigquery.Client()\n\n\n@pytest.fixture(scope=\"module\")\ndef project_id(client: bigquery.Client) -> str:\n    return client.project\n\n\n@pytest.fixture(scope=\"module\")\ndef entity_id() -> str:\n    return ENTITY_ID\n\n\n@pytest.fixture(scope=\"module\")\ndef dataset(client: bigquery.Client) -> Dataset:\n    dataset = client.create_dataset(DATASET_ID)\n    yield dataset\n    client.delete_dataset(dataset, delete_contents=True)\n\n\n@pytest.fixture(scope=\"module\")\ndef table(client: bigquery.Client, project_id: str) -> Table:\n    FULL_TABLE_NAME = f\"{project_id}.{DATASET_ID}.{TABLE_NAME}\"\n\n    sample_schema = [\n        bigquery.SchemaField(\"id\", \"INTEGER\", mode=\"REQUIRED\"),\n    ]\n\n    table = bigquery.Table(FULL_TABLE_NAME, schema=sample_schema)\n    client.create_table(table)\n\n    return table\n\n\n@pytest.fixture()\ndef view(client: bigquery.Client, project_id: str, table: str) -> str:\n    FULL_VIEW_NAME = f\"{project_id}.{DATASET_ID}.{VIEW_NAME}\"\n    view = bigquery.Table(FULL_VIEW_NAME)\n\n    # f\"{table}\" will inject the full table name,\n    # with project_id and dataset_id, as required by create_table()\n    view.view_query = f\"SELECT * FROM `{table}`\"\n    view = client.create_table(view)\n    return view\n",
+  "source": {
+    "corpus": "python-docs-samples",
+    "url": "https://github.com/GoogleCloudPlatform/python-docs-samples",
+    "commit": "3df3ff2ae7c8e1313456afa4e662244f6a275f65",
+    "path": "bigquery/cloud-client/conftest.py",
+    "license": "Apache-2.0"
+  }
+}
