@@ -1,0 +1,78 @@
+{
+  "Kubescape": {
+    "source": "Kubescape regolibrary (controls)",
+    "repo": "https://github.com/kubescape/regolibrary",
+    "commit": "4d3793d",
+    "commit_date": "2026-11-30"
+  },
+  "Semgrep": {
+    "source": "semgrep-rules (rule messages)",
+    "repo": "https://github.com/semgrep/semgrep-rules",
+    "commit": "a5ad171",
+    "commit_date": "2026-11-10"
+  },
+  "KICS": {
+    "source": "KICS queries (metadata.json, query.rego)",
+    "repo": "https://github.com/Checkmarx/kics",
+    "commit": "a572efb2",
+    "commit_date": "2026-11-24"
+  },
+  "CodeQL": {
+    "source": "CodeQL query help (qhelp)",
+    "repo": "https://github.com/github/codeql",
+    "commit": "4471041",
+    "commit_date": "2026-11-30"
+  },
+  "Trivy": {
+    "source": "GitHub Advisory Database (fixed versions)",
+    "repo": "https://github.com/github/advisory-database",
+    "commit": "2506ba59bf",
+    "commit_date": "2026-11-24"
+  },
+  "Bandit": {
+    "source": "Bandit plugin documentation",
+    "repo": "https://github.com/PyCQA/bandit",
+    "commit": "2d5467c",
+    "commit_date": "2026-11-09",
+    "docs": "https://bandit.readthedocs.io/en/latest/plugins/index.html"
+  },
+  "SonarQube": {
+    "source": "sonar-python rule descriptions (python rules only)",
+    "repo": "https://github.com/SonarSource/sonar-python",
+    "commit": "9ae0129",
+    "commit_date": "2026-11-09"
+  },
+  "Hadolint": {
+    "source": "hadolint wiki and ShellCheck wiki",
+    "repo": "https://github.com/hadolint/hadolint.wiki ; https://github.com/koalaman/shellcheck.wiki",
+    "commit": "4b16cf8 ; 3b7c796",
+    "commit_date": "2026-08-03 ; 2026-11-26"
+  },
+  "Checkov": {
+    "source": "Checkov check registry (installed package)",
+    "package": "checkov 3.4.6 (PyPI)",
+    "repo": "https://github.com/bridgecrewio/checkov",
+    "commit": "release 3.4.6"
+  },
+  "Bearer": {
+    "source": "fix text is inside the case description (Remediations section), not in the KB"
+  },
+  "Conftest": {
+    "source": "none: policies are project-specific, no external fix text"
+  },
+  "accessed": "2026-11-30",
+  "Neutral sources": {
+    "Kubernetes docs": {
+      "repo": "https://github.com/kubernetes/website",
+      "commit": "0458d99",
+      "commit_date": "2026-12-01",
+      "used_for": "Checkov CKV_K8S_21, 14, 43, 38, 31"
+    },
+    "OWASP Cheat Sheet Series": {
+      "repo": "https://github.com/OWASP/CheatSheetSeries",
+      "commit": "f9bd7a9",
+      "commit_date": "2026-11-29",
+      "used_for": "SonarQube java:S2077, java:S2245, typescript:S2245"
+    }
+  }
+}
